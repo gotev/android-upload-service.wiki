@@ -1,0 +1,69 @@
+### Gradle
+```
+dependencies {
+    compile 'com.alexbbb:uploadservice:2.0'
+}
+```
+### Maven
+```
+<dependency>
+    <groupId>com.alexbbb</groupId>
+    <artifactId>uploadservice</artifactId>
+    <version>2.0</version>
+</dependency>
+```
+### Troubleshooting
+#### Android Support Libraries version mismatch
+Android Upload Service depends on Android Support v4 and Android Support v7 libraries, to guarantee compatibility for notifications across different Android versions. When your app uses a different version than the one upon which Android Upload Service depends, you may encounter strage compilation issues. By using Gradle as a build system, there is a solution to this problem.<br>
+Example of an App which uses android support libraries 22.2.0:
+```
+apply plugin: 'com.android.application'
+
+android {
+    compileSdkVersion 22
+    buildToolsVersion "21.0.0"
+
+    defaultConfig {
+        applicationId "net.gotev.testing"
+        minSdkVersion 14
+        targetSdkVersion 22
+        versionCode 1
+        versionName "1.0"
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+dependencies {
+    compile fileTree(dir: 'libs', include: ['*.jar'])
+    testCompile 'junit:junit:4.12'
+    compile 'com.android.support:appcompat-v7:22.2.0'
+    compile 'com.android.support:design:22.2.0'
+}
+```
+When for example you include:
+```
+    compile 'com.alexbbb:uploadservice:1.6'
+```
+in the `dependencies` section and you sync your gradle file, you get something like this:
+```
+/Users/alex/workspace/Testing/app/build/intermediates/res/merged/debug/values-v23/values-v23.xml
+Error:(3) Error retrieving parent for item: No resource found that matches the given name 'android:TextAppearance.Material.Widget.Button.Inverse'.
+Error:(24) Error retrieving parent for item: No resource found that matches the given name 'android:Widget.Material.Button.Colored'.
+Error:Execution failed for task ':app:processDebugResources'.
+> com.android.ide.common.process.ProcessException: org.gradle.process.internal.ExecException: Process 'command '/Users/alex/workspace/sdk/build-tools/21.0.0/aapt'' finished with non-zero exit value 1
+```
+And then your Android Studio opens an xml file. To resolve this issue, you just need to add this in the `android` section of your gradle file:
+```
+configurations.all {
+    resolutionStrategy {
+        force 'com.android.support:support-v4:22.+'
+        force 'com.android.support:appcompat-v7:22.+'
+    }
+}
+```
+Then sync again and the error should be resolved. Please not that `22.+` has to be replaced with the version used by your app.
