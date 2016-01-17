@@ -47,7 +47,7 @@ dependencies {
 ```
 When for example you include:
 ```
-    compile 'com.alexbbb:uploadservice:1.6'
+compile 'com.alexbbb:uploadservice:1.6'
 ```
 in the `dependencies` section and you sync your gradle file, you get something like this:
 ```
