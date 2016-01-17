@@ -14,7 +14,7 @@ dependencies {
 ```
 ### Troubleshooting
 #### Android Support Libraries version mismatch
-Android Upload Service depends on Android Support v4 and Android Support v7 libraries, to guarantee compatibility for notifications across different Android versions. When your app uses a different version than the one upon which Android Upload Service depends, you may encounter strage compilation issues. By using Gradle as a build system, there is a solution to this problem.<br>
+Android Upload Service depends on Android Support v4 and Android Support v7 libraries, to guarantee compatibility for notifications across different Android versions. When your app uses a different version than the one upon which Android Upload Service depends, you may encounter compilation issues. By using Gradle, there is a solution to this problem.<br>
 Example of an App which uses android support libraries 22.2.0:
 ```
 apply plugin: 'com.android.application'
