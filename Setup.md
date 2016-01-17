@@ -66,4 +66,4 @@ configurations.all {
     }
 }
 ```
-Then sync again and the error should be resolved. Note that `22.+` has to be replaced with the version used by your app.
+Then sync again and the error should be resolved. Note that `22.+` has to be replaced with the version used by your app, so if you use version 21, you will have to write `21.+`.
