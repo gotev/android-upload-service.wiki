@@ -12,6 +12,29 @@ dependencies {
     <version>2.0</version>
 </dependency>
 ```
+If you're upgrading to 2.0 from 1.6, read [2.0 migration notes](https://github.com/alexbbb/android-upload-service/releases/tag/2.0).
+If you're upgrading to 2.0 from 1.5 or older releases, [read 1.6 migration notes first](https://github.com/alexbbb/android-upload-service/releases/tag/1.6).
+
+To start using the library, you have to initialize it in your [Application subclass](http://developer.android.com/reference/android/app/Application.html):
+```java
+public class Initializer extends Application {
+
+    @Override
+    public void onCreate() {
+        super.onCreate();
+        // setup the broadcast action namespace string which will
+        // be used to notify upload status.
+        // Gradle automatically generates proper variable as below.
+        UploadService.NAMESPACE = BuildConfig.APPLICATION_ID;
+        // Or, you can define it manually.
+        UploadService.NAMESPACE = "com.yourcompany.yourapp";
+    }
+}
+```
+and now you're ready to rock! Read further to discover how to do upload requests.
+
+<em>I strongly encourage you to build and run the demo app that you can find in the [examples](#examples), together with one of the provided server implementations and to check [JavaDocs](http://alexbbb.github.io/android-upload-service/javadoc/).</em>
+
 ### Troubleshooting
 #### Android Support Libraries version mismatch
 Android Upload Service depends on Android Support v4 and Android AppCompat v7 libraries, to guarantee compatibility for notifications across different Android versions. When your app uses different versions of the support libraries than the ones upon which Android Upload Service depends, you may encounter compilation issues. By using Gradle, there is a solution to this problem.<br>
