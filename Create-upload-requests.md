@@ -1,4 +1,4 @@
-When you create an upload request (like shown below), you will get a unique string which identifies the upload. Save that string somewhere as you will need it to [monitor upload status](https://github.com/alexbbb/android-upload-service/wiki/Monitoring-upload-status) and to be able to [stop the upload task](#stop-upload-tasks).<br>
+When you create an upload request (like shown below), you will get a unique string which identifies the upload task. Save that string somewhere as you will need it to [monitor upload status](https://github.com/alexbbb/android-upload-service/wiki/Monitoring-upload-status) and to be able to [stop the upload task](#stop-upload-tasks).<br>
 If you need it, you can generate an uploadID yourself and pass it to the constructor of the upload request that you are creating. When doing that, be careful to always generate unique strings to avoid problems.
 
 ### HTTP Multipart Upload <a name="multipart"></a>
