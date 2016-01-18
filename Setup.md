@@ -66,4 +66,4 @@ configurations.all {
     }
 }
 ```
-Then sync again and the error should be resolved. Note that `22.+` has to be replaced with the version used by your app, so if you use version 21, you will have to write `21.+`. If you still have build errors after this fix, check your other project dependencies to find where the problem is. Managing dependencies the right way is not a straightforward process. You have to be patient and care about every single detail.
+Then sync again and the error should be resolved. Note that `22.+` has to be replaced with the version used by your app, so if you use version 21, you will have to write `21.+`. If you still have build errors after this fix, check your other project dependencies to find where the problem is. Managing dependencies the right way is not a straightforward process. You have to be patient and care about every single detail, because the mess is always around the corner.
