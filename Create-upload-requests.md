@@ -1,3 +1,5 @@
+When you create an upload request (like shown below), you will get a unique string which identifies the upload. Save that string somewhere as you will need it to [monitor upload status](https://github.com/alexbbb/android-upload-service/wiki/Monitoring-upload-status) and to [stop it](#stop-upload-tasks).
+
 ### HTTP Multipart Upload <a name="multipart"></a>
 This is the most common way to upload files on a server. It's the same kind of request that browsers do when you use the `<form>` tag with one or more files. Here's a minimal example:
 
@@ -40,3 +42,12 @@ public void uploadBinary(final Context context) {
 This upload request type allows you to upload only one file per request and to add custom headers. You can't add request parameters. It is more bandwidth efficient than HTTP/Multipart if all you need is to upload only one file to a server, without passing additional data in the request.
 
 To discover all the available options, check [BinaryUploadRequest JavaDocs](http://alexbbb.github.io/android-upload-service/javadoc/com/alexbbb/uploadservice/BinaryUploadRequest.html)
+
+### Stop upload tasks <a name="stop-upload-tasks"></a>
+Call this method from anywhere you want to stop all the active upload tasks.
+```java
+UploadService.stopAllUploads();
+```
+After that each upload task is stopped, your [broadcast receiver's](http://alexbbb.github.io/android-upload-service/javadoc/com/alexbbb/uploadservice/UploadServiceBroadcastReceiver.html) `onCancelled(final String uploadId)` method will be called.
+
+You can stop a particular upload with `UploadService.stopUpload(uploadId);`
