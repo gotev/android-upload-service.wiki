@@ -1,4 +1,5 @@
-When you create an upload request (like shown below), you will get a unique string which identifies the upload. Save that string somewhere as you will need it to [monitor upload status](https://github.com/alexbbb/android-upload-service/wiki/Monitoring-upload-status) and to [stop it](#stop-upload-tasks).
+When you create an upload request (like shown below), you will get a unique string which identifies the upload. Save that string somewhere as you will need it to [monitor upload status](https://github.com/alexbbb/android-upload-service/wiki/Monitoring-upload-status) and to be able to [stop the upload task](#stop-upload-tasks).<br>
+If you need it, you can generate an uploadID yourself and pass it to the constructor of the upload request that you are creating. When doing that, be careful to always generate unique strings to avoid problems.
 
 ### HTTP Multipart Upload <a name="multipart"></a>
 This is the most common way to upload files on a server. It's the same kind of request that browsers do when you use the `<form>` tag with one or more files. Here's a minimal example:
