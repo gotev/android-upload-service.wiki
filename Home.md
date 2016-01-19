@@ -1,7 +1,7 @@
 ###Welcome to the Android Upload Service wiki!
 ![Upload Notification](http://alexbbb.github.io/android-upload-service/upload.gif)
 
-Follow the links on the right in the proposed order to learn how to use the library in your project and what you can do with it.
+Follow the links on the right in the proposed order to learn how to use the library in your project and what you can do with it. Old release 1.6 documentation and sources can be found [here](https://github.com/alexbbb/android-upload-service/releases/tag/1.6).
 
 ### Purpose
 * upload files to a server with HTTP `multipart/form-data` or binary requests
