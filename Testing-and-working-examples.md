@@ -6,7 +6,7 @@ To test Android Upload Service, you have the following choices:
 > <i><b>My advice:</b></i><br>
 > When dealing with network app debugging, [Wireshark](https://www.wireshark.org/) is your best friend to find where the real problem is. If you are not familiar with it, I suggest you to learn it, as it will have a positive impact your career as a network programmer. [Top 10 reasons to learn Wireshark](http://searchnetworking.techtarget.com/feature/Top-10-reasons-to-learn-Wireshark-the-open-source-network-analyzer).
 
-In the [<b>examples</b>](https://github.com/alexbbb/android-upload-service/tree/master/examples) folder you will find:
+In the [<b>examples</b>](https://github.com/gotev/android-upload-service/tree/master/examples) folder you will find:
 
 * A simple Android application that uses this library
 
