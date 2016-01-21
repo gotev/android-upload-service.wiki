@@ -1,4 +1,4 @@
-When you create an upload request (like shown below), you will get a unique string which identifies the upload task. Save that string somewhere as you will need it to [monitor upload status](https://github.com/alexbbb/android-upload-service/wiki/Monitoring-upload-status) and to be able to [stop the upload task](#stop-upload-tasks).<br>
+When you create an upload request (like shown below), you will get a unique string which identifies the upload task. Save that string somewhere as you will need it to [monitor upload status](https://github.com/gotev/android-upload-service/wiki/Monitoring-upload-status) and to be able to [stop the upload task](#stop-upload-tasks).<br>
 If you need it, you can generate an uploadID yourself and pass it to the constructor of the upload request that you are creating. When doing that, be careful to always generate unique strings to avoid problems.
 
 ### HTTP Multipart Upload <a name="multipart"></a>
@@ -20,7 +20,7 @@ public void uploadMultipart(final Context context) {
 ```
 This upload request type lets you add multiple files per request, custom headers and parameters.
 
-To discover all the available options, check [MultipartUploadRequest JavaDocs](http://alexbbb.github.io/android-upload-service/javadoc/com/alexbbb/uploadservice/MultipartUploadRequest.html)
+To discover all the available options, check [MultipartUploadRequest JavaDocs](http://gotev.github.io/android-upload-service/javadoc/com/alexbbb/uploadservice/MultipartUploadRequest.html)
 
 ### Binary Upload <a name="binary"></a>
 The binary upload uses a single file as the raw body of the upload request.
@@ -42,13 +42,13 @@ public void uploadBinary(final Context context) {
 ```
 This upload request type allows you to upload only one file per request and to add custom headers. You can't add request parameters. It is more bandwidth efficient than HTTP/Multipart if all you need is to upload only one file to a server, without passing additional data in the request.
 
-To discover all the available options, check [BinaryUploadRequest JavaDocs](http://alexbbb.github.io/android-upload-service/javadoc/com/alexbbb/uploadservice/BinaryUploadRequest.html)
+To discover all the available options, check [BinaryUploadRequest JavaDocs](http://gotev.github.io/android-upload-service/javadoc/com/alexbbb/uploadservice/BinaryUploadRequest.html)
 
 ### Stop upload tasks <a name="stop-upload-tasks"></a>
 Call this method from anywhere you want to stop all the active upload tasks.
 ```java
 UploadService.stopAllUploads();
 ```
-After that each upload task is stopped, your [broadcast receiver's](http://alexbbb.github.io/android-upload-service/javadoc/com/alexbbb/uploadservice/UploadServiceBroadcastReceiver.html) `onCancelled(final String uploadId)` method will be called.
+After that each upload task is stopped, your [broadcast receiver's](http://gotev.github.io/android-upload-service/javadoc/com/alexbbb/uploadservice/UploadServiceBroadcastReceiver.html) `onCancelled(final String uploadId)` method will be called.
 
 You can stop a particular upload with `UploadService.stopUpload(uploadId);`
