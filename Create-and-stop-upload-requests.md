@@ -20,7 +20,7 @@ public void uploadMultipart(final Context context) {
 ```
 This upload request type lets you add multiple files per request, custom headers and parameters.
 
-To discover all the available options, check [MultipartUploadRequest JavaDocs](http://gotev.github.io/android-upload-service/javadoc/com/alexbbb/uploadservice/MultipartUploadRequest.html)
+To discover all the available options, check [MultipartUploadRequest JavaDocs](http://gotev.github.io/android-upload-service/javadoc/com/gotev/uploadservice/MultipartUploadRequest.html)
 
 ### Binary Upload <a name="binary"></a>
 The binary upload uses a single file as the raw body of the upload request.
@@ -42,13 +42,13 @@ public void uploadBinary(final Context context) {
 ```
 This upload request type allows you to upload only one file per request and to add custom headers. You can't add request parameters. It is more bandwidth efficient than HTTP/Multipart if all you need is to upload only one file to a server, without passing additional data in the request.
 
-To discover all the available options, check [BinaryUploadRequest JavaDocs](http://gotev.github.io/android-upload-service/javadoc/com/alexbbb/uploadservice/BinaryUploadRequest.html)
+To discover all the available options, check [BinaryUploadRequest JavaDocs](http://gotev.github.io/android-upload-service/javadoc/com/gotev/uploadservice/BinaryUploadRequest.html)
 
 ### Stop upload tasks <a name="stop-upload-tasks"></a>
 Call this method from anywhere you want to stop all the active upload tasks.
 ```java
 UploadService.stopAllUploads();
 ```
-After that each upload task is stopped, your [broadcast receiver's](http://gotev.github.io/android-upload-service/javadoc/com/alexbbb/uploadservice/UploadServiceBroadcastReceiver.html) `onCancelled(final String uploadId)` method will be called.
+After that each upload task is stopped, your [broadcast receiver's](http://gotev.github.io/android-upload-service/javadoc/com/gotev/uploadservice/UploadServiceBroadcastReceiver.html) `onCancelled(final String uploadId)` method will be called.
 
 You can stop a particular upload with `UploadService.stopUpload(uploadId);`
