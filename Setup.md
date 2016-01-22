@@ -1,16 +1,18 @@
-### Gradle
-```
-dependencies {
-    compile 'com.alexbbb:uploadservice:2.0'
-}
-```
-### Maven
+#### Maven
 ```
 <dependency>
-    <groupId>com.alexbbb</groupId>
-    <artifactId>uploadservice</artifactId>
-    <version>2.0</version>
+  <groupId>net.gotev</groupId>
+  <artifactId>uploadservice</artifactId>
+  <version>2.0</version>
+  <type>aar</type>
 </dependency>
+```
+
+#### Gradle
+```
+dependencies {
+    compile 'net.gotev:uploadservice:2.0'
+}
 ```
 If you're upgrading to 2.0 from 1.6, read [2.0 migration notes](https://github.com/gotev/android-upload-service/releases/tag/2.0).
 If you're upgrading to 2.0 from 1.5 or older releases, [read 1.6 migration notes first](https://github.com/gotev/android-upload-service/releases/tag/1.6).
@@ -70,7 +72,7 @@ dependencies {
 ```
 When for example you include:
 ```
-compile 'com.alexbbb:uploadservice:1.6'
+compile 'net.gotev:uploadservice:2.0'
 ```
 in the `dependencies` section and you sync your gradle file, you get something like this:
 ```
