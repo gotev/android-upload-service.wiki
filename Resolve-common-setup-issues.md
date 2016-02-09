@@ -9,11 +9,12 @@ Then, check the following:
 * Have you properly set up the request with all the headers, parameters and files that the server expects?
 * Have you tried to make an upload using the [demo app and one of the provided server implementations](Testing and working examples)? I use the node.js version which provides good feedback and supports both HTTP Multipart and binary uploads.
 
-If you've checked all the above and still something goes wrong...it's time to create a new issue! Be sure to include the following info:
+<a name="new-issues"></a>
+> When you post a new issue regarding a possible bug in the library, make sure to add as many details as possible to be able to reproduce the error you encountered. Thank you :)
+
+The following is always useful in those cases:
 * Android API version
 * Device vendor and model
-* Code used to generate the request. Replace sensible data values.
+* Code used to generate the request. Replace sensible data values. Use markdown syntax highlight.
 * LogCat output
 * Server output
-
-Please make use of Markdown styling when you post code or console output.
