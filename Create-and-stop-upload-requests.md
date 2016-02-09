@@ -40,7 +40,7 @@ public void uploadBinary(final Context context) {
     }
 }
 ```
-This upload request type allows you to upload only one file per request and to add custom headers. You can't add request parameters. It is more bandwidth efficient than HTTP/Multipart if all you need is to upload only one file to a server, without passing additional data in the request. If you want to pass the original file name to your server using this kind of request type, the only way you can do it is by setting a custom header. Bear in mind that HTTP headers are encoded in US-ASCII, so don't use non-latin values.
+This upload request type allows you to upload only one file per request and to add custom headers. You can't add request parameters. It is more bandwidth efficient than HTTP/Multipart if all you need is to upload only one file to a server, without passing additional data in the request. If you want to pass the original file name to your server using this kind of request, the only way you can do it is by setting a custom header. Bear in mind that HTTP headers are encoded in US-ASCII, so don't use non-latin values.
 
 To discover all the available options, check [BinaryUploadRequest JavaDocs](http://gotev.github.io/android-upload-service/javadoc/net/gotev/uploadservice/BinaryUploadRequest.html)
 
