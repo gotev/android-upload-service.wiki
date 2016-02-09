@@ -18,7 +18,7 @@ public void uploadMultipart(final Context context) {
     }
 }
 ```
-This upload request type lets you add multiple files per request, custom headers and parameters.
+This upload request type lets you add multiple files per request, custom headers and parameters. By default `US-ASCII` charset is used, but if you want to add non-latin file names and parameters, just add `.setUtf8Charset()` when you build the request.
 
 To discover all the available options, check [MultipartUploadRequest JavaDocs](http://gotev.github.io/android-upload-service/javadoc/net/gotev/uploadservice/MultipartUploadRequest.html)
 
