@@ -3,7 +3,7 @@
 <dependency>
   <groupId>net.gotev</groupId>
   <artifactId>uploadservice</artifactId>
-  <version>2.0</version>
+  <version>2.0.1</version>
   <type>aar</type>
 </dependency>
 ```
@@ -11,11 +11,11 @@
 #### Gradle
 ```
 dependencies {
-    compile 'net.gotev:uploadservice:2.0'
+    compile 'net.gotev:uploadservice:2.0.1'
 }
 ```
-If you're upgrading to 2.0 from 1.6, read [2.0 migration notes](https://github.com/gotev/android-upload-service/releases/tag/2.0).
-If you're upgrading to 2.0 from 1.5 or older releases, [read 1.6 migration notes first](https://github.com/gotev/android-upload-service/releases/tag/1.6).
+If you're upgrading to 2.x from 1.6, read [2.0 migration notes](https://github.com/gotev/android-upload-service/releases/tag/2.0).
+If you're upgrading to 2.x from 1.5 or older releases, [read 1.6 migration notes first](https://github.com/gotev/android-upload-service/releases/tag/1.6).
 
 To start using the library, you have to initialize it in your [Application subclass](http://developer.android.com/reference/android/app/Application.html):
 ```java
