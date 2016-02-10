@@ -17,10 +17,5 @@ In the [<b>examples</b>](https://github.com/gotev/android-upload-service/tree/ma
     npm install (only the first time)
     npm start
     ```
-    The following endpoints will be available for upload testing:
-    ```
-    HTTP/Multipart: http://YOUR_LOCAL_IP:3000/upload/multipart
-    Binary:         http://YOUR_LOCAL_IP:3000/upload/binary
-    ```
     Follow the instructions and the output that you will get in the console.
   * <b>PHP (HTTP Multipart only)</b>. You need a running web server (e.g. Apache + PHP) in which to put the script. To get up and running in minutes you can use a solution like [XAMPP (supports Windows, OS X and Linux)](https://www.apachefriends.org/download.html).
