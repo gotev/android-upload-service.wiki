@@ -38,6 +38,9 @@ and now you're ready to rock! Read further to discover how to do upload requests
 <em>I strongly encourage you to build and run the demo app that you can find in the [examples](#examples), together with one of the provided server implementations and to check [JavaDocs](http://gotev.github.io/android-upload-service/javadoc/).</em>
 
 ### Troubleshooting
+#### Android 6.0 Permissions
+Permissions needed by the library are listed in the [manifest](https://github.com/gotev/android-upload-service/blob/master/uploadservice/src/main/AndroidManifest.xml#L5). As stated [here](http://developer.android.com/guide/topics/security/permissions.html#normal-dangerous), only `android.permission.WRITE_EXTERNAL_STORAGE` is considered dangerous, so you have to make sure that your apps has that permission granted. It's needed to be able to select files for upload and delete successfully uploaded files.
+
 #### Android Support Libraries version mismatch
 Android Upload Service depends on Android Support v4 and Android AppCompat v7 libraries, to guarantee compatibility for notifications across different Android versions. When your app uses different versions of the support libraries than the ones upon which Android Upload Service depends, you may encounter compilation issues. By using Gradle, there is a solution to this problem.<br>
 Example of an App which uses android support libraries 22.2.0:
