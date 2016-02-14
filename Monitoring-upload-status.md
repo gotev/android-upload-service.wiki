@@ -47,6 +47,8 @@ public class YourActivity extends Activity {
         public void onCompleted(String uploadId,
                                 int serverResponseCode,
                                 byte[] serverResponseBody) {
+            // At this point, the serverResponseBody has been completely downloaded
+            // and is cached in memory, so no NetworkOnMainThread could happen here
             Log.i(TAG, "Upload with ID " + uploadId
                        + " has been completed with HTTP " + serverResponseCode
                        + ". Response from server: "
