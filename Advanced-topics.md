@@ -20,7 +20,8 @@ and cookie management will be done automatically for you!
 #### OkHttp
 If you use `OkHttp`, setup a persistent cookie store, for example [this one by Fran Montiel](https://gist.github.com/franmontiel/ed12a2295566b7076161) before doing any request. Add this method somewhere in your code:
 ```java
-public String getSessionCookie(PersistentCookieStore persistentCookieStore, String sessionCookieName) {
+public String getSessionCookie(PersistentCookieStore persistentCookieStore, 
+                               String sessionCookieName) {
     if (persistentCookieStore != null && sessionCookieName != null) {
         for (final HttpCookie cookie : persistentCookieStore.getCookies()) {
             if (cookie.getName().equalsIgnoreCase(sessionCookieName)) {
