@@ -44,6 +44,12 @@ This upload request type allows you to upload only one file per request and to a
 
 To discover all the available options, check [BinaryUploadRequest JavaDocs](http://gotev.github.io/android-upload-service/javadoc/net/gotev/uploadservice/BinaryUploadRequest.html)
 
+### HTTP Basic Auth <a name="basic-auth"></a>
+If you use Basic Auth authentication, you can simply set your username and password like this when you build the requests:
+```java
+.setBasicAuth("username", "password");
+```
+
 ### Stop upload tasks <a name="stop-upload-tasks"></a>
 Call this method from anywhere you want to stop all the active upload tasks.
 ```java
