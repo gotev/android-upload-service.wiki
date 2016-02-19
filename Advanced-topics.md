@@ -1,10 +1,5 @@
 ### How to use self-signed certificates <a name="certificates"></a>
-For security reasons, the library doesn't accept self-signed certificates by default when using HTTPS connections, but you can enable them by calling:
-
-```java
-AllCertificatesAndHostsTruster.apply();
-```
-before starting the upload service.
+For security reasons, the library doesn't accept self-signed certificates by default when using HTTPS connections, but you can enable them if you need it. [Read this](https://gist.github.com/gotev/6784c1303793c6ee9e56).
 
 ### Use cookies <a name="cookies"></a>
 Sometimes you need to login into your server before doing uploads, and your implementation may have been done with sessions, so you need to pass cookies in the request. How to do that?
