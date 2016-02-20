@@ -1,4 +1,4 @@
-If you need help because you can't make a successful upload to your server, first check the troubleshooting page on this wiki. If you still haven't solved your issue after that, ask on StackOverflow, not here. Add this to help others help you:
+If you need help because you can't make a successful upload to your server, first check the troubleshooting page on this wiki. If you still haven't solved your issue after that, ask on stack overflow, not here. Add this to help others help you:
 * Android API version
 * Android Upload Service version
 * Code used to generate the request. Replace sensible data values.
