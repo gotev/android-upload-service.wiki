@@ -33,9 +33,7 @@ public class Initializer extends Application {
     }
 }
 ```
-and now you're ready to rock! Read further to discover how to do upload requests.
-
-<em>I strongly encourage you to build and run the demo app that you can find in the [examples](#examples), together with one of the provided server implementations and to check [JavaDocs](http://gotev.github.io/android-upload-service/javadoc/).</em>
+and now you're ready to rock! Go to recipes page to get started!
 
 ### Setup Troubleshooting
 #### Android Support Libraries version mismatch
