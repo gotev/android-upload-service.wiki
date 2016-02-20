@@ -37,7 +37,7 @@ and now you're ready to rock! Read further to discover how to do upload requests
 
 <em>I strongly encourage you to build and run the demo app that you can find in the [examples](#examples), together with one of the provided server implementations and to check [JavaDocs](http://gotev.github.io/android-upload-service/javadoc/).</em>
 
-### Troubleshooting
+### Setup Troubleshooting
 #### Android Support Libraries version mismatch
 Android Upload Service depends on Android Support v4 and Android AppCompat v7 libraries, to guarantee compatibility for notifications across different Android versions. When your app uses different versions of the support libraries than the ones upon which Android Upload Service depends, you may encounter compilation issues. By using Gradle, there is a solution to this problem.<br>
 Example of an App which uses android support libraries 22.2.0:
