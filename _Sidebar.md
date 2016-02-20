@@ -1,6 +1,6 @@
 1. [Home](Home)
 2. [Setup](Setup)
-3. [Create and stop upload requests](Create and stop upload requests)
+3. [Recipes](Recipes)
 4. [Monitoring upload status](Monitoring upload status)
 5. [Testing and working examples](Testing and working examples)
 6. [Resolve common setup issues](Resolve common setup issues)
