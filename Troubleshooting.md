@@ -1,4 +1,4 @@
-### Questions, whose answers will help you find where the error is
+### Questions, whose answers will help you solve your problem
 Let's face it, doing network programming is not easy as there are many things that can go wrong, but if upload doesn't work out of the box:
 * make sure you have followed the steps described in this wiki, in which you can find how to setup everything and make it work
 * [check JavaDocs](http://gotev.github.io/android-upload-service/javadoc/) for full class and methods docs and search [in the issues](https://github.com/gotev/android-upload-service/issues). Your question may have already been answered.
