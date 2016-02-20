@@ -3,5 +3,5 @@
 3. [Recipes](Recipes)
 4. [Monitoring upload status](Monitoring upload status)
 5. [Testing and working examples](Testing and working examples)
-6. [Resolve common setup issues](Resolve common setup issues)
+6. [Troubleshooting](Troubleshooting)
 7. [Advanced topics](Advanced topics)
