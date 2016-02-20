@@ -1,6 +1,3 @@
-When you create an upload request (like shown below), you will get a unique string which identifies the upload task. Save that string somewhere as you will need it to [monitor upload status](https://github.com/gotev/android-upload-service/wiki/Monitoring-upload-status) and to be able to [stop the upload task](#stop-upload-tasks).<br>
-If you need it, you can generate an uploadID yourself and pass it to the constructor of the upload request that you are creating. When doing that, be careful to always generate unique strings to avoid problems.
-
 ### HTTP Multipart Upload <a name="multipart"></a>
 This is the most common way to upload files on a server. It's the same kind of request that browsers do when you use the `<form>` tag with one or more files. Here's a minimal example:
 
@@ -43,6 +40,10 @@ public void uploadBinary(final Context context) {
 This upload request type allows you to upload only one file per request and to add custom headers. You can't add request parameters. It is more bandwidth efficient than HTTP/Multipart if all you need is to upload only one file to a server, without passing additional data in the request. If you want to pass the original file name to your server using this kind of request, the only way you can do it is by setting a custom header. Bear in mind that HTTP headers are encoded in US-ASCII, so don't use non-latin values.
 
 To discover all the available options, check [BinaryUploadRequest JavaDocs](http://gotev.github.io/android-upload-service/javadoc/net/gotev/uploadservice/BinaryUploadRequest.html)
+
+### What is the upload ID?
+When you create an upload request (like shown above), you will get a unique string which identifies the upload task. Save that string somewhere as you will need it to [monitor upload status](https://github.com/gotev/android-upload-service/wiki/Monitoring-upload-status) and to be able to [stop the upload task](#stop-upload-tasks).<br>
+If you need it, you can generate an uploadID yourself and pass it to the constructor of the upload request that you are creating. When doing that, be careful to always generate unique strings to avoid problems.
 
 ### HTTP Basic Auth <a name="basic-auth"></a>
 If you use Basic Auth authentication, you can simply set your username and password like this when you build the requests:
