@@ -11,7 +11,7 @@
 #### Gradle
 ```
 dependencies {
-    compile 'net.gotev:uploadservice:2.0.1'
+    compile 'net.gotev:uploadservice:2.0.1@aar'
 }
 ```
 If you're upgrading to 2.x from 1.6, read [2.0 migration notes](https://github.com/gotev/android-upload-service/releases/tag/2.0).
