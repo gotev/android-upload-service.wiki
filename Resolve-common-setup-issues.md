@@ -8,6 +8,7 @@ Then, check the following:
 * Are you sure that the server side is working properly? For example, if you use PHP in your server side, and you get an EPIPE exception, check if the content size you are trying to upload exceeds the values of `upload_max_filesize` or `post_max_size` set in your `php.ini`
 * Have you properly set up the request with all the headers, parameters and files that the server expects?
 * Have you tried to make an upload using the [demo app and one of the provided server implementations](Testing and working examples)? I use the node.js version which provides good feedback and supports both HTTP Multipart and binary uploads.
+* If you are using HTTPS, be sure to have valid and trusted certificates on your server. You can easily check by visiting your server address from Google Chrome or Mozilla Firefox. If a security message pops up, then something is wrong with your certificates. Fix that. If you just want to ignore that exception while you are testing in your own environment, go in the advanced topics of the wiki and see how to enable self-signed certificates.
 
 <a name="new-issues"></a>
 > When you post a new issue regarding a possible bug in the library, make sure to add as many details as possible to be able to reproduce the error you encountered. Thank you :)
