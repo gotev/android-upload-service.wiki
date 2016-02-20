@@ -5,3 +5,4 @@
 5. [Testing and working examples](Testing and working examples)
 6. [Troubleshooting](Troubleshooting)
 7. [Advanced topics](Advanced topics)
+8. [Asking for help](Asking for help)
