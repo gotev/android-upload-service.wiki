@@ -58,3 +58,36 @@ UploadService.stopAllUploads();
 After that each upload task is stopped, your [broadcast receiver's](http://gotev.github.io/android-upload-service/javadoc/net/gotev/uploadservice/UploadServiceBroadcastReceiver.html) `onCancelled(final String uploadId)` method will be called.
 
 You can stop a particular upload with `UploadService.stopUpload(uploadId);`
+
+
+### Logging <a name="logging"></a>
+By default the library logging is disabled. Starting from release 2.1 (not released yet), you can enable debug log by invoking:
+```java
+Logger.setLogLevel(LogLevel.DEBUG);
+```
+You can adjust the level of detail from DEBUG to OFF.
+
+The library default logger uses `android.util.Log`, but you can override that by providing your own logger implementation like this:
+```java
+Logger.setLoggerDelegate(new Logger.LoggerDelegate() {
+    @Override
+    public void error(String tag, String message) {
+        //your own implementation here
+    }
+
+    @Override
+    public void error(String tag, String message, Throwable exception) {
+        //your own implementation here
+    }
+
+    @Override
+    public void debug(String tag, String message) {
+        //your own implementation here
+    }
+
+    @Override
+    public void info(String tag, String message) {
+        //your own implementation here
+    }
+});
+```
