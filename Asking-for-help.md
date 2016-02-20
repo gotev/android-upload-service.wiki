@@ -1,0 +1,17 @@
+If you need help because you can't make a successful upload to your server, first check the troubleshooting page on this wiki. If you still haven't solved your issue after that, ask on StackOverflow, not here. Add this to help others help you:
+* Android API version
+* Android Upload Service version
+* Device vendor and model
+* Code used to generate the request. Replace sensible data values. Use markdown syntax highlight.
+* library debug output
+* Server output
+
+Also, don't create an issue here with the link on stack overflow in the hope of getting more attention.
+
+Remember, there's nothing more annoying than:
+> Hi, I've setup everything right by following the instructions, but it doesn't work! Help me!
+
+You've just won a one way ticket to the hell :smile: 
+
+### Bug reporting
+If you have discovered a bug in the library, create a new issue here and add all the details to be able to reproduce and address the error you encountered. If you already know how to fix it, send a pull request. Thank you :)
