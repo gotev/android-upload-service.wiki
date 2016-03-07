@@ -84,7 +84,7 @@ public class YourActivity extends Activity {
 If you want to monitor upload status in all of your activities, just implement the [UploadServiceBroadcastReceiver](http://gotev.github.io/android-upload-service/javadoc/net/gotev/uploadservice/UploadServiceBroadcastReceiver.html) in your base activity class from which all of your activities inherits and you're done.
 
 ### Monitor a single upload
-There are times when you want to monitor a single upload. You can of course monitor the status as described above, but you can do it in a more conveniente way. First of all, create a new class in your project and copy-paste this snippet.
+There are times when you want to monitor a single upload. You can of course monitor the status as described above, but you can do it in a more convenient way. First of all, create a new class in your project and copy-paste this snippet.
 ```java
 public class SingleUploadBroadcastReceiver extends UploadServiceBroadcastReceiver {
 
