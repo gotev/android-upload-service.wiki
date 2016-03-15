@@ -13,4 +13,4 @@ Remember, there's nothing more annoying than:
 You've just won a one way ticket to the hell :smile: 
 
 ### Bug reporting
-If you have discovered a bug in the library, create a new issue here and add all the details to be able to reproduce and address the error you encountered. If you already know how to fix it, send a pull request. Thank you :)
+If you have discovered a bug in the library, create a new issue here and add all the details to be able to reproduce and address the error you encountered. If you already know how to fix it, send a pull request. Thank you :) [Here](http://coenjacobs.me/2013/12/06/effective-bug-reports-on-github/) there's a nice blog post about effective bug reports.
