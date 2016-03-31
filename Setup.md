@@ -3,7 +3,7 @@
 <dependency>
   <groupId>net.gotev</groupId>
   <artifactId>uploadservice</artifactId>
-  <version>2.0.1</version>
+  <version>2.1</version>
   <type>aar</type>
 </dependency>
 ```
@@ -11,7 +11,7 @@
 #### Gradle
 ```
 dependencies {
-    compile 'net.gotev:uploadservice:2.0.1@aar'
+    compile 'net.gotev:uploadservice:2.1@aar'
 }
 ```
 If you're upgrading to 2.x from 1.6, read [2.0 migration notes](https://github.com/gotev/android-upload-service/releases/tag/2.0).
@@ -33,7 +33,23 @@ public class Initializer extends Application {
     }
 }
 ```
-and now you're ready to rock! Go to recipes page to get started!
+and now you're ready to rock! 
+
+Starting from release 2.1+, you can also specify a custom HTTP stack to be used by the library.
+By default it uses Android standard's `HttpURLConnection` (a.k.a. `HurlStack`), but `OkHttp` is also supported.
+To use `OkHttp`, add also this to your dependencies:
+```
+compile 'net.gotev:uploadservice-okhttp:2.1@aar'
+```
+and then you can do the following when you perform the initialization:
+```java
+OkHttpClient client = new OkHttpClient();
+UploadService.HTTP_STACK = new OkHttpStack(client); // you pass your own client
+
+or
+
+UploadService.HTTP_STACK = new OkHttpStack(); // a new client will be automatically created
+```
 
 ### Setup Troubleshooting
 #### Android Support Libraries version mismatch
