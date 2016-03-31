@@ -72,7 +72,9 @@ CookieHandler.setDefault(cookieManager);
 and cookie management will be done automatically for you!
 
 #### OkHttp
-If you use `OkHttp`, setup a persistent cookie store, for example [this one by Fran Montiel](https://gist.github.com/franmontiel/ed12a2295566b7076161) before doing any request. Add this method somewhere in your code:
+If you use `OkHttp`, setup a persistent cookie store on your `OkHttp` client, for example [this one by Fran Montiel](https://gist.github.com/franmontiel/ed12a2295566b7076161), and initialize the library to use `OkHttp` stack (look at the Setup wiki page). Cookie management will be done automatically for you! 
+
+If you use a release of Android Upload Service < 2.1, I advise you to update it to the latest, which enables you to use `OkHttp` stack easily and effortlessy. However, if for whatever reason that is not possibile, read further. Add this method somewhere in your code:
 ```java
 public String getSessionCookie(PersistentCookieStore persistentCookieStore, 
                                String sessionCookieName) {
@@ -97,7 +99,7 @@ If `sessionCookieValue` is not null, add this statement in the upload request, b
 Where `sessionCookieName` is a string containing the name of your session cookie, defined somewhere in your code.
 
 ### Logging <a name="logging"></a>
-By default the library logging is disabled. Starting from release 2.1 (not released yet), you can enable debug log by invoking:
+By default the library logging is disabled. Starting from release 2.1+, you can enable debug log by invoking:
 ```java
 Logger.setLogLevel(LogLevel.DEBUG);
 ```
