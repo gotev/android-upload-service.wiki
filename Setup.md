@@ -50,6 +50,7 @@ or
 
 UploadService.HTTP_STACK = new OkHttpStack(); // a new client will be automatically created
 ```
+Note that `uploadservice-okhttp` module depends on `OkHttp` 3.2.0
 
 Check [OkHttpStack](https://github.com/gotev/android-upload-service/blob/master/uploadservice-okhttp/src/main/java/net/gotev/uploadservice/okhttp/OkHttpStack.java) and [HurlStack](https://github.com/gotev/android-upload-service/blob/master/uploadservice/src/main/java/net/gotev/uploadservice/http/impl/HurlStack.java) to see the configuration options that you have out of the box.
 
