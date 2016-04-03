@@ -35,6 +35,8 @@ public class Initializer extends Application {
 ```
 and now you're ready to rock! 
 
+#### Use custom HTTP stack
+
 Starting from release 2.1+, you can also specify a custom HTTP stack to be used by the library.
 By default it uses Android standard's `HttpURLConnection` (a.k.a. `HurlStack`), but `OkHttp` is also supported.
 To use `OkHttp`, add also this to your dependencies:
