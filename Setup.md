@@ -59,6 +59,8 @@ UploadService.HTTP_STACK = new OkHttpStack(); // a new client will be automatica
 
 Check [OkHttpStack](https://github.com/gotev/android-upload-service/blob/master/uploadservice-okhttp/src/main/java/net/gotev/uploadservice/okhttp/OkHttpStack.java) and [HurlStack](https://github.com/gotev/android-upload-service/blob/master/uploadservice/src/main/java/net/gotev/uploadservice/http/impl/HurlStack.java) to see the configuration options that you have out of the box.
 
+If you want to implement your own HTTP stack, [read this](https://github.com/gotev/android-upload-service/wiki/Advanced%20topics#custom-http-stack-implementation-).
+
 ### Setup Troubleshooting
 #### Android Support Libraries version mismatch
 Android Upload Service depends on Android Support v4 and Android AppCompat v7 libraries, to guarantee compatibility for notifications across different Android versions. When your app uses different versions of the support libraries than the ones upon which Android Upload Service depends, you may encounter compilation issues. By using Gradle, there is a solution to this problem.<br>
