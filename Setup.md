@@ -39,6 +39,9 @@ and now you're ready to rock!
 
 Starting from release 2.1+, you can also specify a custom HTTP stack to be used by the library.
 By default it uses Android standard's `HttpURLConnection` (a.k.a. `HurlStack`), but `OkHttp` is also supported.
+
+>Note that starting from Android 4.4 KitKat, OkHttp is used internally to provide HttpUrlConnection implementation, as reported [here](https://twitter.com/JakeWharton/status/482563299511250944). However, the version used is old and has some known bugs (e.g. [#114](https://github.com/gotev/android-upload-service/issues/114)), so if your app targets Android < 5.0, I suggest you to switch to the `OkHttp` stack implementation, to be sure to have a consistent behaviour across all Android versions and to have the most updated version of `OkHttp` as well.
+
 To use `OkHttp`, add also this to your dependencies:
 ```
 compile 'net.gotev:uploadservice-okhttp:2.1@aar'
