@@ -14,8 +14,11 @@ dependencies {
     compile 'net.gotev:uploadservice:2.1@aar'
 }
 ```
-If you're upgrading to 2.x from 1.6, read [2.0 migration notes](https://github.com/gotev/android-upload-service/releases/tag/2.0).
-If you're upgrading to 2.x from 1.5 or older releases, [read 1.6 migration notes first](https://github.com/gotev/android-upload-service/releases/tag/1.6).
+If you're upgrading from an older release:
+* from 1.6 to 2.1, read [2.0 migration notes](https://github.com/gotev/android-upload-service/releases/tag/2.0)
+* from 1.5 to 1.6, read [1.6 migration notes](https://github.com/gotev/android-upload-service/releases/tag/1.6)
+
+So for example if you are upgrading from 1.5 to 2.1, you have to read 1.6 and 2.0 migration notes.
 
 To start using the library, you have to initialize it in your [Application subclass](http://developer.android.com/reference/android/app/Application.html):
 ```java
