@@ -17,7 +17,7 @@ If you have discovered a bug in the library, create a new issue here and add all
 
 When posting code, logs or stack traces, please use the following Markdown syntax to improve readability:
 <pre>
-```
+```java
 your code, log or stack trace
 ```
 </pre>
