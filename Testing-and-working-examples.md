@@ -19,5 +19,5 @@ In the [<b>examples</b>](https://github.com/gotev/android-upload-service/tree/ma
     npm install
     npm start
     ```
-    Follow the instructions and the output that you will get in the console.
+    Follow the instructions and the output that you will get in the console. Next times you need to start the demo server, just navigate to its folder from the terminal and execute: `npm start`
   * <b>PHP (HTTP Multipart only)</b>. You need a running web server (e.g. Apache + PHP) in which to put the script. To get up and running in minutes you can use a solution like [XAMPP (supports Windows, OS X and Linux)](https://www.apachefriends.org/download.html).
