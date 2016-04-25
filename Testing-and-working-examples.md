@@ -11,10 +11,12 @@ In the [<b>examples</b>](https://github.com/gotev/android-upload-service/tree/ma
 * A simple Android application that uses this library. It's a proof of concept. You can do much more with the library to best suit your specific scenario. Check [JavaDocs](http://gotev.github.io/android-upload-service/javadoc/) to discover all the features. 
 
 * Demo servers which handle uploads:
-  * <b>node.js (HTTP Multipart and Binary)</b>. This is the server implementation used in development, as it's the most easy to get up and running in a matter of minutes, it's flexible and it's possible to make rapid changes when needed. You need to have node.js and npm installed. [Refer to this guide](https://nodejs.org/en/download/package-manager/). To run the server, open a terminal, navigate to ```examples/server-nodejs``` folder and simply execute:
+  * <b>node.js (HTTP Multipart and Binary)</b>. This is the server implementation used in development, as it's the most easy to get up and running in a matter of minutes, it's flexible and it's possible to make rapid changes when needed. You need to have node.js and npm installed. [Refer to this guide](https://nodejs.org/en/download/package-manager/). To run the server, open a terminal, check out the project sources, navigate to ```examples/server-nodejs``` folder and launch the server:
 
     ```
-    npm install (only the first time)
+    git clone https://github.com/gotev/android-upload-service.git
+    cd android-upload-service/examples/server-nodejs/
+    npm install
     npm start
     ```
     Follow the instructions and the output that you will get in the console.
