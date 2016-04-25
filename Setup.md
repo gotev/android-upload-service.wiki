@@ -1,3 +1,9 @@
+#### Gradle
+```
+dependencies {
+    compile 'net.gotev:uploadservice:2.1'
+}
+```
 #### Maven
 ```
 <dependency>
@@ -8,12 +14,6 @@
 </dependency>
 ```
 
-#### Gradle
-```
-dependencies {
-    compile 'net.gotev:uploadservice:2.1'
-}
-```
 If you're upgrading from an older release:
 * from 1.6 to 2.1, read [2.0 migration notes](https://github.com/gotev/android-upload-service/releases/tag/2.0)
 * from 1.5 to 1.6, read [1.6 migration notes](https://github.com/gotev/android-upload-service/releases/tag/1.6)
