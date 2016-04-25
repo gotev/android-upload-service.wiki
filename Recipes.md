@@ -105,7 +105,7 @@ Logger.setLogLevel(LogLevel.DEBUG);
 ```
 You can adjust the level of detail from DEBUG to OFF.
 
-The library default logger uses `android.util.Log`, but you can override that by providing your own logger implementation like this:
+The library default logger uses `android.util.Log`. If you want to redirect logs to different output or use a different logger, you can provide your own delegate implementation like this:
 ```java
 Logger.setLoggerDelegate(new Logger.LoggerDelegate() {
     @Override
