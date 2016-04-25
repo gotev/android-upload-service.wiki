@@ -11,7 +11,7 @@
 #### Gradle
 ```
 dependencies {
-    compile 'net.gotev:uploadservice:2.1@aar'
+    compile 'net.gotev:uploadservice:2.1'
 }
 ```
 If you're upgrading from an older release:
@@ -47,7 +47,7 @@ By default it uses Android standard's `HttpURLConnection` (a.k.a. `HurlStack`), 
 
 To use `OkHttp`, add also this to your dependencies:
 ```
-compile 'net.gotev:uploadservice-okhttp:2.1@aar'
+compile 'net.gotev:uploadservice-okhttp:2.1'
 ```
 and then you can do the following when you perform the initialization:
 ```java
