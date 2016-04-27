@@ -2,7 +2,7 @@ To listen for the status of the upload tasks, use the provided [UploadServiceBro
 
 * use it inside a `Service` or `Activity` (check [register](http://gotev.github.io/android-upload-service/javadoc/net/gotev/uploadservice/UploadServiceBroadcastReceiver.html#register-android.content.Context-) and [unregister](http://gotev.github.io/android-upload-service/javadoc/net/gotev/uploadservice/UploadServiceBroadcastReceiver.html#unregister-android.content.Context-) methods JavaDoc for detailed instructions)
 
-* create a new class (e.g. MyReceiver) which extends `UploadServiceBroadcastReceiver`, add your business logic in it and then register it as a broadcast receiver in your manifest, with the intent filter `com.yourcompany.yourapp.uploadservice.broadcast.status`. This way you can listen for events independently from your activities. Change `com.yourcompany.yourapp` with whatever you have set as `UploadService.NAMESPACE` in the initial setup:
+* create a new class (e.g. MyReceiver) which extends `UploadServiceBroadcastReceiver`, add your business logic in it and then register it as a broadcast receiver in your manifest, with the intent filter `com.yourcompany.yourapp.uploadservice.broadcast.status`. This way you can listen for events independently from your activities and services. Change `com.yourcompany.yourapp` with whatever you have set as `UploadService.NAMESPACE` in the initial setup:
 ```xml
 <receiver android:name="MyReceiver">
     <intent-filter>
