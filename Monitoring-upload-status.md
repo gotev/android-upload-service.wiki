@@ -8,7 +8,9 @@ To listen for the status of the upload tasks, use the provided [UploadServiceBro
     </intent-filter>
 </receiver>
 ```
-Override its methods to add your own business logic. Example on how to use it in an activity:
+Override its methods to add your own business logic. 
+
+Example on how to use it in an activity:
 
 ```java
 public class YourActivity extends Activity {
