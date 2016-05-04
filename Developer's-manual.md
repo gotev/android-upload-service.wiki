@@ -3,7 +3,7 @@
 This page explains the Android Upload Service architecture, how it works inside and the conventions that have been used. The purpose is to ease other developers like you, who wants to extend the library by adding new features or improve the existing ones. Here I assume that you are familiar with the library and you already know how to use it and how it works as a "black box". After you read this, it shouldn't be a "black box" anymore.
 
 ## The architecture
-
+![Upload Service Architecture](http://www.gotev.net/images/uploadservice-architecture.png)
 
 At the core of the architecture there's an [Android Service](http://developer.android.com/guide/components/services.html) which uses a `ThreadPoolExecutor` inside to be able to handle multiple parallel uploads in the background, each one in its own thread.
 
