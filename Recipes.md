@@ -1,4 +1,4 @@
-### HTTP multipart/form-data Upload ([RFC2388](https://tools.ietf.org/html/rfc2388)) <a name="multipart"></a>
+### HTTP multipart/form-data upload ([RFC2388](https://tools.ietf.org/html/rfc2388)) <a name="multipart"></a>
 This is the most common way to upload files on a server. It's the same kind of request that browsers do when you use the `<form>` tag with one or more files. Here's a minimal example:
 
 ```java
