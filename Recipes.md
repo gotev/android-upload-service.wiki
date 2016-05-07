@@ -1,4 +1,4 @@
-### HTTP Multipart Upload <a name="multipart"></a>
+### HTTP multipart/form-data Upload ([RFC2388](https://tools.ietf.org/html/rfc2388)) <a name="multipart"></a>
 This is the most common way to upload files on a server. It's the same kind of request that browsers do when you use the `<form>` tag with one or more files. Here's a minimal example:
 
 ```java
@@ -19,7 +19,7 @@ This upload request type lets you add multiple files per request, custom headers
 
 To discover all the available options, check [MultipartUploadRequest JavaDocs](http://gotev.github.io/android-upload-service/javadoc/net/gotev/uploadservice/MultipartUploadRequest.html)
 
-### Binary Upload <a name="binary"></a>
+### HTTP binary upload <a name="binary"></a>
 The binary upload uses a single file as the raw body of the upload request.
 Here's a minimal example:
 
