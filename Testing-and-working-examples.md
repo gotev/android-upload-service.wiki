@@ -3,9 +3,6 @@ To test Android Upload Service, you have the following choices:
 * Use one of the server implementations provided in the examples (read below)
 * Use the excellent http://www.posttestserver.com/ (bear in mind that the data you post there is public!) for HTTP Multipart requests
 
-> <i><b>My advice:</b></i><br>
-> When dealing with network app debugging, [Wireshark](https://www.wireshark.org/) is your best friend to find where the real problem is. If you are not familiar with it, I suggest you to learn it, as it will have a positive impact your career as a network programmer. [Top 10 reasons to learn Wireshark](http://searchnetworking.techtarget.com/feature/Top-10-reasons-to-learn-Wireshark-the-open-source-network-analyzer).
-
 In the [<b>examples</b>](https://github.com/gotev/android-upload-service/tree/master/examples) folder you will find:
 
 * A simple Android application that uses this library. It's a proof of concept. You can do much more with the library to best suit your specific scenario. Check [JavaDocs](http://gotev.github.io/android-upload-service/javadoc/) to discover all the features. 
