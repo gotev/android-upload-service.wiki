@@ -17,7 +17,7 @@ If you have discovered a bug in the library, create a new issue here and add all
 * the code you use to make the request, 
 * log from LogCat (enable [debug log](https://github.com/gotev/android-upload-service/wiki/Recipes#logging-))
 * log from your server (replace sensible data)
-* what did you expected
+* what did you expect
 * what happened instead
 * version of Android
 * version of Android Upload Service
