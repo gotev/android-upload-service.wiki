@@ -13,7 +13,7 @@ Remember, there's nothing more annoying than:
 You've just won a one way ticket to the hell :smile: 
 
 ### Bug reporting
-If you have discovered a bug in the library, create a new issue here and add all the details to be able to reproduce and address the error you encountered:
+If you have discovered a bug in the library, create a new issue and add all the details to be able to reproduce and address the error you encountered:
 * the code you use to make the request, 
 * log from LogCat (enable [debug log](https://github.com/gotev/android-upload-service/wiki/Recipes#logging-))
 * log from your server (replace sensible data)
