@@ -15,7 +15,7 @@ public void uploadMultipart(final Context context) {
     }
 }
 ```
-This upload request type lets you add multiple files per request, custom headers and parameters. By default `US-ASCII` charset is used, but if you want to add non-latin file names and parameters, just add `.setUtf8Charset()` when you build the request.
+This upload request type lets you add multiple files per request, custom headers (do not set headers in interceptors if you use `OkHttp` as explained in [#122](https://github.com/gotev/android-upload-service/issues/122)) and parameters. By default `US-ASCII` charset is used, but if you want to add non-latin file names and parameters, just add `.setUtf8Charset()` when you build the request.
 
 To discover all the available options, check [MultipartUploadRequest JavaDocs](http://gotev.github.io/android-upload-service/javadoc/net/gotev/uploadservice/MultipartUploadRequest.html)
 
@@ -37,7 +37,7 @@ public void uploadBinary(final Context context) {
     }
 }
 ```
-This upload request type allows you to upload only one file per request and to add custom headers. You can't add request parameters. It is more bandwidth efficient than HTTP/Multipart if all you need is to upload only one file to a server, without passing additional data in the request. If you want to pass the original file name to your server using this kind of request, the only way you can do it is by setting a custom header. Bear in mind that HTTP headers are encoded in US-ASCII, so don't use non-latin values.
+This upload request type allows you to upload only one file per request and to add custom headers (do not set headers in interceptors if you use `OkHttp` as explained in [#122](https://github.com/gotev/android-upload-service/issues/122)). You can't add request parameters. It is more bandwidth efficient than HTTP/Multipart if all you need is to upload only one file to a server, without passing additional data in the request. If you want to pass the original file name to your server using this kind of request, the only way you can do it is by setting a custom header. Bear in mind that HTTP headers are encoded in US-ASCII, so don't use non-latin values.
 
 To discover all the available options, check [BinaryUploadRequest JavaDocs](http://gotev.github.io/android-upload-service/javadoc/net/gotev/uploadservice/BinaryUploadRequest.html)
 
