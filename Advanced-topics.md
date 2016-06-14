@@ -1,3 +1,14 @@
+### Tune retry backoff algorthm <a name="backoff"></a>
+When an upload fails, Android Upload Service will automatically retry it if you have invoked `setMaxRetries` on the upload request object. To optimize network usage, every retry will be made some time after each failure. If a subsequent failure happens, the next attempt will be furtherly delayed, and so on. In this way if your network drops at some time, you will not experience a burst in subsequent upload attempts, which drains your battery.
+
+Backoff algorithm is ruled by the following constants, which you can tune as you wish starting from release 3.0:
+
+* `UploadService.INITIAL_RETRY_WAIT_TIME`: sets the time to wait in milliseconds before the next attempt when an upload fails for the first time. From the second time onwards, this value will be multiplied by `UploadService.BACKOFF_MULTIPLIER` to get the time to wait before the next attempt.
+* `UploadService.BACKOFF_MULTIPLIER`: sets the backoff timer multiplier. By default is set to 10, so every time that an upload fails, the time to wait between retries will be multiplied by 10. E.g. if the first time the wait time is 1s, the second time it will be 10s and the third time it will be 100s.
+* `UploadService.MAX_RETRY_WAIT_TIME`: Sets the maximum time to wait in milliseconds between two upload attempts. This is useful because every time an upload fails, the wait time gets multiplied by `UploadService.BACKOFF_MULTIPLIER` and it's not convenient that the value grows indefinitely.
+
+[Refer to the code](https://github.com/gotev/android-upload-service/blob/master/uploadservice/src/main/java/net/gotev/uploadservice/UploadService.java#L80) for further reference.
+
 ### How to use self-signed certificates <a name="certificates"></a>
 For security reasons, the library doesn't accept self-signed certificates by default when using HTTPS connections, but you can enable them if you need it. [Read this](https://gist.github.com/gotev/6784c1303793c6ee9e56).
 
