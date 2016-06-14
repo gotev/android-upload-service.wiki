@@ -1,4 +1,4 @@
-### Tune retry backoff algorthm <a name="backoff"></a>
+### Tune exponential backoff algorithm <a name="backoff"></a>
 When an upload fails, Android Upload Service will automatically retry it if you have invoked `setMaxRetries` on the upload request object. To optimize network usage, every retry will be made some time after each failure. If a subsequent failure happens, the next attempt will be furtherly delayed, and so on. In this way if your network drops at some time, you will not experience a burst in subsequent upload attempts, which drains your battery.
 
 Backoff algorithm is ruled by the following constants, which you can tune as you wish starting from release 3.0:
