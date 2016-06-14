@@ -15,7 +15,7 @@ public void uploadMultipart(final Context context) {
     }
 }
 ```
-This upload request type lets you add multiple files per request, custom headers (do not set headers in interceptors if you use `OkHttp` as explained in [#122](https://github.com/gotev/android-upload-service/issues/122)) and parameters. By default `US-ASCII` charset is used, but if you want to add non-latin file names and parameters, just add `.setUtf8Charset()` when you build the request.
+This upload request type lets you add multiple files per request, custom headers (do not set headers in interceptors if you use `OkHttp` as explained in [#122](https://github.com/gotev/android-upload-service/issues/122)) and parameters. By default `US-ASCII` charset is used, but if you want to add non-latin file names and parameters, just add `.setUtf8Charset()` when you build the request. Bear in mind that this upload type does not support resuming failed uploads, as described in the RFC, so if an upload fails at some point, the temporary data will be discarded automatically by your server and the upload will start from the beginning on the next request.
 
 To discover all the available options, check [MultipartUploadRequest JavaDocs](http://gotev.github.io/android-upload-service/javadoc/net/gotev/uploadservice/MultipartUploadRequest.html)
 
