@@ -45,6 +45,17 @@ To discover all the available options, check [BinaryUploadRequest JavaDocs](http
 When you create an upload request (like shown above), you will get a unique string which identifies the upload task. Save that string somewhere as you will need it to [monitor upload status](https://github.com/gotev/android-upload-service/wiki/Monitoring-upload-status) and to be able to [stop the upload task](#stop-upload-tasks).<br>
 If you need it, you can generate an uploadID yourself and pass it to the constructor of the upload request that you are creating. When doing that, be careful to always generate unique strings to avoid problems.
 
+### Notification configuration
+Starting from release 3.0, you can also use [placeholders](https://github.com/gotev/android-upload-service/blob/master/uploadservice/src/main/java/net/gotev/uploadservice/Placeholders.java) in notification strings:
+```java
+UploadNotificationConfig notificationConfig = new UploadNotificationConfig()
+    .setTitle("File upload")
+    .setInProgressMessage("Uploading at [[UPLOAD_RATE]] ([[PROGRESS]])")
+    .setErrorMessage("Error while uploading")
+    .setCompletedMessage("Upload completed successfully in [[ELAPSED_TIME]]");
+```
+Refer to [UploadNotificationConfig](http://gotev.github.io/android-upload-service/javadoc/net/gotev/uploadservice/UploadNotificationConfig.html) for all the available configuration options.
+
 ### HTTP Basic Auth <a name="basic-auth"></a>
 If you use Basic Auth authentication, you can simply set your username and password like this when you build the requests:
 ```java
