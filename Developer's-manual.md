@@ -1,5 +1,4 @@
-## NOTICE!! This is work in progress and it refers to the upcoming 3.0 release. It will be completed by the time the release will be ready
-
+## NOTICE!! This is work in progress and it refers to the upcoming 3.0 release.
 This page explains the Android Upload Service architecture, how it works inside and the conventions that have been used. The purpose is to ease other developers like you, who wants to extend the library by adding new features or improve the existing ones. Here I assume that you are familiar with the library and you already know how to use it and how it works as a "black box". After you read this, it shouldn't be a "black box" anymore.
 
 ## The architecture
