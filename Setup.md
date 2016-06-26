@@ -1,7 +1,7 @@
 #### Gradle
 ```
 dependencies {
-    compile 'net.gotev:uploadservice:2.1'
+    compile 'net.gotev:uploadservice:3.0'
 }
 ```
 #### Maven
@@ -9,7 +9,7 @@ dependencies {
 <dependency>
   <groupId>net.gotev</groupId>
   <artifactId>uploadservice</artifactId>
-  <version>2.1</version>
+  <version>3.0</version>
   <type>aar</type>
 </dependency>
 ```
