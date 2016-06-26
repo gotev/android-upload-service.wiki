@@ -36,7 +36,7 @@ public class Initializer extends Application {
     }
 }
 ```
-and now you're ready to rock! 
+and now you're ready to rock! At this point you can also tune other library settings. Refer to the [Advanced topics](https://github.com/gotev/android-upload-service/wiki/Advanced-topics) Wiki page.
 
 #### Use custom HTTP stack
 
