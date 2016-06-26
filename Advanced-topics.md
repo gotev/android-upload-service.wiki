@@ -14,7 +14,7 @@ By default, UploadService gets initialized with a pool of threads equal to the n
 ```java
 UploadService.UPLOAD_POOL_SIZE
 ```
-in your Application initializer.
+in your Application initializer. If you set this value to 1, you will have only one upload task at a time.
 
 ### How to use self-signed certificates <a name="certificates"></a>
 For security reasons, the library doesn't accept self-signed certificates by default when using HTTPS connections, but you can enable them if you need it. [Read this](https://gist.github.com/gotev/6784c1303793c6ee9e56).
