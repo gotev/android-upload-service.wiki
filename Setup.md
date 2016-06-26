@@ -15,6 +15,7 @@ dependencies {
 ```
 
 If you're upgrading from an older release:
+* from 2.1 to 3.0, read [3.0 migration notes](https://github.com/gotev/android-upload-service/releases/tag/3.0)
 * from 1.6 to 2.1, read [2.0 migration notes](https://github.com/gotev/android-upload-service/releases/tag/2.0)
 * from 1.5 to 1.6, read [1.6 migration notes](https://github.com/gotev/android-upload-service/releases/tag/1.6)
 
