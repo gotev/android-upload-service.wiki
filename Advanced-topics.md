@@ -9,6 +9,13 @@ Backoff algorithm is ruled by the following constants, which you can tune as you
 
 [Refer to the code](https://github.com/gotev/android-upload-service/blob/master/uploadservice/src/main/java/net/gotev/uploadservice/UploadService.java#L80) for further reference.
 
+### Tune the number of parallel uploads
+By default, UploadService gets initialized with a pool of threads equal to the number of processors on your device, as you can see [here](https://github.com/gotev/android-upload-service/blob/master/uploadservice/src/main/java/net/gotev/uploadservice/UploadService.java#L40). So, for example, if you have a quad-core device, the number of maximum parallel uploads will be 4. You can tune that by setting:
+```java
+UploadService.UPLOAD_POOL_SIZE
+```
+in your Application initializer.
+
 ### How to use self-signed certificates <a name="certificates"></a>
 For security reasons, the library doesn't accept self-signed certificates by default when using HTTPS connections, but you can enable them if you need it. [Read this](https://gist.github.com/gotev/6784c1303793c6ee9e56).
 
