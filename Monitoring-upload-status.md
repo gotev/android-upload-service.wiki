@@ -43,21 +43,25 @@ To listen for the status of the upload tasks, you have the following choices:
 private UploadServiceBroadcastReceiver broadcastReceiver = new UploadServiceBroadcastReceiver() {
         @Override
         public void onProgress(UploadInfo uploadInfo) {
+            // Context context = getReceiverContext();
             // your code here
         }
 
         @Override
         public void onCancelled(UploadInfo uploadInfo) {
+            // Context context = getReceiverContext();
             // your code here
         }
 
         @Override
         public void onError(UploadInfo uploadInfo, Exception exception) {
+            // Context context = getReceiverContext();
             // your code here
         }
 
         @Override
         public void onCompleted(UploadInfo uploadInfo, ServerResponse serverResponse) {
+            // Context context = getReceiverContext();
             // your code here
         }
     };
@@ -81,16 +85,19 @@ private UploadServiceBroadcastReceiver broadcastReceiver = new UploadServiceBroa
 
         @Override
         public void onCancelled(UploadInfo uploadInfo) {
+            // Context context = getReceiverContext();
             // your code here
         }
 
         @Override
         public void onError(UploadInfo uploadInfo, Exception exception) {
+            // Context context = getReceiverContext();
             // your code here
         }
 
         @Override
         public void onCompleted(UploadInfo uploadInfo, ServerResponse serverResponse) {
+            // Context context = getReceiverContext();
             // your code here
         }
     }
