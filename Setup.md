@@ -1,7 +1,7 @@
 #### Gradle
 ```
 dependencies {
-    compile 'net.gotev:uploadservice:3.0'
+    compile 'net.gotev:uploadservice:3.0.1'
 }
 ```
 #### Maven
@@ -9,7 +9,7 @@ dependencies {
 <dependency>
   <groupId>net.gotev</groupId>
   <artifactId>uploadservice</artifactId>
-  <version>3.0</version>
+  <version>3.0.1</version>
   <type>aar</type>
 </dependency>
 ```
@@ -48,7 +48,7 @@ By default it uses Android standard's `HttpURLConnection` (a.k.a. `HurlStack`), 
 
 To use `OkHttp`, add also this to your dependencies:
 ```
-compile 'net.gotev:uploadservice-okhttp:3.0'
+compile 'net.gotev:uploadservice-okhttp:3.0.1'
 ```
 and then you can do the following when you perform the initialization:
 ```java
@@ -59,7 +59,7 @@ or
 
 UploadService.HTTP_STACK = new OkHttpStack(); // a new client will be automatically created
 ```
-`uploadservice-okhttp` module depends on `OkHttp` 3.2.0. Bear in mind that you can't use request interceptors to set request headers and parameters ([#122](https://github.com/gotev/android-upload-service/issues/122#issuecomment-217398645)). You have to set them using the proper UploadRequest methods.
+`uploadservice-okhttp` module depends on `OkHttp` 3.4.1. Bear in mind that you can't use request interceptors to set request headers and parameters ([#122](https://github.com/gotev/android-upload-service/issues/122#issuecomment-217398645)). You have to set them using the proper UploadRequest methods.
 
 Check [OkHttpStack](https://github.com/gotev/android-upload-service/blob/master/uploadservice-okhttp/src/main/java/net/gotev/uploadservice/okhttp/OkHttpStack.java) and [HurlStack](https://github.com/gotev/android-upload-service/blob/master/uploadservice/src/main/java/net/gotev/uploadservice/http/impl/HurlStack.java) to see the configuration options that you have out of the box.
 
