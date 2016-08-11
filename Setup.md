@@ -1,7 +1,7 @@
 #### Gradle
 ```
 dependencies {
-    compile 'net.gotev:uploadservice:3.0.1'
+    compile 'net.gotev:uploadservice:3.0.2'
 }
 ```
 #### Maven
@@ -9,7 +9,7 @@ dependencies {
 <dependency>
   <groupId>net.gotev</groupId>
   <artifactId>uploadservice</artifactId>
-  <version>3.0.1</version>
+  <version>3.0.2</version>
   <type>aar</type>
 </dependency>
 ```
@@ -48,7 +48,7 @@ By default it uses Android standard's `HttpURLConnection` (a.k.a. `HurlStack`), 
 
 To use `OkHttp`, add also this to your dependencies:
 ```
-compile 'net.gotev:uploadservice-okhttp:3.0.1'
+compile 'net.gotev:uploadservice-okhttp:3.0.2'
 ```
 and then you can do the following when you perform the initialization:
 ```java
