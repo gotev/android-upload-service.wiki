@@ -26,9 +26,11 @@ Here's a minimal example:
 ``` java
 public void uploadBinary(final Context context) {
     try {
+        String filePath = "/absolute/path/to/file";
         String uploadId =
           new BinaryUploadRequest(context, "http://upload.server.com/path")
-            .setFileToUpload("/absolute/path/to/your/file")
+            .setFileToUpload(filePath)
+            .addHeader("file-name", new File(filePath).getName())
             .setNotificationConfig(new UploadNotificationConfig())
             .setMaxRetries(2)
             .startUpload();
