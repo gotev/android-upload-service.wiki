@@ -25,6 +25,7 @@ If you have discovered a bug in the library, create a new issue and add all the 
 [Here](http://coenjacobs.me/2013/12/06/effective-bug-reports-on-github/) there's a nice blog post about effective bug reports.
 If you already know how to fix the bug, send a pull request.
 
+### Readability
 When posting code, logs or stack traces, please use the following Markdown syntax to improve readability:
 <pre>
 ```java
