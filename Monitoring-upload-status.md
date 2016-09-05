@@ -23,6 +23,9 @@ To listen for the status of the upload tasks, you have the following choices:
                      @Override
                      public void onCompleted(UploadInfo uploadInfo, ServerResponse serverResponse) {
                         // your code here
+                        // if you have mapped your server response to a POJO, you can easily get it:
+                        // YourClass obj = new Gson().fromJson(serverResponse.getBodyAsString(), YourClass.class);
+
                      }
 
                      @Override
