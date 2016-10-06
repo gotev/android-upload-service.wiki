@@ -16,5 +16,5 @@ If something is not working as expected when you perform an upload and you can't
 ### Android 6.0 Permissions
 Permissions needed by the library are listed in the [manifest](https://github.com/gotev/android-upload-service/blob/master/uploadservice/src/main/AndroidManifest.xml#L5). As stated [here](http://developer.android.com/guide/topics/security/permissions.html#normal-dangerous), only `android.permission.WRITE_EXTERNAL_STORAGE` is considered dangerous, so you have to make sure that your apps has that permission granted. It's needed to be able to select files for upload and delete successfully uploaded files.
 
-### Enable TLS 1.2 on Pre-Lollipop (Android API < 21)
+### SSLHandshakeException on Android 4 (Android API < 21)
 If your server uses modern certificates which support TLS 1.2, you may have problems on older Android devices. This is due to the fact that TLS 1.2 is not enabled by default on those devices even if it's implemented, so you may have `SSLHandshakeException`. Check [this issue](https://github.com/gotev/android-upload-service/issues/198) to solve this problem.
