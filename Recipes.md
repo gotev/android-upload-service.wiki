@@ -8,6 +8,7 @@ public void uploadMultipart(final Context context) {
     try {
         String uploadId =
           new MultipartUploadRequest(context, "http://upload.server.com/path")
+            // starting from 3.1+, you can also use content:// URI string instead of absolute file
             .addFileToUpload("/absolute/path/to/your/file", "your-param-name")
             .setNotificationConfig(new UploadNotificationConfig())
             .setMaxRetries(2)
@@ -28,6 +29,7 @@ Here's a minimal example:
 ``` java
 public void uploadBinary(final Context context) {
     try {
+        // starting from 3.1+, you can also use content:// URI string instead of absolute file
         String filePath = "/absolute/path/to/file";
         String uploadId =
           new BinaryUploadRequest(context, "http://upload.server.com/path")
