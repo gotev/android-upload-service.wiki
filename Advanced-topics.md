@@ -26,4 +26,9 @@ Android Upload Service tries its best to upload files. You can in fact set the m
 If you want to start uploads or retry them based on the remote server's reachability status, [Android Host Monitor](https://github.com/gotev/android-host-monitor) may be useful to you in combination with this library.
 
 ### Custom HTTP stack implementation <a name="custom-http-stack"></a>
-By default, the library uses the `HttpURLConnection` stack to perform uploads. However, starting from release 2.1+, you can use also `OkHttp` (check Setup wiki page) or provide your own implementation! All you need to do is implement [HttpStack and HttpConnection interfaces](https://github.com/gotev/android-upload-service/tree/master/uploadservice/src/main/java/net/gotev/uploadservice/http). Refer to the default implementation for an example on how it's done. You can also see how to create a completely new project which provides a custom HTTP stack by looking at how the `uploadservice-okhttp` module is made.
+By default, the library uses the `HttpURLConnection` stack to perform uploads. However, starting from release 2.1+, you can use also `OkHttp` (check Setup wiki page) or provide your own implementation! To provide a new stack implementation, you should implement the following interfaces in three classes:
+* HttpStack
+* HttpStackConnection
+* BodyWriter
+
+Check [interfaces source codes and default implementation](https://github.com/gotev/android-upload-service/tree/master/uploadservice/src/main/java/net/gotev/uploadservice/http). You can also see how to create a completely new project which provides a custom HTTP stack by looking at how the `uploadservice-okhttp` module is made.
