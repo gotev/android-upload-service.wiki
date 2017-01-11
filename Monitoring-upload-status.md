@@ -17,17 +17,17 @@ To listen for the status of the upload tasks, you have the following choices:
                 .setMaxRetries(2)
                 .setDelegate(new UploadStatusDelegate() {
                      @Override
-                     public void onProgress(UploadInfo uploadInfo) {
+                     public void onProgress(Context context, UploadInfo uploadInfo) {
                          // your code here
                      }
 
                      @Override
-                     public void onError(UploadInfo uploadInfo, Exception exception) {
+                     public void onError(Context context, UploadInfo uploadInfo, Exception exception) {
                         // your code here
                      }
 
                      @Override
-                     public void onCompleted(UploadInfo uploadInfo, ServerResponse serverResponse) {
+                     public void onCompleted(Context context, UploadInfo uploadInfo, ServerResponse serverResponse) {
                         // your code here
                         // if you have mapped your server response to a POJO, you can easily get it:
                         // YourClass obj = new Gson().fromJson(serverResponse.getBodyAsString(), YourClass.class);
@@ -35,7 +35,7 @@ To listen for the status of the upload tasks, you have the following choices:
                      }
 
                      @Override
-                     public void onCancelled(UploadInfo uploadInfo) {
+                     public void onCancelled(Context context, UploadInfo uploadInfo) {
                         // your code here
                      }
                 })
@@ -53,25 +53,25 @@ If you set the delegate inside an activity, pay attention to its lifecycle, e.g.
     ```java
 private UploadServiceBroadcastReceiver broadcastReceiver = new UploadServiceBroadcastReceiver() {
         @Override
-        public void onProgress(UploadInfo uploadInfo) {
+        public void onProgress(Context context, UploadInfo uploadInfo) {
             // Context context = getReceiverContext();
             // your code here
         }
 
         @Override
-        public void onCancelled(UploadInfo uploadInfo) {
+        public void onCancelled(Context context, UploadInfo uploadInfo) {
             // Context context = getReceiverContext();
             // your code here
         }
 
         @Override
-        public void onError(UploadInfo uploadInfo, Exception exception) {
+        public void onError(Context context, UploadInfo uploadInfo, Exception exception) {
             // Context context = getReceiverContext();
             // your code here
         }
 
         @Override
-        public void onCompleted(UploadInfo uploadInfo, ServerResponse serverResponse) {
+        public void onCompleted(Context context, UploadInfo uploadInfo, ServerResponse serverResponse) {
             // Context context = getReceiverContext();
             // your code here
         }
@@ -90,24 +90,24 @@ private UploadServiceBroadcastReceiver broadcastReceiver = new UploadServiceBroa
     ```java
     public class MyReceiver extends UploadServiceBroadcastReceiver {
         @Override
-        public void onProgress(UploadInfo uploadInfo) {
+        public void onProgress(Context context, UploadInfo uploadInfo) {
             // your code here
         }
 
         @Override
-        public void onCancelled(UploadInfo uploadInfo) {
+        public void onCancelled(Context context, UploadInfo uploadInfo) {
             // Context context = getReceiverContext();
             // your code here
         }
 
         @Override
-        public void onError(UploadInfo uploadInfo, Exception exception) {
+        public void onError(Context context, UploadInfo uploadInfo, Exception exception) {
             // Context context = getReceiverContext();
             // your code here
         }
 
         @Override
-        public void onCompleted(UploadInfo uploadInfo, ServerResponse serverResponse) {
+        public void onCompleted(Context context, UploadInfo uploadInfo, ServerResponse serverResponse) {
             // Context context = getReceiverContext();
             // your code here
         }
