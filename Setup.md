@@ -1,17 +1,6 @@
 #### Gradle
 ```
-dependencies {
-    compile 'net.gotev:uploadservice:3.0.3'
-}
-```
-#### Maven
-```
-<dependency>
-  <groupId>net.gotev</groupId>
-  <artifactId>uploadservice</artifactId>
-  <version>3.0.3</version>
-  <type>aar</type>
-</dependency>
+compile 'net.gotev:uploadservice:3.1'
 ```
 
 If you're upgrading from an older release:
@@ -39,7 +28,7 @@ public class Initializer extends Application {
 ```
 and now you're ready to rock! At this point you can also tune other library settings. Refer to the [Advanced topics](https://github.com/gotev/android-upload-service/wiki/Advanced-topics) Wiki page.
 
-#### Use custom HTTP stack
+#### Use OkHttp or other custom HTTP stack
 
 Starting from release 2.1+, you can also specify a custom HTTP stack to be used by the library.
 By default it uses Android standard's `HttpURLConnection` (a.k.a. `HurlStack`), but `OkHttp` is also supported.
@@ -48,7 +37,7 @@ By default it uses Android standard's `HttpURLConnection` (a.k.a. `HurlStack`), 
 
 To use `OkHttp`, add also this to your dependencies:
 ```
-compile 'net.gotev:uploadservice-okhttp:3.0.3'
+compile 'net.gotev:uploadservice-okhttp:3.1'
 ```
 and then you can do the following when you perform the initialization:
 ```java
@@ -59,7 +48,7 @@ or
 
 UploadService.HTTP_STACK = new OkHttpStack(); // a new client will be automatically created
 ```
-`uploadservice-okhttp` module depends on `OkHttp` 3.4.1. Bear in mind that you can't use request interceptors to set request headers and parameters ([#122](https://github.com/gotev/android-upload-service/issues/122#issuecomment-217398645)). You have to set them using the proper UploadRequest methods.
+`uploadservice-okhttp` module depends on `OkHttp` 3.5.0.
 
 Check [OkHttpStack](https://github.com/gotev/android-upload-service/blob/master/uploadservice-okhttp/src/main/java/net/gotev/uploadservice/okhttp/OkHttpStack.java) and [HurlStack](https://github.com/gotev/android-upload-service/blob/master/uploadservice/src/main/java/net/gotev/uploadservice/http/impl/HurlStack.java) to see the configuration options that you have out of the box.
 
