@@ -1,5 +1,5 @@
 #### Gradle
-```
+```groovy
 compile 'net.gotev:uploadservice:3.1'
 ```
 
@@ -58,7 +58,7 @@ If you want to implement your own HTTP stack, [read this](https://github.com/got
 #### Android Support Libraries version mismatch
 Android Upload Service depends on Android Support v4 and Android AppCompat v7 libraries, to guarantee compatibility for notifications across different Android versions. When your app uses different versions of the support libraries than the ones upon which Android Upload Service depends, you may encounter compilation issues. By using Gradle, there is a solution to this problem.<br>
 Example of an App which uses android support libraries 22.2.0:
-```
+```groovy
 apply plugin: 'com.android.application'
 
 android {
@@ -88,7 +88,7 @@ dependencies {
 }
 ```
 When for example you include:
-```
+```groovy
 compile 'net.gotev:uploadservice:2.0'
 ```
 in the `dependencies` section and you sync your gradle file, you get something like this:
@@ -100,7 +100,7 @@ Error:Execution failed for task ':app:processDebugResources'.
 > com.android.ide.common.process.ProcessException: org.gradle.process.internal.ExecException: Process 'command '/Users/alex/workspace/sdk/build-tools/21.0.0/aapt'' finished with non-zero exit value 1
 ```
 And then your Android Studio opens an xml file. To resolve this issue, you just need to add this in the `android` section of your gradle file:
-```
+```groovy
 configurations.all {
     resolutionStrategy {
         force 'com.android.support:support-v4:22.+'
