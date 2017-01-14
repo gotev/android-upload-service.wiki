@@ -30,7 +30,7 @@ If you're upgrading from an older release:
 
 So for example if you are upgrading from 1.5 to 2.1, you have to read 1.6 and 2.0 migration notes.
 
-#### Use OkHttp or other custom HTTP stack
+### Use OkHttp or other custom HTTP stack
 
 Starting from release 2.1+, you can also specify a custom HTTP stack to be used by the library.
 By default it uses Android standard's `HttpURLConnection` (a.k.a. `HurlStack`), but `OkHttp` is also supported.
