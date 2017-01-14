@@ -21,7 +21,7 @@ public class Initializer extends Application {
 ```
 and now you're ready to rock! At this point you can also tune other library settings. Refer to the [Advanced topics](https://github.com/gotev/android-upload-service/wiki/Advanced-topics) Wiki page. To start using the library, check the [Recipes](https://github.com/gotev/android-upload-service/wiki/Advanced-topics). 
 
-#### OkHttp
+### OkHttp
 
 I recommend you to also use the `OkHttp` stack. Add this to your dependencies:
 ```groovy
