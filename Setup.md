@@ -1,9 +1,9 @@
-#### Gradle
+Add this to your dependencies:
 ```groovy
 compile 'net.gotev:uploadservice:3.1'
 ```
 
-To start using the library, you have to initialize. The ideal place to do that is in your [Application subclass](http://developer.android.com/reference/android/app/Application.html):
+Before using the library, you have to initialize it. The ideal place to do that is in your [Application subclass](http://developer.android.com/reference/android/app/Application.html):
 ```java
 public class Initializer extends Application {
 
@@ -19,7 +19,28 @@ public class Initializer extends Application {
     }
 }
 ```
-and now you're ready to rock! At this point you can also tune other library settings. Refer to the [Advanced topics](https://github.com/gotev/android-upload-service/wiki/Advanced-topics) Wiki page.
+and now you're ready to rock! At this point you can also tune other library settings. Refer to the [Advanced topics](https://github.com/gotev/android-upload-service/wiki/Advanced-topics) Wiki page. To start using the library, check the [Recipes](https://github.com/gotev/android-upload-service/wiki/Advanced-topics). 
+
+#### OkHttp
+
+I recommend you to also use the `OkHttp` stack. Add this to your dependencies:
+```groovy
+compile 'net.gotev:uploadservice-okhttp:3.1'
+```
+and then you can do the following when you perform the initialization:
+```java
+OkHttpClient client = new OkHttpClient(); // create your own OkHttp client
+UploadService.HTTP_STACK = new OkHttpStack(client); // make the library use your own OkHttp client
+```
+or
+```java
+UploadService.HTTP_STACK = new OkHttpStack(); // a new client will be automatically created
+```
+`uploadservice-okhttp` module depends on `OkHttp` 3.5.0. Check [OkHttpStack](https://github.com/gotev/android-upload-service/blob/master/uploadservice-okhttp/src/main/java/net/gotev/uploadservice/okhttp/OkHttpStack.java) and [HurlStack](https://github.com/gotev/android-upload-service/blob/master/uploadservice/src/main/java/net/gotev/uploadservice/http/impl/HurlStack.java) to see the configuration options that you have out of the box.
+
+If you want to implement your own HTTP stack, [read this](https://github.com/gotev/android-upload-service/wiki/Advanced%20topics#custom-http-stack-implementation-).
+
+>Note that starting from Android 4.4 KitKat, OkHttp is used internally to provide `HttpURLConnection` implementation, as reported [here](https://twitter.com/JakeWharton/status/482563299511250944). The version used changes across different Android releases, so you may experience different behaviours and encounter some known bugs on older releases (e.g. [#114](https://github.com/gotev/android-upload-service/issues/114) on Android 4.4). To avoid having to deal with that, I suggest you to switch to the `OkHttp` stack implementation, to be sure to have a consistent behaviour across all Android versions and to have the most updated version of `OkHttp` as well.
 
 ### Upgrading from older versions
 
@@ -29,32 +50,6 @@ If you're upgrading from an older release:
 * from 1.5 to 1.6, read [1.6 migration notes](https://github.com/gotev/android-upload-service/releases/tag/1.6)
 
 So for example if you are upgrading from 1.5 to 2.1, you have to read 1.6 and 2.0 migration notes.
-
-### Use OkHttp or other custom HTTP stack
-
-Starting from release 2.1+, you can also specify a custom HTTP stack to be used by the library.
-By default it uses Android standard's `HttpURLConnection` (a.k.a. `HurlStack`), but `OkHttp` is also supported.
-
->Note that starting from Android 4.4 KitKat, OkHttp is used internally to provide `HttpURLConnection` implementation, as reported [here](https://twitter.com/JakeWharton/status/482563299511250944). The version used changes across different Android releases, so you may experience different behaviours and encounter some known bugs on older releases (e.g. [#114](https://github.com/gotev/android-upload-service/issues/114) on Android 4.4). To avoid having to deal with that, I suggest you to switch to the `OkHttp` stack implementation, to be sure to have a consistent behaviour across all Android versions and to have the most updated version of `OkHttp` as well.
-
-To use `OkHttp`, add also this to your dependencies:
-```
-compile 'net.gotev:uploadservice-okhttp:3.1'
-```
-and then you can do the following when you perform the initialization:
-```java
-OkHttpClient client = new OkHttpClient();
-UploadService.HTTP_STACK = new OkHttpStack(client); // you pass your own client
-
-or
-
-UploadService.HTTP_STACK = new OkHttpStack(); // a new client will be automatically created
-```
-`uploadservice-okhttp` module depends on `OkHttp` 3.5.0.
-
-Check [OkHttpStack](https://github.com/gotev/android-upload-service/blob/master/uploadservice-okhttp/src/main/java/net/gotev/uploadservice/okhttp/OkHttpStack.java) and [HurlStack](https://github.com/gotev/android-upload-service/blob/master/uploadservice/src/main/java/net/gotev/uploadservice/http/impl/HurlStack.java) to see the configuration options that you have out of the box.
-
-If you want to implement your own HTTP stack, [read this](https://github.com/gotev/android-upload-service/wiki/Advanced%20topics#custom-http-stack-implementation-).
 
 ### Setup Troubleshooting
 #### Android Support Libraries version mismatch
