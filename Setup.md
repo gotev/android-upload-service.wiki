@@ -3,14 +3,7 @@
 compile 'net.gotev:uploadservice:3.1'
 ```
 
-If you're upgrading from an older release:
-* from 2.1 to 3.0, read [3.0 migration notes](https://github.com/gotev/android-upload-service/releases/tag/3.0)
-* from 1.6 to 2.1, read [2.0 migration notes](https://github.com/gotev/android-upload-service/releases/tag/2.0)
-* from 1.5 to 1.6, read [1.6 migration notes](https://github.com/gotev/android-upload-service/releases/tag/1.6)
-
-So for example if you are upgrading from 1.5 to 2.1, you have to read 1.6 and 2.0 migration notes.
-
-To start using the library, you have to initialize it in your [Application subclass](http://developer.android.com/reference/android/app/Application.html):
+To start using the library, you have to initialize. The ideal place to do that is in your [Application subclass](http://developer.android.com/reference/android/app/Application.html):
 ```java
 public class Initializer extends Application {
 
@@ -27,6 +20,15 @@ public class Initializer extends Application {
 }
 ```
 and now you're ready to rock! At this point you can also tune other library settings. Refer to the [Advanced topics](https://github.com/gotev/android-upload-service/wiki/Advanced-topics) Wiki page.
+
+### Upgrading from older versions
+
+If you're upgrading from an older release:
+* from 2.1 to 3.0, read [3.0 migration notes](https://github.com/gotev/android-upload-service/releases/tag/3.0)
+* from 1.6 to 2.1, read [2.0 migration notes](https://github.com/gotev/android-upload-service/releases/tag/2.0)
+* from 1.5 to 1.6, read [1.6 migration notes](https://github.com/gotev/android-upload-service/releases/tag/1.6)
+
+So for example if you are upgrading from 1.5 to 2.1, you have to read 1.6 and 2.0 migration notes.
 
 #### Use OkHttp or other custom HTTP stack
 
