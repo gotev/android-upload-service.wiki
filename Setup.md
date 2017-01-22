@@ -38,6 +38,8 @@ UploadService.HTTP_STACK = new OkHttpStack(); // a new client will be automatica
 ```
 `uploadservice-okhttp` module depends on `OkHttp` 3.5.0. Check [OkHttpStack](https://github.com/gotev/android-upload-service/blob/master/uploadservice-okhttp/src/main/java/net/gotev/uploadservice/okhttp/OkHttpStack.java) and [HurlStack](https://github.com/gotev/android-upload-service/blob/master/uploadservice/src/main/java/net/gotev/uploadservice/http/impl/HurlStack.java) to see the configuration options that you have out of the box.
 
+[Here](https://github.com/gotev/android-upload-service/blob/master/examples/app/app/src/main/java/net/gotev/uploadservicedemo/App.java) there is a complete example of OkHttp initialization with a request interceptor and logging interceptor. It's in the demo app. You can build and run it on your device.
+
 If you want to implement your own HTTP stack, [read this](https://github.com/gotev/android-upload-service/wiki/Advanced%20topics#custom-http-stack-implementation-).
 
 >Note that starting from Android 4.4 KitKat, OkHttp is used internally to provide `HttpURLConnection` implementation, as reported [here](https://twitter.com/JakeWharton/status/482563299511250944). The version used changes across different Android releases, so you may experience different behaviours and encounter some known bugs on older releases (e.g. [#114](https://github.com/gotev/android-upload-service/issues/114) on Android 4.4). To avoid having to deal with that, I suggest you to switch to the `OkHttp` stack implementation, to be sure to have a consistent behaviour across all Android versions and to have the most updated version of `OkHttp` as well.
