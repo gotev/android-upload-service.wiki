@@ -3,7 +3,7 @@ Add this to your dependencies:
 compile 'net.gotev:uploadservice:3.2'
 ```
 
-Before using the library, you have to initialize it. The ideal place to do that is in your [Application subclass](http://developer.android.com/reference/android/app/Application.html):
+Initialize the library in your [Application subclass](http://developer.android.com/reference/android/app/Application.html):
 ```java
 public class Initializer extends Application {
 
