@@ -1,6 +1,6 @@
 Add this to your dependencies:
 ```groovy
-compile 'net.gotev:uploadservice:3.1'
+compile 'net.gotev:uploadservice:3.2'
 ```
 
 Before using the library, you have to initialize it. The ideal place to do that is in your [Application subclass](http://developer.android.com/reference/android/app/Application.html):
@@ -25,7 +25,7 @@ and now you're ready to rock! At this point you can also tune other library sett
 
 I recommend you to also use the `OkHttp` stack. Add this to your dependencies:
 ```groovy
-compile 'net.gotev:uploadservice-okhttp:3.1'
+compile 'net.gotev:uploadservice-okhttp:3.2'
 ```
 and then you can do the following when you perform the initialization:
 ```java
@@ -36,7 +36,7 @@ or
 ```java
 UploadService.HTTP_STACK = new OkHttpStack(); // a new client will be automatically created
 ```
-`uploadservice-okhttp` module depends on `OkHttp` 3.5.0. Check [OkHttpStack](https://github.com/gotev/android-upload-service/blob/master/uploadservice-okhttp/src/main/java/net/gotev/uploadservice/okhttp/OkHttpStack.java) and [HurlStack](https://github.com/gotev/android-upload-service/blob/master/uploadservice/src/main/java/net/gotev/uploadservice/http/impl/HurlStack.java) to see the configuration options that you have out of the box.
+`uploadservice-okhttp` module depends on `OkHttp` 3.+ Check [OkHttpStack](https://github.com/gotev/android-upload-service/blob/master/uploadservice-okhttp/src/main/java/net/gotev/uploadservice/okhttp/OkHttpStack.java) and [HurlStack](https://github.com/gotev/android-upload-service/blob/master/uploadservice/src/main/java/net/gotev/uploadservice/http/impl/HurlStack.java) to see the configuration options that you have out of the box.
 
 [Here](https://github.com/gotev/android-upload-service/blob/master/examples/app/app/src/main/java/net/gotev/uploadservicedemo/App.java) there is a complete example of OkHttp initialization with a request interceptor and logging interceptor. It's in the demo app. You can build and run it on your device.
 
