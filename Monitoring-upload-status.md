@@ -164,3 +164,62 @@ public class SingleUploadBroadcastReceiver extends UploadServiceBroadcastReceive
     }
 }
 ```
+It's used like this:
+```java
+public class YourActivity extends Activity implements UploadStatusDelegate {
+
+    private static final String TAG = "AndroidUploadService";
+
+    private final SingleUploadBroadcastReceiver uploadReceiver =
+            new SingleUploadBroadcastReceiver();
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        uploadReceiver.register(this);
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        uploadReceiver.unregister(this);
+    }
+
+    public void uploadMultipart() {
+        try {
+            String uploadId = UUID.randomUUID().toString();
+            uploadReceiver.setDelegate(this);
+            uploadReceiver.setUploadID(uploadId);
+
+            new MultipartUploadRequest(this, uploadId, "http://upload.server.com/path")
+                    .addFileToUpload("/absolute/path/to/your/file", "your-param-name")
+                    .setNotificationConfig(new UploadNotificationConfig())
+                    .setMaxRetries(2)
+                    .startUpload();
+
+        } catch (Exception exc) {
+            Log.e(TAG, exc.getMessage(), exc);
+        }
+    }
+
+    @Override
+    public void onProgress(Context context, UploadInfo uploadInfo) {
+        // your implementation
+    }
+
+    @Override
+    public void onError(Context context, UploadInfo uploadInfo, Exception exception) {
+        // your implementation
+    }
+
+    @Override
+    public void onCompleted(Context context, UploadInfo uploadInfo, ServerResponse serverResponse) {
+        // your implementation
+    }
+
+    @Override
+    public void onCancelled(Context context, UploadInfo uploadInfo) {
+        // your implementation
+    }
+}
+```
