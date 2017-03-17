@@ -51,7 +51,7 @@ If you set the delegate inside an activity, pay attention to its lifecycle, e.g.
 
 * Create a new subclass of [UploadServiceBroadcastReceiver](http://gotev.github.io/android-upload-service/javadoc/net/gotev/uploadservice/UploadServiceBroadcastReceiver.html) inside a `Service` or `Activity`. For detailed instructions on how to to register and unregister the broadcast receiver, refer to the [register](http://gotev.github.io/android-upload-service/javadoc/net/gotev/uploadservice/UploadServiceBroadcastReceiver.html#register-android.content.Context-) and [unregister](http://gotev.github.io/android-upload-service/javadoc/net/gotev/uploadservice/UploadServiceBroadcastReceiver.html#unregister-android.content.Context-) method javadocs.
     ```java
-private UploadServiceBroadcastReceiver broadcastReceiver = new UploadServiceBroadcastReceiver() {
+    private UploadServiceBroadcastReceiver broadcastReceiver = new UploadServiceBroadcastReceiver() {
         @Override
         public void onProgress(Context context, UploadInfo uploadInfo) {
             // Context context = getReceiverContext();
@@ -87,29 +87,72 @@ private UploadServiceBroadcastReceiver broadcastReceiver = new UploadServiceBroa
   </receiver>
     ```
 `MyReceiver.java`
-    ```java
-    public class MyReceiver extends UploadServiceBroadcastReceiver {
-        @Override
-        public void onProgress(Context context, UploadInfo uploadInfo) {
-            // your code here
-        }
-
-        @Override
-        public void onCancelled(Context context, UploadInfo uploadInfo) {
-            // Context context = getReceiverContext();
-            // your code here
-        }
-
-        @Override
-        public void onError(Context context, UploadInfo uploadInfo, Exception exception) {
-            // Context context = getReceiverContext();
-            // your code here
-        }
-
-        @Override
-        public void onCompleted(Context context, UploadInfo uploadInfo, ServerResponse serverResponse) {
-            // Context context = getReceiverContext();
-            // your code here
-        }
+```java
+public class MyReceiver extends UploadServiceBroadcastReceiver {
+    @Override
+    public void onProgress(Context context, UploadInfo uploadInfo) {
+        // your code here
     }
-    ```
+
+    @Override
+    public void onCancelled(Context context, UploadInfo uploadInfo) {
+        // Context context = getReceiverContext();
+        // your code here
+    }
+
+    @Override
+    public void onError(Context context, UploadInfo uploadInfo, Exception exception) {
+        // Context context = getReceiverContext();
+        // your code here
+    }
+
+    @Override
+    public void onCompleted(Context context, UploadInfo uploadInfo, ServerResponse serverResponse) {
+        // Context context = getReceiverContext();
+        // your code here
+    }
+}
+```
+
+## Single Upload Broadcast receiver
+There are times when you want to monitor only one particular upload task using a broadcast receiver. This can come handy to prevent you from writing some boilerplate code:
+
+```java
+public class SingleUploadBroadcastReceiver extends UploadServiceBroadcastReceiver {
+
+    private String mUploadID;
+    private UploadStatusDelegate mDelegate;
+
+    public void setUploadID(String uploadID) {
+        mUploadID = uploadID;
+    }
+
+    public void setDelegate(UploadStatusDelegate delegate) {
+        mDelegate = delegate;
+    }
+
+    public SingleUploadBroadcastReceiver() {
+        super();
+    }
+
+    @Override
+    public void onProgress(Context context, UploadInfo uploadInfo) {
+        mDelegate.onProgress(context, uploadInfo);
+    }
+
+    @Override
+    public void onError(Context context, UploadInfo uploadInfo, Exception exception) {
+        mDelegate.onError(context, uploadInfo, exception);
+    }
+
+    @Override
+    public void onCompleted(Context context, UploadInfo uploadInfo, ServerResponse serverResponse) {
+        mDelegate.onCompleted(context, uploadInfo, serverResponse);
+    }
+
+    @Override
+    public void onCancelled(Context context, UploadInfo uploadInfo) {
+        mDelegate.onCancelled(context, uploadInfo);
+    }
+}
+```
