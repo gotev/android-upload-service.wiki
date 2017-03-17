@@ -137,22 +137,30 @@ public class SingleUploadBroadcastReceiver extends UploadServiceBroadcastReceive
 
     @Override
     public void onProgress(Context context, UploadInfo uploadInfo) {
-        mDelegate.onProgress(context, uploadInfo);
+        if (uploadInfo.getUploadId().equals(mUploadID) && mDelegate != null) {
+            mDelegate.onProgress(context, uploadInfo);
+        }
     }
 
     @Override
     public void onError(Context context, UploadInfo uploadInfo, Exception exception) {
-        mDelegate.onError(context, uploadInfo, exception);
+        if (uploadInfo.getUploadId().equals(mUploadID) && mDelegate != null) {
+            mDelegate.onError(context, uploadInfo, exception);
+        }
     }
 
     @Override
     public void onCompleted(Context context, UploadInfo uploadInfo, ServerResponse serverResponse) {
-        mDelegate.onCompleted(context, uploadInfo, serverResponse);
+        if (uploadInfo.getUploadId().equals(mUploadID) && mDelegate != null) {
+            mDelegate.onCompleted(context, uploadInfo, serverResponse);
+        }
     }
 
     @Override
     public void onCancelled(Context context, UploadInfo uploadInfo) {
-        mDelegate.onCancelled(context, uploadInfo);
+        if (uploadInfo.getUploadId().equals(mUploadID) && mDelegate != null) {
+            mDelegate.onCancelled(context, uploadInfo);
+        }
     }
 }
 ```
