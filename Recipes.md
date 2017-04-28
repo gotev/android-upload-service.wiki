@@ -63,6 +63,16 @@ UploadNotificationConfig notificationConfig = new UploadNotificationConfig()
     .setErrorMessage("Error while uploading")
     .setCompletedMessage("Upload completed successfully in [[ELAPSED_TIME]]");
 ```
+
+You can also (and you are encouraged to) use your localized strings (e.g.):
+```java
+UploadNotificationConfig notificationConfig = new UploadNotificationConfig()
+    .setTitle(getString(R.string.your_title_string_key))
+    .setInProgressMessage(getString(R.string.your_progress_string_key))
+    .setErrorMessage(getString(R.string.your_error_string_key))
+    .setCompletedMessage(getString(R.string.your_success_string_key));
+```
+
 Refer to [UploadNotificationConfig](http://gotev.github.io/android-upload-service/javadoc/net/gotev/uploadservice/UploadNotificationConfig.html) for all the available configuration options.
 
 ### HTTP Basic Auth <a name="basic-auth"></a>
