@@ -78,7 +78,7 @@ If you set the delegate inside an activity, pay attention to its lifecycle, e.g.
     };
     ```
 
-* create a new class (e.g. MyReceiver) which extends [UploadServiceBroadcastReceiver](http://gotev.github.io/android-upload-service/javadoc/net/gotev/uploadservice/UploadServiceBroadcastReceiver.html), add your business logic in it and then register it as a broadcast receiver in your manifest (as shown below), with the intent filter `com.yourcompany.yourapp.uploadservice.broadcast.status`. This way you can listen for events independently from your activities and services. Change `com.yourcompany.yourapp` with whatever you have set as `UploadService.NAMESPACE` in the initial setup:
+* To listen for upload status globally in your app, create a new class (e.g. MyReceiver) which extends [UploadServiceBroadcastReceiver](http://gotev.github.io/android-upload-service/javadoc/net/gotev/uploadservice/UploadServiceBroadcastReceiver.html), add your business logic in it and then register it as a broadcast receiver in your manifest (as shown below), with the intent filter `com.yourcompany.yourapp.uploadservice.broadcast.status`. This way you can listen for events independently from your activities and services. Change `com.yourcompany.yourapp` with whatever you have set as `UploadService.NAMESPACE` in the initial setup:
     ```xml
   <receiver android:name="MyReceiver">
       <intent-filter>
