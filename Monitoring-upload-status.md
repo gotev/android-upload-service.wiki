@@ -6,7 +6,7 @@ to see which upload tasks are in progress.
 
 To listen for the status of the upload tasks, you have the following choices:
 
-* **Starting from release 3.0**, you can handle upload status events using also callbacks. To use callbacks, invoke the `setDelegate` method on the UploadRequest, like this:
+* **Starting from release 3.0**, you can handle upload status events using also callbacks. Beware that callback works only if your activity is always in the foreground and never gets rotated. Once your activity gets destroyed and recreated, the callback is lost forever. If you have to manage those states, read below and use the `BroadcastReceiver`. To use callbacks, invoke the `setDelegate` method on the UploadRequest, like this:
     ```java
     public void uploadMultipart(final Context context) {
         try {
