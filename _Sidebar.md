@@ -7,3 +7,4 @@
 7. [Advanced topics](Advanced-topics)
 8. [Asking for help](Asking-for-help)
 9. [Developer's manual](Developer's-manual)
+10. [Proxying requests through TOR](Proxying-requests-through-TOR)
