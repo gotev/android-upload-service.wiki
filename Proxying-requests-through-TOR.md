@@ -1,9 +1,9 @@
 It's possible to proxy all the requests of Upload Service through Orbot, using [NetCipher library](https://github.com/guardianproject/NetCipher) ([#296](https://github.com/gotev/android-upload-service/issues/296))
 
 ### Setup with OkHttp stack
-Add this to your build.gradle
+Add this to your `build.gradle`. For latest upload service version, look at [Setup](https://github.com/gotev/android-upload-service/wiki/Setup).
+
 ```groovy
-def uploadServiceVersion = "3.2.5"
 def netCipherVersion = "2.0.0-alpha1"
 
 compile "net.gotev:uploadservice:${uploadServiceVersion}"
