@@ -19,6 +19,8 @@ try {
         @Override
         public void onConnected(OkHttpClient okHttpClient) {
             UploadService.HTTP_STACK = new OkHttpStack(okHttpClient);
+            // from now on, you can create upload requests as usual, and they
+            // will be proxied through TOR
         }
 
         @Override
@@ -40,3 +42,4 @@ try {
     Log.e("Error", "Error while initializing TOR Proxy OkHttpClient", exc);
 }
 ```
+The NetCipher callback is asynchronous, so make sure you do not start requests before the Http Stack is in place. 
