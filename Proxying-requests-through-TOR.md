@@ -40,3 +40,13 @@ try {
     Log.e("Error", "Error while initializing TOR Proxy OkHttpClient", exc);
 }
 ```
+### Setup with HttpURLConnection (HURL) stack
+Add this to your build.gradle
+```
+def uploadServiceVersion = "3.2.5"
+def netCipherVersion = "2.0.0-alpha1"
+
+compile "net.gotev:uploadservice:${uploadServiceVersion}"
+compile "net.gotev:uploadservice-okhttp:${uploadServiceVersion}"
+compile "info.guardianproject.netcipher:netcipher:${netCipherVersion}"
+```
