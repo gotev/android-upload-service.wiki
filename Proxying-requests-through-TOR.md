@@ -1,4 +1,4 @@
-It's possible to proxy all the requests of Upload Service through Orbot, using NetCipher library.
+It's possible to proxy all the requests of Upload Service through Orbot, using [NetCipher library](https://github.com/guardianproject/NetCipher).
 
 ### Setup with OkHttp stack
 Add this to your build.gradle
