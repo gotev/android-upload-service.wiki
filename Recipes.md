@@ -93,6 +93,7 @@ You can call those methods from anywhere you want in your code.
 
 | Method | Description |
 |--------|-------------|
+| `UploadService.getTaskList()` | Gets all the currently active upload tasks |
 | `UploadService.stopAllUploads();` | Stops all the active upload tasks. After that each upload task is stopped, your [broadcast receiver's](http://gotev.github.io/android-upload-service/javadoc/net/gotev/uploadservice/UploadServiceBroadcastReceiver.html) or delegate's `onCancelled` method will be called.|
 | `UploadService.stopUpload(uploadId);` | Stops a specific upload task. The broadcast receiver's or or delegate's `onCancelled` method will be called  |
 | `UploadService.stop(context);` | Stops UploadService if no tasks are currently running. It returns a boolean which indicates if the service is shutting down. |
