@@ -3,6 +3,28 @@ Add this to your ProGuard configuration:
 ```java
 -keep class net.gotev.uploadservice.** { *; }
 ```
+This keeps all the classes of the library. If you want to fine tune it, you have to discover which parts of the library are you using. Open a terminal, navigate to your `src` folder and execute:
+```shell
+grep -roh . -e 'net.gotev.uploadservice.*' | sort | uniq
+```
+This will print out something like this:
+```
+net.gotev.uploadservice.BinaryUploadRequest;
+net.gotev.uploadservice.Logger;
+net.gotev.uploadservice.MultipartUploadRequest;
+net.gotev.uploadservice.ServerResponse;
+net.gotev.uploadservice.UploadInfo;
+net.gotev.uploadservice.UploadNotificationAction;
+net.gotev.uploadservice.UploadNotificationConfig;
+net.gotev.uploadservice.UploadService;
+net.gotev.uploadservice.UploadServiceBroadcastReceiver;
+net.gotev.uploadservice.UploadStatusDelegate;
+net.gotev.uploadservice.ftp.FTPUploadRequest;
+net.gotev.uploadservice.ftp.UnixPermissions;
+net.gotev.uploadservice.okhttp.OkHttpStack;
+```
+And those are the classes you are importing. Refer [to this excellent article by Jeroen Mols](https://jeroenmols.com/blog/2016/05/06/methodcount/) to discover how to improve your ProGuard configuration file based on the output you got.
+
 ### Tune exponential backoff algorithm <a name="backoff"></a>
 When an upload fails, Android Upload Service will automatically retry it if you have invoked `setMaxRetries` on the upload request object. To optimize network usage, every retry will be made some time after each failure. If a subsequent failure happens, the next attempt will be furtherly delayed, and so on. In this way if your network drops at some time, you will not experience a burst in subsequent upload attempts, which drains your battery.
 
