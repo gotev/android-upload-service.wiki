@@ -1,6 +1,8 @@
 Add this to your dependencies:
 ```groovy
-compile 'net.gotev:uploadservice:3.2.5'
+def uploadServiceVersion = "3.2.5"
+
+compile "net.gotev:uploadservice:$uploadServiceVersion"
 ```
 
 Initialize the library in your [Application subclass](http://developer.android.com/reference/android/app/Application.html):
@@ -25,7 +27,7 @@ and now you're ready to rock! At this point you can also tune other library sett
 
 I recommend you to also use the `OkHttp` stack. Add this to your dependencies:
 ```groovy
-compile 'net.gotev:uploadservice-okhttp:3.2.5'
+compile "net.gotev:uploadservice-okhttp:$uploadServiceVersion"
 ```
 and then you can do the following when you perform the initialization:
 ```java
