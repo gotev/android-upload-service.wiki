@@ -5,10 +5,10 @@ UploadService.getTaskList()
 to see which upload tasks are in progress.
 
 To listen for the status of the upload tasks, you have the following choices:
-* [Delegates](delegates)
-* [Broadcast receiver inside Service or Activity](broadcast-receiver-activity-service)
-* [Global Broadcast receiver](global-broadcast-receiver)
-* [Single Upload Broadcast receiver](single-broadcast-receiver)
+* [Delegates](#delegates)
+* [Broadcast receiver inside Service or Activity](#broadcast-receiver-activity-service)
+* [Global Broadcast receiver](#global-broadcast-receiver)
+* [Single Upload Broadcast receiver](#single-broadcast-receiver)
 
 ### Delegates <a name="delegates">
 **Starting from release 3.0**, you can handle upload status events using also delegates. Beware that delegates works only if your activity is always in the foreground and never gets rotated. Once your activity gets destroyed and recreated, the callback is lost forever. If you have to manage those states, read below and use the `BroadcastReceiver`. This is how you set a delegate for an upload request:
