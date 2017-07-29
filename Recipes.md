@@ -18,7 +18,14 @@ public void uploadMultipart(final Context context) {
     }
 }
 ```
-This upload request type lets you add multiple files per request, custom headers (you can also set headers with request interceptors if you use OkHttp stack) and parameters. By default `US-ASCII` charset is used, but if you want to add non-latin file names and parameters, just add `.setUtf8Charset()` when you build the request. Bear in mind that this upload type does not support resuming failed uploads, as described in the RFC, so if an upload fails at some point, the temporary data will be discarded automatically by your server and the upload will start from the beginning on the next request.
+| feature | description |
+|---------|-------------|
+| multiple files in a single request | yes |
+| support for HTTP Basic Auth        | yes. Add `.setBasicAuth("username", "password")` when you build the request |
+| add custom request headers         | yes. You can also set them with request interceptors if you are using OkHttp stack. |
+| add custom request parameters      | yes |
+| default charset                    | US-ASCII. Add `.setUtf8Charset()` when you build the request to use UTF-8, to be able to use non-latin file names and parameters |
+| resuming uploads                   | no. If an upload fails at some point, the temporary data will be discarded automatically by your server and the upload will start from the beginning on the next request. The server sees a multipart request as a single stream of data, as per RFC specs. |
 
 To discover all the available options, check [MultipartUploadRequest JavaDocs](http://gotev.github.io/android-upload-service/javadoc/net/gotev/uploadservice/MultipartUploadRequest.html)
 
@@ -43,7 +50,14 @@ public void uploadBinary(final Context context) {
     }
 }
 ```
-This upload request type allows you to upload only one file per request and to add custom headers (you can also set headers with request interceptors if you use OkHttp stack). You can't add request parameters. It is more bandwidth efficient than HTTP/Multipart if all you need is to upload only one file to a server, without passing additional data in the request. If you want to pass the original file name to your server using this kind of request, the only way you can do it is by setting a custom header. Bear in mind that HTTP headers are encoded in US-ASCII, so don't use non-latin values. This upload type also does not support resuming failed uploads.
+| feature   |  |
+| --------- | ---- |
+| multiple files in a single request | no. Only one file per request, which will be in the request body. It is more bandwidth efficient than HTTP/Multipart if all you need is to upload only one file to a server, without passing additional data in the request. If you want to pass the original file name to your server using this kind of request, the only way you can do it is by setting a custom header. Bear in mind that HTTP headers are encoded in US-ASCII, so don't use non-latin values. |
+| support for HTTP Basic Auth        | yes. Add `.setBasicAuth("username", "password")` when you build the request |
+| add custom request headers         | yes. You can also set them with request interceptors if you are using OkHttp stack. |
+| add custom request parameters      | no |
+| default charset                    | US-ASCII. UTF-8 is not supported because you can only set request headers, which must be in US-ASCII encoding |
+| resuming uploads                   | no. If an upload fails at some point, the temporary data will be discarded automatically by your server and the upload will start from the beginning on the next request. The server sees the request as a single stream of data. |
 
 To discover all the available options, check [BinaryUploadRequest JavaDocs](http://gotev.github.io/android-upload-service/javadoc/net/gotev/uploadservice/BinaryUploadRequest.html)
 
@@ -72,23 +86,17 @@ UploadNotificationConfig notificationConfig = new UploadNotificationConfig()
     .setErrorMessage(getString(R.string.your_error_string_key))
     .setCompletedMessage(getString(R.string.your_success_string_key));
 ```
-
 Refer to [UploadNotificationConfig](http://gotev.github.io/android-upload-service/javadoc/net/gotev/uploadservice/UploadNotificationConfig.html) for all the available configuration options.
 
-### HTTP Basic Auth <a name="basic-auth"></a>
-If you use Basic Auth authentication, you can simply set your username and password like this when you build the requests:
-```java
-.setBasicAuth("username", "password");
-```
+### Upload tasks and service management <a name="upload-management"></a>
+You can call those methods from anywhere you want in your code.
 
-### Stop upload tasks <a name="stop-upload-tasks"></a>
-Call this method from anywhere you want to stop all the active upload tasks.
-```java
-UploadService.stopAllUploads();
-```
-After that each upload task is stopped, your [broadcast receiver's](http://gotev.github.io/android-upload-service/javadoc/net/gotev/uploadservice/UploadServiceBroadcastReceiver.html) `onCancelled(final String uploadId)` method will be called.
-
-You can stop a particular upload with `UploadService.stopUpload(uploadId);`
+| Method | Description |
+|--------|-------------|
+| `UploadService.stopAllUploads();` | Stops all the active upload tasks. After that each upload task is stopped, your [broadcast receiver's](http://gotev.github.io/android-upload-service/javadoc/net/gotev/uploadservice/UploadServiceBroadcastReceiver.html) or delegate's `onCancelled` method will be called.|
+| `UploadService.stopUpload(uploadId);` | Stops a specific upload task. The broadcast receiver's or or delegate's `onCancelled` method will be called  |
+| `UploadService.stop(context);` | Stops UploadService if no tasks are currently running. It returns a boolean which indicates if the service is shutting down. |
+| `UploadService.stop(context, true);` | Force stops UploadService aborting any currently running tasks. It returns a boolean which indicates if the service is shutting down. |
 
 ### Cookies <a name="cookies"></a>
 Sometimes you need to login into your server before doing uploads, and your implementation may have been done with sessions, so you need to pass cookies in the request. How to do that?
