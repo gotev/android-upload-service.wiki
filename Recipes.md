@@ -168,7 +168,7 @@ config.getCancelled().message = getString(R.string.upload_cancelled);
 ### <a name="backoff"></a> Tune exponential backoff algorithm 
 When an upload fails, Android Upload Service will automatically retry it if you have invoked `setMaxRetries` on the upload request object. To optimize network usage, every retry will be made some time after each failure. If a subsequent failure happens, the next attempt will be furtherly delayed, and so on. In this way if your network drops at some time, you will not experience a burst in subsequent upload attempts, which drains your battery.
 
-Backoff algorithm is ruled by the following constants, which you can tune as you wish starting from release 3.0:
+Backoff algorithm is ruled by the following constants, which you can tune as you wish starting from release 3.0. I recommend you to do that in the [Application class](https://github.com/gotev/android-upload-service/wiki/Setup)
 
 * `UploadService.INITIAL_RETRY_WAIT_TIME`: sets the time to wait in milliseconds before the next attempt when an upload fails for the first time. From the second time onwards, this value will be multiplied by `UploadService.BACKOFF_MULTIPLIER` to get the time to wait before the next attempt. By default is set to 1s.
 * `UploadService.BACKOFF_MULTIPLIER`: sets the backoff timer multiplier. By default is set to 2, so every time that an upload fails, the time to wait between retries will be multiplied by 2. E.g. if the first time the wait time is 1s, the second time it will be 2s and the third time it will be 4s.
@@ -183,13 +183,14 @@ By default, UploadService gets initialized with a pool of threads equal to the n
 ```java
 UploadService.UPLOAD_POOL_SIZE
 ```
-in your Application initializer. If you set this value to 1, you will have only one upload task at a time.
+I recommend you to do that in the [Application class](https://github.com/gotev/android-upload-service/wiki/Setup). If you set this value to 1, you will have only one upload task at a time.
 
 ### <a name="idle-timeout"></a> Idle timeout 
 To preserve battery as much as possible, when the upload service finishes all the upload tasks, it immediately stops foreground execution, and remains sitting in the background waiting for new tasks to come, until the idle timeout is reached. By default, the service will auto shutdown after 10s of inactivity, but you can tune that value (starting from `3.3`) with:
 ```java
 UploadService.IDLE_TIMEOUT = 10 * 1000; //the value has to be expressed in milliseconds
 ```
+I recommend you to do that in the [Application class](https://github.com/gotev/android-upload-service/wiki/Setup)
 
 ### <a name="upload-management"></a> Upload tasks and service management 
 You can call those methods from anywhere you want in your code.
@@ -247,7 +248,7 @@ Logger.setLogLevel(LogLevel.DEBUG);
 ```
 You can adjust the level of detail from DEBUG to OFF.
 
-The library logger uses `android.util.Log` by default, so you will get the output in `LogCat`. If you want to redirect logs to different output or use a different logger, you can provide your own delegate implementation like this:
+The library logger uses `android.util.Log` by default, so you will get the output in `LogCat`. If you want to redirect logs to different output or use a different logger, you can provide your own delegate implementation like the following. I recommend you to do that in the [Application class](https://github.com/gotev/android-upload-service/wiki/Setup)
 ```java
 Logger.setLoggerDelegate(new Logger.LoggerDelegate() {
     @Override
