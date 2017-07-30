@@ -30,11 +30,13 @@ When an upload fails, Android Upload Service will automatically retry it if you 
 
 Backoff algorithm is ruled by the following constants, which you can tune as you wish starting from release 3.0:
 
-* `UploadService.INITIAL_RETRY_WAIT_TIME`: sets the time to wait in milliseconds before the next attempt when an upload fails for the first time. From the second time onwards, this value will be multiplied by `UploadService.BACKOFF_MULTIPLIER` to get the time to wait before the next attempt.
-* `UploadService.BACKOFF_MULTIPLIER`: sets the backoff timer multiplier. By default is set to 10, so every time that an upload fails, the time to wait between retries will be multiplied by 10. E.g. if the first time the wait time is 1s, the second time it will be 10s and the third time it will be 100s.
-* `UploadService.MAX_RETRY_WAIT_TIME`: Sets the maximum time to wait in milliseconds between two upload attempts. This is useful because every time an upload fails, the wait time gets multiplied by `UploadService.BACKOFF_MULTIPLIER` and it's not convenient that the value grows indefinitely.
+* `UploadService.INITIAL_RETRY_WAIT_TIME`: sets the time to wait in milliseconds before the next attempt when an upload fails for the first time. From the second time onwards, this value will be multiplied by `UploadService.BACKOFF_MULTIPLIER` to get the time to wait before the next attempt. By default is set to 1s.
+* `UploadService.BACKOFF_MULTIPLIER`: sets the backoff timer multiplier. By default is set to 2, so every time that an upload fails, the time to wait between retries will be multiplied by 2. E.g. if the first time the wait time is 1s, the second time it will be 2s and the third time it will be 4s.
+* `UploadService.MAX_RETRY_WAIT_TIME`: Sets the maximum time to wait in milliseconds between two upload attempts. This is useful because every time an upload fails, the wait time gets multiplied by `UploadService.BACKOFF_MULTIPLIER` and it's not convenient that the value grows indefinitely. By default it's set to 100s.
 
 [Refer to the code](https://github.com/gotev/android-upload-service/blob/master/uploadservice/src/main/java/net/gotev/uploadservice/UploadService.java#L80) for further reference.
+
+![backoff chart](https://image.ibb.co/iwM1AQ/upload_service_backoff_chart.png)
 
 ### Tune the number of parallel uploads
 By default, UploadService gets initialized with a pool of threads equal to the number of processors on your device, as you can see [here](https://github.com/gotev/android-upload-service/blob/master/uploadservice/src/main/java/net/gotev/uploadservice/UploadService.java#L40). So, for example, if you have a quad-core device, the number of maximum parallel uploads will be 4. You can tune that by setting:
