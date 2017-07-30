@@ -21,7 +21,7 @@ public class Initializer extends Application {
     }
 }
 ```
-and now you're ready to rock! To start using the library, check the [Recipes](https://github.com/gotev/android-upload-service/wiki/Recipes). 
+and now you're ready to rock! To start using the library, check the [Recipes](https://github.com/gotev/android-upload-service/wiki/Recipes). Continue reading below for OkHttp setup.
 
 ### Upgrading from older versions
 
