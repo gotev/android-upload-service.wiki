@@ -21,7 +21,8 @@ public void uploadMultipart(final Context context) {
                  }
 
                  @Override
-                 public void onError(Context context, UploadInfo uploadInfo, Exception exception) {
+                 public void onError(Context context, UploadInfo uploadInfo, ServerResponse serverResponse,
+                                     Exception exception) {
                     // your code here
                  }
 
@@ -56,26 +57,22 @@ Create a new subclass of [UploadServiceBroadcastReceiver](http://gotev.github.io
 private UploadServiceBroadcastReceiver broadcastReceiver = new UploadServiceBroadcastReceiver() {
     @Override
     public void onProgress(Context context, UploadInfo uploadInfo) {
-        // Context context = getReceiverContext();
-        // your code here
+        // your implementation
+    }
+
+    @Override
+    public void onError(Context context, UploadInfo uploadInfo, ServerResponse serverResponse, Exception exception) {
+        // your implementation
+    }
+
+    @Override
+    public void onCompleted(Context context, UploadInfo uploadInfo, ServerResponse serverResponse) {
+        // your implementation
     }
 
     @Override
     public void onCancelled(Context context, UploadInfo uploadInfo) {
-        // Context context = getReceiverContext();
-        // your code here
-    }
-
-    @Override
-    public void onError(Context context, UploadInfo uploadInfo, Exception exception) {
-        // Context context = getReceiverContext();
-        // your code here
-    }
-
-    @Override
-    public void onCompleted(Context context, UploadInfo uploadInfo,ServerResponse serverResponse) {
-        // Context context = getReceiverContext();
-        // your code here
+        // your implementation
     }
 };
 ```
@@ -95,25 +92,22 @@ To listen for upload status globally in your app, create a new class (e.g. MyRec
 public class MyReceiver extends UploadServiceBroadcastReceiver {
     @Override
     public void onProgress(Context context, UploadInfo uploadInfo) {
-        // your code here
+        // your implementation
     }
 
     @Override
-    public void onCancelled(Context context, UploadInfo uploadInfo) {
-        // Context context = getReceiverContext();
-        // your code here
-    }
-
-    @Override
-    public void onError(Context context, UploadInfo uploadInfo, Exception exception) {
-        // Context context = getReceiverContext();
-        // your code here
+    public void onError(Context context, UploadInfo uploadInfo, ServerResponse serverResponse, Exception exception) {
+        // your implementation
     }
 
     @Override
     public void onCompleted(Context context, UploadInfo uploadInfo, ServerResponse serverResponse) {
-        // Context context = getReceiverContext();
-        // your code here
+        // your implementation
+    }
+
+    @Override
+    public void onCancelled(Context context, UploadInfo uploadInfo) {
+        // your implementation
     }
 }
 ```
