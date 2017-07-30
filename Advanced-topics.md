@@ -34,7 +34,7 @@ net.gotev.uploadservice.okhttp.OkHttpStack;
 ```
 And those are the classes you are importing. Refer [to this excellent article by Jeroen Mols](https://jeroenmols.com/blog/2016/05/06/methodcount/) to discover how to improve your ProGuard configuration file based on the output you got. Beware it's a trial and error process, so you may spend some time to find the proper configuration for your case.
 
-### Tune exponential backoff algorithm <a name="backoff"></a>
+### <a name="backoff"></a> Tune exponential backoff algorithm 
 When an upload fails, Android Upload Service will automatically retry it if you have invoked `setMaxRetries` on the upload request object. To optimize network usage, every retry will be made some time after each failure. If a subsequent failure happens, the next attempt will be furtherly delayed, and so on. In this way if your network drops at some time, you will not experience a burst in subsequent upload attempts, which drains your battery.
 
 Backoff algorithm is ruled by the following constants, which you can tune as you wish starting from release 3.0:
