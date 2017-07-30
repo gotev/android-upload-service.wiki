@@ -10,7 +10,7 @@
 
 Check [JavaDocs](http://gotev.github.io/android-upload-service/javadoc/) for full API reference.
 
-### HTTP multipart/form-data upload ([RFC2388](https://tools.ietf.org/html/rfc2388)) <a name="multipart"></a>
+### <a name="multipart"></a> HTTP multipart/form-data upload ([RFC2388](https://tools.ietf.org/html/rfc2388))
 This is the most common way to upload files on a server. It's the same kind of request that browsers do when you use the `<form>` tag with one or more files. Here's a minimal example:
 
 ```java
@@ -39,7 +39,7 @@ public void uploadMultipart(final Context context) {
 
 To discover all the available options, check [MultipartUploadRequest JavaDocs](http://gotev.github.io/android-upload-service/javadoc/net/gotev/uploadservice/MultipartUploadRequest.html)
 
-### HTTP binary upload <a name="binary"></a>
+### <a name="binary"></a> HTTP binary upload
 The binary upload uses a single file as the raw body of the upload request.
 Here's a minimal example:
 
@@ -71,14 +71,14 @@ public void uploadBinary(final Context context) {
 
 To discover all the available options, check [BinaryUploadRequest JavaDocs](http://gotev.github.io/android-upload-service/javadoc/net/gotev/uploadservice/BinaryUploadRequest.html)
 
-### [FTP Upload](https://github.com/gotev/android-upload-service/tree/master/uploadservice-ftp) <a name="ftp">
+### <a name="ftp"></a> [FTP Upload](https://github.com/gotev/android-upload-service/tree/master/uploadservice-ftp)
 Starting from release 3.0, you can also make FTP uploads by adding the FTP upload module. Refer to the link for installation instructions end examples.
 
-### What is the upload ID? <a name="upload-id">
+### <a name="upload-id"></a> What is the upload ID? 
 When you create an upload request (like shown above), you will get a unique string which identifies the upload task. Save that string somewhere as you will need it to [monitor upload status](https://github.com/gotev/android-upload-service/wiki/Monitoring-upload-status) and to be able to [stop the upload task](#stop-upload-tasks).<br>
 If you need it, you can generate an uploadID yourself and pass it to the constructor of the upload request that you are creating. When doing that, be careful to always generate unique strings to avoid problems.
 
-### Notification configuration <a name="notification-config">
+### <a name="notification-config"></a> Notification configuration
 Starting from release 3.0, you can also use [placeholders](https://github.com/gotev/android-upload-service/blob/master/uploadservice/src/main/java/net/gotev/uploadservice/Placeholders.java) in notification strings:
 ```java
 UploadNotificationConfig notificationConfig = new UploadNotificationConfig()
@@ -98,7 +98,7 @@ UploadNotificationConfig notificationConfig = new UploadNotificationConfig()
 ```
 Refer to [UploadNotificationConfig](http://gotev.github.io/android-upload-service/javadoc/net/gotev/uploadservice/UploadNotificationConfig.html) for all the available configuration options.
 
-### Upload tasks and service management <a name="upload-management"></a>
+### <a name="upload-management"></a> Upload tasks and service management 
 You can call those methods from anywhere you want in your code.
 
 | Method | Description |
@@ -109,7 +109,7 @@ You can call those methods from anywhere you want in your code.
 | `UploadService.stop(context);` | Stops UploadService if no tasks are currently running. It returns a boolean which indicates if the service is shutting down. |
 | `UploadService.stop(context, true);` | Force stops UploadService aborting any currently running tasks. It returns a boolean which indicates if the service is shutting down. |
 
-### Cookies <a name="cookies"></a>
+### <a name="cookies"></a> Cookies
 Sometimes you need to login into your server before doing uploads, and your implementation may have been done with sessions, so you need to pass cookies in the request. How to do that?
 
 #### HttpUrlConnection
@@ -147,7 +147,7 @@ If `sessionCookieValue` is not null, add this statement in the upload request, b
 ```
 Where `sessionCookieName` is a string containing the name of your session cookie, defined somewhere in your code.
 
-### Logging <a name="logging"></a>
+### <a name="logging"></a> Logging 
 By default the library logging is disabled. Starting from release 2.1+, you can enable debug log by invoking:
 ```java
 Logger.setLogLevel(LogLevel.DEBUG);
