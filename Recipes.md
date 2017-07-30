@@ -6,6 +6,7 @@
 * [Notification configuration](#notification-config)
 * [Tune exponential backoff algorithm](#backoff)
 * [Tune the number of parallel uploads](#parallelism)
+* [Tune service idle timeout](#idle-timeout)
 * [Upload tasks and service management](#upload-management)
 * [Cookies](#cookies)
 * [Logging](#logging)
@@ -119,6 +120,12 @@ By default, UploadService gets initialized with a pool of threads equal to the n
 UploadService.UPLOAD_POOL_SIZE
 ```
 in your Application initializer. If you set this value to 1, you will have only one upload task at a time.
+
+### <a name="idle-timeout"></a> Idle timeout 
+To preserve battery as much as possible, when the upload service finishes all the upload tasks, it immediately stops foreground execution, and remains sitting in the background waiting for new tasks to come, until the idle timeout is reached. By default, the service will auto shutdown after 10s of inactivity, but you can tune that value (starting from `3.3`) with:
+```java
+UploadService.IDLE_TIMEOUT = 10 * 1000; //the value has to be expressed in milliseconds
+```
 
 ### <a name="upload-management"></a> Upload tasks and service management 
 You can call those methods from anywhere you want in your code.
