@@ -23,6 +23,16 @@ public class Initializer extends Application {
 ```
 and now you're ready to rock! To start using the library, check the [Recipes](https://github.com/gotev/android-upload-service/wiki/Recipes). 
 
+### Upgrading from older versions
+
+If you're upgrading from an older release:
+* from 3.x to 3.3, read [3.3 migration notes](https://github.com/gotev/android-upload-service/releases/tag/3.3)
+* from 2.1 to 3.0, read [3.0 migration notes](https://github.com/gotev/android-upload-service/releases/tag/3.0)
+* from 1.6 to 2.1, read [2.0 migration notes](https://github.com/gotev/android-upload-service/releases/tag/2.0)
+* from 1.5 to 1.6, read [1.6 migration notes](https://github.com/gotev/android-upload-service/releases/tag/1.6)
+
+So for example if you are upgrading from 1.5 to 2.1, you have to read 1.6 and 2.0 migration notes.
+
 ### OkHttp
 
 I recommend you to also use the `OkHttp` stack. Add this to your dependencies:
@@ -45,15 +55,6 @@ UploadService.HTTP_STACK = new OkHttpStack(); // a new client will be automatica
 If you want to implement your own HTTP stack, [read this](https://github.com/gotev/android-upload-service/wiki/Advanced%20topics#custom-http-stack-implementation-).
 
 >Note that starting from Android 4.4 KitKat, OkHttp is used internally to provide `HttpURLConnection` implementation, as reported [here](https://twitter.com/JakeWharton/status/482563299511250944). The version used changes across different Android releases, so you may experience different behaviours and encounter some known bugs on older releases (e.g. [#114](https://github.com/gotev/android-upload-service/issues/114) on Android 4.4). To avoid having to deal with that, I suggest you to switch to the `OkHttp` stack implementation, to be sure to have a consistent behaviour across all Android versions and to have the most updated version of `OkHttp` as well.
-
-### Upgrading from older versions
-
-If you're upgrading from an older release:
-* from 2.1 to 3.0, read [3.0 migration notes](https://github.com/gotev/android-upload-service/releases/tag/3.0)
-* from 1.6 to 2.1, read [2.0 migration notes](https://github.com/gotev/android-upload-service/releases/tag/2.0)
-* from 1.5 to 1.6, read [1.6 migration notes](https://github.com/gotev/android-upload-service/releases/tag/1.6)
-
-So for example if you are upgrading from 1.5 to 2.1, you have to read 1.6 and 2.0 migration notes.
 
 ### Setup Troubleshooting
 #### Android Support Libraries version mismatch
