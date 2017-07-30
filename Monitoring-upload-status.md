@@ -79,6 +79,7 @@ private UploadServiceBroadcastReceiver broadcastReceiver = new UploadServiceBroa
     }
 };
 ```
+If you override `shouldAcceptEventFrom` method (available in 3.3+), you can filter out events based on your custom business logic. If you return true, the event will be accepted and processed, otherwise it will be discarded immediately. This is used in `UploadServiceSingleBroadcastReceiver` to process only events for a particular upload ID.
 
 ### Global Broadcast receiver <a name="global-broadcast-receiver">
 To listen for upload status globally in your app, create a new class (e.g. MyReceiver) which extends [UploadServiceBroadcastReceiver](http://gotev.github.io/android-upload-service/javadoc/net/gotev/uploadservice/UploadServiceBroadcastReceiver.html), add your business logic in it and then register it as a broadcast receiver in your manifest (as shown below), with the intent filter `com.yourcompany.yourapp.uploadservice.broadcast.status`. This way you can listen for events independently from your activities and services. Change `com.yourcompany.yourapp` with whatever you have set as `UploadService.NAMESPACE` in the initial setup:
