@@ -1,3 +1,12 @@
+## Contents
+* [ProGuard](#proguard)
+* [Tune exponential backoff algorithm](#backoff)
+* [Tune the number of parallel uploads](#parallelism)
+* [How to use self-signed certificates](#certificates)
+* [Retrying failed uploads](#retry-uploads)
+* [Uploading only when a connection is available](#host-monitor)
+* [Custom HTTP stack implementation](#custom-http-stack)
+
 ### ProGuard
 Add this to your ProGuard configuration:
 ```java
@@ -38,7 +47,7 @@ Backoff algorithm is ruled by the following constants, which you can tune as you
 
 ![backoff chart](https://image.ibb.co/iwM1AQ/upload_service_backoff_chart.png)
 
-### Tune the number of parallel uploads
+### Tune the number of parallel uploads <a name="parallelism">
 By default, UploadService gets initialized with a pool of threads equal to the number of processors on your device, as you can see [here](https://github.com/gotev/android-upload-service/blob/master/uploadservice/src/main/java/net/gotev/uploadservice/UploadService.java#L40). So, for example, if you have a quad-core device, the number of maximum parallel uploads will be 4. You can tune that by setting:
 ```java
 UploadService.UPLOAD_POOL_SIZE
