@@ -122,32 +122,17 @@ There are times when you want to monitor only one particular upload task using a
 
 For `3.3+`:
 ```java
-public class YourActivity extends Activity {
+public class YourActivity extends Activity implements UploadStatusDelegate {
 
     private static final String TAG = "AndroidUploadService";
 
-    private final UploadServiceSingleBroadcastReceiver uploadReceiver =
-            new UploadServiceSingleBroadcastReceiver() {
-                @Override
-                public void onProgress(Context context, UploadInfo uploadInfo) {
-                    // your implementation
-                }
+    private UploadServiceSingleBroadcastReceiver uploadReceiver;
 
-                @Override
-                public void onError(Context context, UploadInfo uploadInfo, ServerResponse serverResponse, Exception exception) {
-                    // your implementation
-                }
-
-                @Override
-                public void onCompleted(Context context, UploadInfo uploadInfo, ServerResponse serverResponse) {
-                    // your implementation
-                }
-
-                @Override
-                public void onCancelled(Context context, UploadInfo uploadInfo) {
-                    // your implementation
-                }
-            };
+    @Override
+    protected void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        uploadReceiver = new UploadServiceSingleBroadcastReceiver(this);
+    }
 
     @Override
     protected void onResume() {
@@ -175,6 +160,26 @@ public class YourActivity extends Activity {
         } catch (Exception exc) {
             Log.e(TAG, exc.getMessage(), exc);
         }
+    }
+
+    @Override
+    public void onProgress(Context context, UploadInfo uploadInfo) {
+        // your implementation
+    }
+
+    @Override
+    public void onError(Context context, UploadInfo uploadInfo, ServerResponse serverResponse, Exception exception) {
+        // your implementation
+    }
+
+    @Override
+    public void onCompleted(Context context, UploadInfo uploadInfo, ServerResponse serverResponse) {
+        // your implementation
+    }
+
+    @Override
+    public void onCancelled(Context context, UploadInfo uploadInfo) {
+        // your implementation
     }
 }
 ```
