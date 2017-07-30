@@ -10,6 +10,7 @@
 * [Upload tasks and service management](#upload-management)
 * [Cookies](#cookies)
 * [Logging](#logging)
+* [Advanced topics](https://github.com/gotev/android-upload-service/wiki/Advanced-topics)
 
 Check [JavaDocs](http://gotev.github.io/android-upload-service/javadoc/) for full API reference.
 
