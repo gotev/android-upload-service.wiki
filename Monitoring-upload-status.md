@@ -118,8 +118,67 @@ public class MyReceiver extends UploadServiceBroadcastReceiver {
 ```
 
 ### Single Upload Broadcast receiver <a name="single-broadcast-receiver">
-There are times when you want to monitor only one particular upload task using a broadcast receiver. This can come handy to prevent you from writing some boilerplate code:
+There are times when you want to monitor only one particular upload task using a broadcast receiver. This can come handy to prevent you from writing some boilerplate code.
 
+For `3.3+`:
+```java
+public class YourActivity extends Activity {
+
+    private static final String TAG = "AndroidUploadService";
+
+    private final UploadServiceSingleBroadcastReceiver uploadReceiver =
+            new UploadServiceSingleBroadcastReceiver() {
+                @Override
+                public void onProgress(Context context, UploadInfo uploadInfo) {
+                    // your implementation
+                }
+
+                @Override
+                public void onError(Context context, UploadInfo uploadInfo, ServerResponse serverResponse, Exception exception) {
+                    // your implementation
+                }
+
+                @Override
+                public void onCompleted(Context context, UploadInfo uploadInfo, ServerResponse serverResponse) {
+                    // your implementation
+                }
+
+                @Override
+                public void onCancelled(Context context, UploadInfo uploadInfo) {
+                    // your implementation
+                }
+            };
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        uploadReceiver.register(this);
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        uploadReceiver.unregister(this);
+    }
+
+    public void uploadMultipart() {
+        try {
+            String uploadId = UUID.randomUUID().toString();
+            uploadReceiver.setUploadID(uploadId);
+
+            new MultipartUploadRequest(this, uploadId, "http://upload.server.com/path")
+                    .addFileToUpload("/absolute/path/to/your/file", "your-param-name")
+                    .setNotificationConfig(new UploadNotificationConfig())
+                    .setMaxRetries(2)
+                    .startUpload();
+
+        } catch (Exception exc) {
+            Log.e(TAG, exc.getMessage(), exc);
+        }
+    }
+}
+```
+For older versions `< 3.3`, you have to manually add the following class:
 ```java
 public class SingleUploadBroadcastReceiver extends UploadServiceBroadcastReceiver {
 
