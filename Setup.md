@@ -21,7 +21,7 @@ public class Initializer extends Application {
     }
 }
 ```
-and now you're ready to rock! At this point you can also tune other library settings. Refer to the [Advanced topics](https://github.com/gotev/android-upload-service/wiki/Advanced-topics) Wiki page. To start using the library, check the [Recipes](https://github.com/gotev/android-upload-service/wiki/Advanced-topics). 
+and now you're ready to rock! To start using the library, check the [Recipes](https://github.com/gotev/android-upload-service/wiki/Recipes). 
 
 ### OkHttp
 
