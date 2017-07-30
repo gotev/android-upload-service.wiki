@@ -148,7 +148,7 @@ config.getProgress().actions.add(new UploadNotificationAction(
                 getString(R.string.cancel_upload),
                 NotificationActions.getCancelUploadAction(this, 1, uploadId)));
 ```
-or the same for all the states:
+or the same action for all the states:
 ```java
 config.addActionForAllStatuses(new UploadNotificationAction(iconResourceId, label, pendingIntent));
 ```
