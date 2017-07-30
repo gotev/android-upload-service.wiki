@@ -147,8 +147,10 @@ config.addActionForAllStatuses(new UploadNotificationAction(iconResourceId, labe
 ```
 If you're not familiar with PendingIntents, [read here](http://www.journaldev.com/10463/android-pendingintent-and-notifications-example-tutorial).
 
-You can also (and you are encouraged to) use your localized strings (e.g.):
+You can also (and you are encouraged to) use your localized strings in titles and messages (e.g.):
 ```java
+config.setTitleForAllStatuses(getString(R.string.title));
+
 config.getProgress().message = getString(R.string.uploading);
 config.getCompleted().message = getString(R.string.upload_success);
 config.getError().message = getString(R.string.upload_error);
