@@ -1,9 +1,3 @@
-At any time, from anywhere in your code, you can call:
-```java
-UploadService.getTaskList()
-```
-to see which upload tasks are in progress.
-
 To listen for the status of the upload tasks, you have the following choices:
 * [Delegates](#delegates)
 * [Broadcast receiver inside Service or Activity](#broadcast-receiver-activity-service)
