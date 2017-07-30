@@ -140,6 +140,13 @@ protected UploadNotificationConfig getNotificationConfig(final String uploadId, 
 To add actions for a single notification state:
 ```java
 config.getProgress().actions.add(new UploadNotificationAction(iconResourceId, label, pendingIntent));
+
+e.g.
+
+config.getProgress().actions.add(new UploadNotificationAction(
+                R.drawable.ic_cancelled,
+                getString(R.string.cancel_upload),
+                NotificationActions.getCancelUploadAction(this, 1, uploadId)));
 ```
 or the same for all the states:
 ```java
