@@ -82,24 +82,78 @@ When you create an upload request (like shown above), you will get a unique stri
 If you need it, you can generate an uploadID yourself and pass it to the constructor of the upload request that you are creating. When doing that, be careful to always generate unique strings to avoid problems.
 
 ### <a name="notification-config"></a> Notification configuration
-Starting from release 3.0, you can also use [placeholders](https://github.com/gotev/android-upload-service/blob/master/uploadservice/src/main/java/net/gotev/uploadservice/Placeholders.java) in notification strings:
+To create an upload request with a notification, you have to add the following to your request builder:
 ```java
-UploadNotificationConfig notificationConfig = new UploadNotificationConfig()
-    .setTitle("File upload")
-    .setInProgressMessage("Uploading at [[UPLOAD_RATE]] ([[PROGRESS]])")
-    .setErrorMessage("Error while uploading")
-    .setCompletedMessage("Upload completed successfully in [[ELAPSED_TIME]]");
+.setNotificationConfig(new UploadNotificationConfig())
 ```
+If you do not add this line to your builder, the upload will be processed in the background without the user noticing it, however, you may encounter problems when in standby or in Doze mode, because by Google design, [Android needs a notification](https://developer.android.com/reference/android/app/Service.html#startForeground(int,%20android.app.Notification)) in order to give the upload service more execution time and prevent killing it or entering in Doze or Standby mode.
+
+A notification for an upload task can have 4 states:
+* **Progress** when the upload is in progress
+* **Completed** when the upload has been completed successfully
+* **Error** when the upload failed due to networking problems or an error response from the server (HTTP status code >= 400)
+* **Cancelled** when the user cancelled the upload task
+
+And you can see how they look here (`example on Android 6`):
+
+![notification-statuses](https://cloud.githubusercontent.com/assets/63985/22331953/1d1b34ec-e3c6-11e6-8417-715759bc3ec5.png)
+
+You can finely tune every status of the notification. Refer to [UploadNotificationConfig](http://gotev.github.io/android-upload-service/javadoc/net/gotev/uploadservice/UploadNotificationConfig.html) for all the available configuration options.
+
+You can also use [placeholders](https://github.com/gotev/android-upload-service/blob/master/uploadservice/src/main/java/net/gotev/uploadservice/Placeholders.java) in notification titles and messages to display some useful data regarding the upload in the notification.
+
+Here's a little example taken from the demo app (you can find it in the examples), which produces the notifications shown in the screenshot above:
+```java
+import static net.gotev.uploadservice.Placeholders.*;
+
+protected UploadNotificationConfig getNotificationConfig(final String uploadId, @StringRes int title) {
+    UploadNotificationConfig config = new UploadNotificationConfig();
+
+    PendingIntent clickIntent = PendingIntent.getActivity(
+            this, 1, new Intent(this, MainActivity.class), PendingIntent.FLAG_UPDATE_CURRENT);
+
+    config.setTitleForAllStatuses(getString(title))
+            .setRingToneEnabled(true)
+            .setClickIntentForAllStatuses(clickIntent)
+            .setClearOnActionForAllStatuses(true);
+
+    config.getProgress().message = "Uploaded " + UPLOADED_FILES + " of " + TOTAL_FILES 
+                                   + " at " + UPLOAD_RATE + " - " + PROGRESS;
+    config.getProgress().iconResourceID = R.drawable.ic_upload;
+    config.getProgress().iconColorResourceID = Color.BLUE;
+
+    config.getCompleted().message = "Upload completed successfully in " + ELAPSED_TIME;
+    config.getCompleted().iconResourceID = R.drawable.ic_upload_success;
+    config.getCompleted().iconColorResourceID = Color.GREEN;
+
+    config.getError().message = "Error while uploading";
+    config.getError().iconResourceID = R.drawable.ic_upload_error;
+    config.getError().iconColorResourceID = Color.RED;
+
+    config.getCancelled().message = "Upload has been cancelled";
+    config.getCancelled().iconResourceID = R.drawable.ic_cancelled;
+    config.getCancelled().iconColorResourceID = Color.YELLOW;
+
+    return config;
+}
+```
+To add actions for a single notification state:
+```java
+config.getProgress().actions.add(new UploadNotificationAction(iconResourceId, label, pendingIntent));
+```
+or the same for all the states:
+```java
+config.addActionForAllStatuses(new UploadNotificationAction(iconResourceId, label, pendingIntent));
+```
+If you're not familiar with PendingIntents, [read here](http://www.journaldev.com/10463/android-pendingintent-and-notifications-example-tutorial).
 
 You can also (and you are encouraged to) use your localized strings (e.g.):
 ```java
-UploadNotificationConfig notificationConfig = new UploadNotificationConfig()
-    .setTitle(getString(R.string.your_title_string_key))
-    .setInProgressMessage(getString(R.string.your_progress_string_key))
-    .setErrorMessage(getString(R.string.your_error_string_key))
-    .setCompletedMessage(getString(R.string.your_success_string_key));
+config.getProgress().message = getString(R.string.uploading);
+config.getCompleted().message = getString(R.string.upload_success);
+config.getError().message = getString(R.string.upload_error);
+config.getCancelled().message = getString(R.string.upload_cancelled);
 ```
-Refer to [UploadNotificationConfig](http://gotev.github.io/android-upload-service/javadoc/net/gotev/uploadservice/UploadNotificationConfig.html) for all the available configuration options.
 
 ### <a name="backoff"></a> Tune exponential backoff algorithm 
 When an upload fails, Android Upload Service will automatically retry it if you have invoked `setMaxRetries` on the upload request object. To optimize network usage, every retry will be made some time after each failure. If a subsequent failure happens, the next attempt will be furtherly delayed, and so on. In this way if your network drops at some time, you will not experience a burst in subsequent upload attempts, which drains your battery.
