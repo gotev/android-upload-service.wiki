@@ -1,3 +1,13 @@
+## Contents
+* [HTTP multipart/form-data upload](#multipart)
+* [HTTP binary upload](#binary)
+* [FTP Upload](#ftp)
+* [What is the upload ID?](#upload-id)
+* [Notification configuration](#notification-config)
+* [Upload tasks and service management](#upload-management)
+* [Cookies](#cookies)
+* [Logging](#logging)
+
 Check [JavaDocs](http://gotev.github.io/android-upload-service/javadoc/) for full API reference.
 
 ### HTTP multipart/form-data upload ([RFC2388](https://tools.ietf.org/html/rfc2388)) <a name="multipart"></a>
@@ -61,14 +71,14 @@ public void uploadBinary(final Context context) {
 
 To discover all the available options, check [BinaryUploadRequest JavaDocs](http://gotev.github.io/android-upload-service/javadoc/net/gotev/uploadservice/BinaryUploadRequest.html)
 
-### [FTP Upload](https://github.com/gotev/android-upload-service/tree/master/uploadservice-ftp)
+### [FTP Upload](https://github.com/gotev/android-upload-service/tree/master/uploadservice-ftp) <a name="ftp">
 Starting from release 3.0, you can also make FTP uploads by adding the FTP upload module. Refer to the link for installation instructions end examples.
 
-### What is the upload ID?
+### What is the upload ID? <a name="upload-id">
 When you create an upload request (like shown above), you will get a unique string which identifies the upload task. Save that string somewhere as you will need it to [monitor upload status](https://github.com/gotev/android-upload-service/wiki/Monitoring-upload-status) and to be able to [stop the upload task](#stop-upload-tasks).<br>
 If you need it, you can generate an uploadID yourself and pass it to the constructor of the upload request that you are creating. When doing that, be careful to always generate unique strings to avoid problems.
 
-### Notification configuration
+### Notification configuration <a name="notification-config">
 Starting from release 3.0, you can also use [placeholders](https://github.com/gotev/android-upload-service/blob/master/uploadservice/src/main/java/net/gotev/uploadservice/Placeholders.java) in notification strings:
 ```java
 UploadNotificationConfig notificationConfig = new UploadNotificationConfig()
