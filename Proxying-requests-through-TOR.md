@@ -19,23 +19,24 @@ try {
         @Override
         public void onConnected(OkHttpClient okHttpClient) {
             UploadService.HTTP_STACK = new OkHttpStack(okHttpClient);
+            Log.i("NetCipherClient", "Connection to orbot established!");
             // from now on, you can create upload requests as usual, and they
             // will be proxied through TOR
         }
 
         @Override
-        public void onConnectionException(Exception e) {
-            // handle exception
+        public void onConnectionException(Exception exc) {
+            Log.e("NetCipherClient", "Error in onConnectionException", exc);
         }
 
         @Override
         public void onTimeout() {
-            // do something on timeout
+            Log.e("NetCipherClient", "Connection to orbot has timed out");
         }
 
         @Override
         public void onInvalid() {
-            // do something on invalid
+            Log.e("NetCipherClient", "onInvalid");
         }
     });
 } catch (Exception exc) {
