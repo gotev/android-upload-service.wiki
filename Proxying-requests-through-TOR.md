@@ -72,4 +72,12 @@ public class Initializer extends Application {
     }
 }
 ```
-The NetCipher callback is asynchronous, so make sure you do not start requests before the Http Stack is in place. 
+The NetCipher callback is asynchronous, so make sure you do not start requests before the Http Stack is in place. So, for example, in your Activity:
+```java
+if (Initializer.orbotConnected) {
+    //perform the request
+} else {
+    //handle orbot not connected
+}
+```
+You have also other ways of notifying your activities of orbot connection status, for example by launching a broadcast intent or by creating a custom Rx observable which you will observe in your activities. It's up to you to make the implementation which suits best your needs. The above code is for example purpose only.
