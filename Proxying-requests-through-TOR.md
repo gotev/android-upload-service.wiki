@@ -14,6 +14,8 @@ compile "info.guardianproject.netcipher:netcipher-okhttp3:${netCipherVersion}"
 
 Then, in your Application delegate (follow [setup](https://github.com/gotev/android-upload-service/wiki/Setup#okhttp)):
 ```java
+OrbotHelper.get(this).init();
+
 try {
     StrongOkHttpClientBuilder.forMaxSecurity(this).build(new StrongBuilder.Callback<OkHttpClient>() {
         @Override
