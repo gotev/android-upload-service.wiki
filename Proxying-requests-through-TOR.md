@@ -51,19 +51,19 @@ public class Initializer extends Application {
                 @Override
                 public void onConnectionException(Exception exc) {
                     orbotConnected = false;
-                    Log.e("NetCipherClient", "Error in onConnectionException", exc);
+                    Log.e("NetCipherClient", "onConnectionException()", exc);
                 }
 
                 @Override
                 public void onTimeout() {
                     orbotConnected = false;
-                    Log.e("NetCipherClient", "Connection to orbot has timed out");
+                    Log.e("NetCipherClient", "onTimeout()");
                 }
 
                 @Override
                 public void onInvalid() {
                     orbotConnected = false;
-                    Log.e("NetCipherClient", "onInvalid");
+                    Log.e("NetCipherClient", "onInvalid()");
                 }
             });
         } catch (Exception exc) {
