@@ -14,35 +14,53 @@ compile "info.guardianproject.netcipher:netcipher-okhttp3:${netCipherVersion}"
 
 Then, in your Application delegate (follow [setup](https://github.com/gotev/android-upload-service/wiki/Setup#okhttp)):
 ```java
-OrbotHelper.get(this).init();
+public class Initializer extends Application {
 
-try {
-    StrongOkHttpClientBuilder.forMaxSecurity(this).build(new StrongBuilder.Callback<OkHttpClient>() {
-        @Override
-        public void onConnected(OkHttpClient okHttpClient) {
-            UploadService.HTTP_STACK = new OkHttpStack(okHttpClient);
-            Log.i("NetCipherClient", "Connection to orbot established!");
-            // from now on, you can create upload requests as usual, and they
-            // will be proxied through TOR
-        }
+    @Override
+    public void onCreate() {
+        super.onCreate();
+        // setup the broadcast action namespace string which will
+        // be used to notify upload status.
+        // Gradle automatically generates proper variable as below.
+        UploadService.NAMESPACE = BuildConfig.APPLICATION_ID;
+        // Or, you can define it manually.
+        UploadService.NAMESPACE = "com.yourcompany.yourapp";
 
-        @Override
-        public void onConnectionException(Exception exc) {
-            Log.e("NetCipherClient", "Error in onConnectionException", exc);
-        }
+        initNetCipher();
+    }
 
-        @Override
-        public void onTimeout() {
-            Log.e("NetCipherClient", "Connection to orbot has timed out");
-        }
+    private void initNetCipher() {
+        OrbotHelper.get(this).init();
 
-        @Override
-        public void onInvalid() {
-            Log.e("NetCipherClient", "onInvalid");
+        try {
+            StrongOkHttpClientBuilder.forMaxSecurity(this).build(new StrongBuilder.Callback<OkHttpClient>() {
+                @Override
+                public void onConnected(OkHttpClient okHttpClient) {
+                    UploadService.HTTP_STACK = new OkHttpStack(okHttpClient);
+                    Log.i("NetCipherClient", "Connection to orbot established!");
+                    // from now on, you can create upload requests as usual, and they
+                    // will be proxied through TOR
+                }
+
+                @Override
+                public void onConnectionException(Exception exc) {
+                    Log.e("NetCipherClient", "Error in onConnectionException", exc);
+                }
+
+                @Override
+                public void onTimeout() {
+                    Log.e("NetCipherClient", "Connection to orbot has timed out");
+                }
+
+                @Override
+                public void onInvalid() {
+                    Log.e("NetCipherClient", "onInvalid");
+                }
+            });
+        } catch (Exception exc) {
+            Log.e("Error", "Error while initializing TOR Proxy OkHttpClient", exc);
         }
-    });
-} catch (Exception exc) {
-    Log.e("Error", "Error while initializing TOR Proxy OkHttpClient", exc);
+    }
 }
 ```
 The NetCipher callback is asynchronous, so make sure you do not start requests before the Http Stack is in place. 
