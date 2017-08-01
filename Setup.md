@@ -21,6 +21,13 @@ public class Initializer extends Application {
     }
 }
 ```
+Don't forget to register it in the manifest (otherwise it won't work):
+```xml
+<application
+    android:name=".Initializer"
+    ...
+    >
+```
 and now you're ready to rock! To start using the library, check the [Recipes](https://github.com/gotev/android-upload-service/wiki/Recipes). Continue reading below for OkHttp setup.
 
 ### Upgrading from older versions
