@@ -16,6 +16,8 @@ Then, in your Application delegate (follow [setup](https://github.com/gotev/andr
 ```java
 public class Initializer extends Application {
 
+    public static volatile boolean orbotConnected = false;
+
     @Override
     public void onCreate() {
         super.onCreate();
@@ -39,23 +41,28 @@ public class Initializer extends Application {
                 @Override
                 public void onConnected(OkHttpClient okHttpClient) {
                     UploadService.HTTP_STACK = new OkHttpStack(okHttpClient);
+                    orbotConnected = true;
                     Log.i("NetCipherClient", "Connection to orbot established!");
-                    // from now on, you can create upload requests as usual, and they
-                    // will be proxied through TOR
+                    // from now on, you can create upload requests 
+                    // as usual, and they will be proxied through TOR.
+                    // Bear in mind that 
                 }
 
                 @Override
                 public void onConnectionException(Exception exc) {
+                    orbotConnected = false;
                     Log.e("NetCipherClient", "Error in onConnectionException", exc);
                 }
 
                 @Override
                 public void onTimeout() {
+                    orbotConnected = false;
                     Log.e("NetCipherClient", "Connection to orbot has timed out");
                 }
 
                 @Override
                 public void onInvalid() {
+                    orbotConnected = false;
                     Log.e("NetCipherClient", "onInvalid");
                 }
             });
