@@ -30,6 +30,8 @@ public class Initializer extends Application {
     }
 
     private void initNetCipher() {
+        Log.i("NetCipherClient", "Initializing NetCipher client");
+
         OrbotHelper.get(this).init();
 
         try {
