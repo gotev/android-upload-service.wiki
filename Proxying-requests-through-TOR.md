@@ -38,6 +38,7 @@ public class Initializer extends Application {
         Context appContext = context.getApplicationContext();
 
         if (!OrbotHelper.get(appContext).init()) {
+            orbotConnected = false;
             appContext.startActivity(OrbotHelper.getOrbotInstallIntent(appContext));
             return;
         }
