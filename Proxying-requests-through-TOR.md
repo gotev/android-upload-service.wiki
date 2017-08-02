@@ -28,24 +28,30 @@ public class Initializer extends Application {
         // Or, you can define it manually.
         UploadService.NAMESPACE = "com.yourcompany.yourapp";
 
-        initNetCipher();
+        initNetCipher(this);
     }
 
-    private void initNetCipher() {
-        Log.i("NetCipherClient", "Initializing NetCipher client");
+    public static void initNetCipher(Context context) {
+        final String LOG_TAG = "NetCipherClient";
+        Log.i(LOG_TAG, "Initializing NetCipher client");
+        
+        Context appContext = context.getApplicationContext();
 
-        OrbotHelper.get(this).init();
+        if (!OrbotHelper.get(appContext).init()) {
+            appContext.startActivity(OrbotHelper.getOrbotInstallIntent(appContext));
+            return;
+        }
 
         try {
-            StrongOkHttpClientBuilder.forMaxSecurity(this).build(new StrongBuilder.Callback<OkHttpClient>() {
+            StrongOkHttpClientBuilder.forMaxSecurity(appContext).build(new StrongBuilder.Callback<OkHttpClient>() {
                 @Override
                 public void onConnected(OkHttpClient okHttpClient) {
                     UploadService.HTTP_STACK = new OkHttpStack(okHttpClient);
                     orbotConnected = true;
                     Log.i("NetCipherClient", "Connection to orbot established!");
-                    // from now on, you can create upload requests 
+                    // from now on, you can create upload requests
                     // as usual, and they will be proxied through TOR.
-                    // Bear in mind that 
+                    // Bear in mind that
                 }
 
                 @Override
