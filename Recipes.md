@@ -103,6 +103,8 @@ You can finely tune every status of the notification. Refer to [UploadNotificati
 
 You can also use [placeholders](https://github.com/gotev/android-upload-service/blob/master/uploadservice/src/main/java/net/gotev/uploadservice/Placeholders.java) in notification titles and messages to display some useful data regarding the upload in the notification.
 
+As of release `3.4` Android notification channels [are supported](https://github.com/gotev/android-upload-service/pull/299). Refer to the provided issue link for all the details.
+
 Here's a little example taken from the demo app (you can find it in the examples), which produces the notifications shown in the screenshot above:
 ```java
 import static net.gotev.uploadservice.Placeholders.*;
