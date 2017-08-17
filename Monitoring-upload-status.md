@@ -81,7 +81,7 @@ private UploadServiceBroadcastReceiver broadcastReceiver = new UploadServiceBroa
 ### Global Broadcast receiver <a name="global-broadcast-receiver">
 To listen for upload status globally in your app, create a new class (e.g. MyReceiver) which extends [UploadServiceBroadcastReceiver](http://gotev.github.io/android-upload-service/javadoc/net/gotev/uploadservice/UploadServiceBroadcastReceiver.html), add your business logic in it and then register it as a broadcast receiver in your manifest (as shown below), with the intent filter `com.yourcompany.yourapp.uploadservice.broadcast.status`. This way you can listen for events independently from your activities and services. Change `com.yourcompany.yourapp` with whatever you have set as `UploadService.NAMESPACE` in the initial setup:
 ```xml
-<receiver android:name="MyReceiver">
+<receiver android:name="MyReceiver" android:exported="false">
   <intent-filter>
       <action android:name="com.yourcompany.yourapp.uploadservice.broadcast.status" />
   </intent-filter>
