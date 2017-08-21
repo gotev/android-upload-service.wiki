@@ -33,6 +33,7 @@ and now you're ready to rock! To start using the library, check the [Recipes](ht
 ### Upgrading from older versions
 
 If you're upgrading from an older release:
+* from 3.3 to 3.4, read [3.4 migration notes](https://github.com/gotev/android-upload-service/releases/tag/3.4)
 * from 3.x to 3.3, read [3.3 migration notes](https://github.com/gotev/android-upload-service/releases/tag/3.3)
 * from 2.1 to 3.0, read [3.0 migration notes](https://github.com/gotev/android-upload-service/releases/tag/3.0)
 * from 1.6 to 2.1, read [2.0 migration notes](https://github.com/gotev/android-upload-service/releases/tag/2.0)
