@@ -282,4 +282,4 @@ The library has not been designed to handle big responses from the server after 
 
 Big responses cannot be passed in intents by Android design, to keep the app responsive and the whole library is based on intents to pass data to and from the service.
 
-Normally, you shouldn't return big responses as a result of a completed upload, so the first thing to do is to try to avoid doing that. If it's mandatory and cannot be changed, check #342
+Normally, you shouldn't return big responses as a result of a completed upload, so the first thing to do is to try to avoid doing that. If it's mandatory and cannot be changed, check [#342](https://github.com/gotev/android-upload-service/issues/342)
