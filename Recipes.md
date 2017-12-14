@@ -11,6 +11,7 @@
 * [Cookies](#cookies)
 * [Logging](#logging)
 * [Advanced topics](https://github.com/gotev/android-upload-service/wiki/Advanced-topics)
+* [Known limitations](#known-limitations)
 
 Check [JavaDocs](http://gotev.github.io/android-upload-service/javadoc/) for full API reference.
 
@@ -274,3 +275,11 @@ Logger.setLoggerDelegate(new Logger.LoggerDelegate() {
     }
 });
 ```
+
+### <a name="known-limitations"></a> Known Limitations
+#### android.os.TransactionTooLargeException when server returns a large response after upload
+The library has not been designed to handle big responses from the server after an upload, so at the current state of the art, it's normal you're getting this error.
+
+Big responses cannot be passed in intents by Android design, to keep the app responsive and the whole library is based on intents to pass data to and from the service.
+
+Normally, you shouldn't return big responses as a result of a completed upload, so the first thing to do is to try to avoid doing that. If it's mandatory and cannot be changed, check #342
