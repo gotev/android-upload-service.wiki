@@ -88,7 +88,9 @@ To create an upload request with a notification, you have to add the following t
 ```java
 .setNotificationConfig(new UploadNotificationConfig())
 ```
-If you do not add this line to your builder, the upload will be processed in the background without the user noticing it, however, you may encounter problems when in standby or in Doze mode, because by Google design, [Android needs a notification](https://developer.android.com/reference/android/app/Service.html#startForeground(int,%20android.app.Notification)) in order to give the upload service more execution time and prevent killing it or entering in Doze or Standby mode.
+If you do not add this line to your builder on Android < 8.0 Oreo, the upload will be processed in the background without the user noticing it, however, you may encounter problems when in standby or in Doze mode, because by Google design, [Android needs a notification](https://developer.android.com/reference/android/app/Service.html#startForeground(int,%20android.app.Notification)) in order to give the upload service more execution time and prevent killing it or entering in Doze or Standby mode.
+
+If you are on Android >= 8.0 Oreo, the Upload Service will throw an exception telling you to do so if you've not a set a notification configuration. This is due to the policy introduced by Google which forces you to display a notification when a background service is run. Check Android official docs for more detailed information.
 
 A notification for an upload task can have 4 states:
 * **Progress** when the upload is in progress
