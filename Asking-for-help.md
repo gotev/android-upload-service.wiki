@@ -1,0 +1,1 @@
+Pedir al sistema corregir cualquier error automaticamente en todas las transacciones 
