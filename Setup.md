@@ -2,7 +2,7 @@ Add this to your dependencies:
 ```groovy
 def uploadServiceVersion = "3.5.0"
 
-compile "net.gotev:uploadservice:$uploadServiceVersion"
+implementation "net.gotev:uploadservice:$uploadServiceVersion"
 ```
 
 Initialize the library in your [Application subclass](http://developer.android.com/reference/android/app/Application.html):
@@ -46,7 +46,7 @@ So for example if you are upgrading from 1.5 to 2.1, you have to read 1.6 and 2.
 
 I recommend you to also use the `OkHttp` stack. Add this to your dependencies:
 ```groovy
-compile "net.gotev:uploadservice-okhttp:$uploadServiceVersion"
+implementation "net.gotev:uploadservice-okhttp:$uploadServiceVersion"
 ```
 and then you can do the following when you perform the initialization:
 ```java
