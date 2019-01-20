@@ -1,6 +1,6 @@
 Add this to your dependencies:
 ```groovy
-def uploadServiceVersion = "3.4.2"
+def uploadServiceVersion = "3.5.0"
 
 compile "net.gotev:uploadservice:$uploadServiceVersion"
 ```
@@ -33,6 +33,7 @@ and now you're ready to rock! To start using the library, check the [Recipes](ht
 ### Upgrading from older versions
 
 If you're upgrading from an older release:
+* from 3.4 to 3.5: good news my friend, no action needed! Make sure your app supports AndroidX however.
 * from 3.3 to 3.4, read [3.4 migration notes](https://github.com/gotev/android-upload-service/releases/tag/3.4)
 * from 3.x to 3.3, read [3.3 migration notes](https://github.com/gotev/android-upload-service/releases/tag/3.3)
 * from 2.1 to 3.0, read [3.0 migration notes](https://github.com/gotev/android-upload-service/releases/tag/3.0)
@@ -66,6 +67,9 @@ If you want to implement your own HTTP stack, [read this](https://github.com/got
 
 ### Setup Troubleshooting
 #### Android Support Libraries version mismatch
+
+> Note: this is applicable for versions prior to 3.5.0. Newer versions depend solely on AndroidX and those problems have been solved by Google.
+
 Android Upload Service depends on Android Support v4 and Android AppCompat v7 libraries, to guarantee compatibility for notifications across different Android versions. When your app uses different versions of the support libraries than the ones upon which Android Upload Service depends, you may encounter compilation issues. By using Gradle, there is a solution to this problem.<br>
 Example of an App which uses android support libraries 22.2.0:
 ```groovy
