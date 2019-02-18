@@ -1,6 +1,6 @@
 Add this to your dependencies:
 ```groovy
-def uploadServiceVersion = "3.5.0"
+def uploadServiceVersion = "3.5.1"
 
 implementation "net.gotev:uploadservice:$uploadServiceVersion"
 ```
