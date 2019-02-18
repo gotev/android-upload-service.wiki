@@ -170,6 +170,14 @@ config.getError().message = getString(R.string.upload_error);
 config.getCancelled().message = getString(R.string.upload_cancelled);
 ```
 
+By default, the library sends a progress update once every 166ms for each upload. You can tune that throttle by setting:
+
+```java
+UploadService.PROGRESS_REPORT_INTERVAL = 1000;
+```
+
+where `1000` is the number of milliseconds between a progress update and the next one.
+
 ### <a name="backoff"></a> Tune exponential backoff algorithm 
 When an upload fails, Android Upload Service will automatically retry it if you have invoked `setMaxRetries` on the upload request object. To optimize network usage, every retry will be made some time after each failure. If a subsequent failure happens, the next attempt will be furtherly delayed, and so on. In this way if your network drops at some time, you will not experience a burst in subsequent upload attempts, which drains your battery.
 
