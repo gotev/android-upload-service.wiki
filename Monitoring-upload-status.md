@@ -241,6 +241,9 @@ public class YourActivity extends Activity implements UploadStatusDelegate {
 ```
 
 ### Delegates <a name="delegates">
+
+**Not recommended and not supported in 4.+ versions**. Details: https://github.com/gotev/android-upload-service/issues/450
+
 **Starting from release 3.0**, you can handle upload status events using also delegates. Beware that delegates works only if your activity is always in the foreground and never gets rotated. Once your activity gets destroyed and recreated, the callback is lost forever. This is how you set a delegate for an upload request:
 ```java
 public void uploadMultipart(final Context context) {
