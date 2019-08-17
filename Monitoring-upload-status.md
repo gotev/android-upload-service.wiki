@@ -1,55 +1,8 @@
 To listen for the status of the upload tasks, you have the following choices:
-* [Delegates](#delegates)
 * [Broadcast receiver inside Service or Activity](#broadcast-receiver-activity-service)
 * [Global Broadcast receiver](#global-broadcast-receiver)
 * [Single Upload Broadcast receiver](#single-broadcast-receiver)
-
-### Delegates <a name="delegates">
-**Starting from release 3.0**, you can handle upload status events using also delegates. Beware that delegates works only if your activity is always in the foreground and never gets rotated. Once your activity gets destroyed and recreated, the callback is lost forever. If you have to manage those states, read below and use the `BroadcastReceiver`. This is how you set a delegate for an upload request:
-```java
-public void uploadMultipart(final Context context) {
-    try {
-        String uploadId =
-          new MultipartUploadRequest(context, "http://upload.server.com/path")
-            .addFileToUpload("/absolute/path/to/your/file", "your-param-name")
-            .setNotificationConfig(new UploadNotificationConfig())
-            .setMaxRetries(2)
-            .setDelegate(new UploadStatusDelegate() {
-                 @Override
-                 public void onProgress(Context context, UploadInfo uploadInfo) {
-                     // your code here
-                 }
-
-                 @Override
-                 public void onError(Context context, UploadInfo uploadInfo, ServerResponse serverResponse,
-                                     Exception exception) {
-                    // your code here
-                 }
-
-                 @Override
-                 public void onCompleted(Context context, UploadInfo uploadInfo, ServerResponse serverResponse) {
-                    // your code here
-                    // if you have mapped your server response to a POJO, you can easily get it:
-                    // YourClass obj = new Gson().fromJson(serverResponse.getBodyAsString(), YourClass.class);
-
-                 }
-
-                 @Override
-                 public void onCancelled(Context context, UploadInfo uploadInfo) {
-                    // your code here
-                 }
-            })
-            .startUpload();
-    } catch (Exception exc) {
-        Log.e("AndroidUploadService", exc.getMessage(), exc);
-    }
-}
-```
-When you set the delegate for an UploadRequest, all the events will be pushed to it and will not be broadcasted. So, if you want to handle events using `UploadServiceBroadcastReceiver`, just do not invoke the `setDelegate` method. [UploadServiceBroadcastReceiver](http://gotev.github.io/android-upload-service/javadoc/net/gotev/uploadservice/UploadServiceBroadcastReceiver.html) gives you more flexibility (you can generate upload requests in one point of your code and react to events in another service or activity for example), while the delegate is simpler if all you need to do is handle all the events inside the same activity or service which originated the request.
-
-The recommended way to use delegates inside Activities or Services is to implement the `UploadStatusDelegate` interface in your Activities or Services instead of using the anonymous inner class, to prevent variable out of scope problems.
-
-If you set the delegate inside an activity, pay attention to its lifecycle, e.g. if you create a request with a delegate inside an activity and then you close it, the request will run in the background, but no callback methods will be invoked, because the delegate has been created inside the activity, which no longer exists. Delegates works best when used inside a service or an activity from which the user never goes away during the entire upload process. If this is not your case, I suggest you to use one of the following approaches.
+* [Delegates](#delegates)
 
 ### Broadcast receiver inside Service or Activity <a name="broadcast-receiver-activity-service">
 Create a new subclass of [UploadServiceBroadcastReceiver](http://gotev.github.io/android-upload-service/javadoc/net/gotev/uploadservice/UploadServiceBroadcastReceiver.html) inside a `Service` or `Activity`. For detailed instructions on how to to register and unregister the broadcast receiver, refer to the [register](http://gotev.github.io/android-upload-service/javadoc/net/gotev/uploadservice/UploadServiceBroadcastReceiver.html#register-android.content.Context-) and [unregister](http://gotev.github.io/android-upload-service/javadoc/net/gotev/uploadservice/UploadServiceBroadcastReceiver.html#unregister-android.content.Context-) method javadocs.
@@ -286,3 +239,50 @@ public class YourActivity extends Activity implements UploadStatusDelegate {
     }
 }
 ```
+
+### Delegates <a name="delegates">
+**Starting from release 3.0**, you can handle upload status events using also delegates. Beware that delegates works only if your activity is always in the foreground and never gets rotated. Once your activity gets destroyed and recreated, the callback is lost forever. This is how you set a delegate for an upload request:
+```java
+public void uploadMultipart(final Context context) {
+    try {
+        String uploadId =
+          new MultipartUploadRequest(context, "http://upload.server.com/path")
+            .addFileToUpload("/absolute/path/to/your/file", "your-param-name")
+            .setNotificationConfig(new UploadNotificationConfig())
+            .setMaxRetries(2)
+            .setDelegate(new UploadStatusDelegate() {
+                 @Override
+                 public void onProgress(Context context, UploadInfo uploadInfo) {
+                     // your code here
+                 }
+
+                 @Override
+                 public void onError(Context context, UploadInfo uploadInfo, ServerResponse serverResponse,
+                                     Exception exception) {
+                    // your code here
+                 }
+
+                 @Override
+                 public void onCompleted(Context context, UploadInfo uploadInfo, ServerResponse serverResponse) {
+                    // your code here
+                    // if you have mapped your server response to a POJO, you can easily get it:
+                    // YourClass obj = new Gson().fromJson(serverResponse.getBodyAsString(), YourClass.class);
+
+                 }
+
+                 @Override
+                 public void onCancelled(Context context, UploadInfo uploadInfo) {
+                    // your code here
+                 }
+            })
+            .startUpload();
+    } catch (Exception exc) {
+        Log.e("AndroidUploadService", exc.getMessage(), exc);
+    }
+}
+```
+When you set the delegate for an UploadRequest, all the events will be pushed to it and will not be broadcasted. So, if you want to handle events using `UploadServiceBroadcastReceiver`, just do not invoke the `setDelegate` method. [UploadServiceBroadcastReceiver](http://gotev.github.io/android-upload-service/javadoc/net/gotev/uploadservice/UploadServiceBroadcastReceiver.html) gives you more flexibility (you can generate upload requests in one point of your code and react to events in another service or activity for example), while the delegate is simpler if all you need to do is handle all the events inside the same activity or service which originated the request.
+
+The recommended way to use delegates inside Activities or Services is to implement the `UploadStatusDelegate` interface in your Activities or Services instead of using the anonymous inner class, to prevent variable out of scope problems.
+
+If you set the delegate inside an activity, pay attention to its lifecycle, e.g. if you create a request with a delegate inside an activity and then you close it, the request will run in the background, but no callback methods will be invoked, because the delegate has been created inside the activity, which no longer exists. Delegates works best when used inside a service or an activity from which the user never goes away during the entire upload process. If this is not your case, I suggest you to use one of the following approaches.
