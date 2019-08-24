@@ -1,6 +1,6 @@
 1. [Home](Home)
 2. [Setup](Setup)
-3. [Recipes](Recipes)
+3. [Usage](Usage)
 4. [Monitoring upload status](Monitoring-upload-status)
 5. [Testing and working examples](Testing-and-working-examples)
 6. [Troubleshooting](Troubleshooting)
