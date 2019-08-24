@@ -1,4 +1,4 @@
-Add this to your dependencies:
+Add this to your `build.gradle` dependencies:
 ```groovy
 def uploadServiceVersion = "3.5.2"
 
