@@ -50,12 +50,11 @@ implementation "net.gotev:uploadservice-okhttp:$uploadServiceVersion"
 ```
 and then you can do the following when you perform the initialization:
 ```java
-OkHttpClient client = new OkHttpClient(); // create your own OkHttp client
-UploadService.HTTP_STACK = new OkHttpStack(client); // make the library use your own OkHttp client
-```
-or
-```java
-UploadService.HTTP_STACK = new OkHttpStack(); // a new client will be automatically created
+// Without parameters, a new default OkHttpClient will be automatically created
+UploadService.HTTP_STACK = new OkHttpStack();
+
+// you can also pass your own OkHttp Stack as a parameter
+UploadService.HTTP_STACK = new OkHttpStack(yourOkHttpClient);
 ```
 `uploadservice-okhttp` module depends on `OkHttp` 3.+ Check [OkHttpStack](https://github.com/gotev/android-upload-service/blob/master/uploadservice-okhttp/src/main/java/net/gotev/uploadservice/okhttp/OkHttpStack.java) and [HurlStack](https://github.com/gotev/android-upload-service/blob/master/uploadservice/src/main/java/net/gotev/uploadservice/http/impl/HurlStack.java) to see the configuration options that you have out of the box.
 
