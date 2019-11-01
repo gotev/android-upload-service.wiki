@@ -8,4 +8,3 @@
 - [Troubleshooting](Troubleshooting)
 - [Advanced topics](Advanced-topics)
 - [Developer's manual](Developer's-manual)
-- [Proxying requests through TOR](Proxying-requests-through-TOR)
