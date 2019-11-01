@@ -21,9 +21,9 @@ selectedFiles.forEachIndexed { index, file ->
 
 Suppose you have added 3 files, on the backend you will receive:
 - `filesCount = 3`
-- parameter `file1`
-- parameter `file2`
-- parameter `file3`
+- `file1`
+- `file2`
+- `file3`
 
 so you can implement the same logic.
 
