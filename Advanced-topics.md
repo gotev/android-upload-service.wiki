@@ -1,9 +1,31 @@
 ## Contents
+* [Sending multiple files in a single request](#multiple-files)
 * [ProGuard](#proguard)
 * [How to use self-signed certificates](#certificates)
 * [Retrying failed uploads](#retry-uploads)
 * [Uploading only when a connection is available](#host-monitor)
 * [Custom HTTP stack implementation](#custom-http-stack)
+
+### <a name="multiple-files"></a> Sending multiple files in a single request
+To select many files I imagine you will invoke an activity for result (like in the demo app of upload service). This is going to return some results (an array of URLs to files). To add all the files in a single request you can do:
+
+```kotlin
+val selectedFiles = listOf("a", "b", "c")
+
+myRequest.addParameter("filesCount", selectedFiles.size.toString())
+
+selectedFiles.forEachIndexed { index, file ->
+    myRequest.addFileToUpload(file, "file$index")
+}
+```
+
+Suppose you have added 3 files, on the backend you will receive:
+- `filesCount = 3`
+- parameter `file1`
+- parameter `file2`
+- parameter `file3`
+
+so you can implement the same logic.
 
 ### ProGuard
 Add this to your ProGuard configuration:
