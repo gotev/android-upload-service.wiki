@@ -35,7 +35,7 @@ public void uploadMultipart(final Context context) {
 ```
 | feature | description |
 |---------|-------------|
-| multiple files in a single request | yes |
+| multiple files in a single request | yes. [HowTo](https://github.com/gotev/android-upload-service/wiki/Advanced-topics#multiple-files) |
 | support for HTTP Basic Auth        | yes. Add `.setBasicAuth("username", "password")` when you build the request |
 | add custom request headers         | yes. You can also set them with request interceptors if you are using OkHttp stack. |
 | add custom request parameters      | yes |
