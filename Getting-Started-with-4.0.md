@@ -20,8 +20,12 @@ class App : Application() {
     // Customize the notification channel as you wish. This is only for a bare minimum example
     private fun createNotificationChannel() {
         if (Build.VERSION.SDK_INT >= 26) {
+            val channel = NotificationChannel(
+                notificationChannelID, 
+                "TestApp Channel", 
+                NotificationManager.IMPORTANCE_LOW
+            )
             val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-            val channel = NotificationChannel(notificationChannelID, "TestApp Channel", NotificationManager.IMPORTANCE_LOW)
             manager.createNotificationChannel(channel)
         }
     }
