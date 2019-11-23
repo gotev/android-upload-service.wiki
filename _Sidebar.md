@@ -1,6 +1,6 @@
 [Home](Home)
 
-## 4.0+
+## 4.+
 - [Getting Started](Getting-Started-with-4.0)
 
 ## 3.x
