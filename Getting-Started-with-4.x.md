@@ -139,7 +139,7 @@ fun onFilePicked(filePath: String) {
 }
 ```
 ### 3. Test the App!
-Run the application, hit on the button, select the file to upload and enjoy!
+Run the application, hit on the button, select the file to upload and enjoy! The upload will run even if you abandon the activity, the device is idle, a phone call comes in or you switch to another app.
 
 In my case, running the demo on an Android 10 Pixel 2, this is what I see:
 
