@@ -53,7 +53,7 @@ Don't forget to register it in the manifest (otherwise it won't work):
 and the first step is over, let's make an upload!
 
 ## Simple Multipart Upload
-This is a basic four step tutorial, covering only the most basic features of the library.
+This is a basic four step tutorial, covering only the most basic features of the library. Sources are available here: https://github.com/gotev/android-upload-service/tree/master/examples/SimpleMultipartUpload
 
 ### 1. Get a server URL
 To make an upload you need a server. In this example we'll use the free Post Test Server (https://ptsv2.com/).
@@ -157,4 +157,4 @@ By clicking on `view` you can see also upload details.
 **Be aware that PTSv2 is a public service accessible by anyone, so don't upload personal, sensitive or copyrighted materials! Also, when you finish your testing, remember to click on `flush all dumps`. [Read PTS rules to be a good citizen](https://ptsv2.com/s/somerules.html).**
 
 ### The End
-That's it for a basic example! You have a working upload now, but almost surely you want to tune in settings, customize the notifications and so on. For that, check the menu on the right.
+That's it for the basic example! You have a working upload now, but almost surely you want to tune in settings, customize the notifications and so on. For that, check the menu on the right.
