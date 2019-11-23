@@ -155,3 +155,6 @@ By clicking on `view` you can see also upload details.
 <img width="880" alt="dump02" src="https://user-images.githubusercontent.com/16792495/69478456-b6e61480-0df2-11ea-8f47-7257469ba94a.png">
 
 **Be aware that PTSv2 is a public service accessible by anyone, so don't upload personal, sensitive or copyrighted materials! Also, when you finish your testing, remember to click on `flush all dumps`. [Read PTS rules to be a good citizen](https://ptsv2.com/s/somerules.html).**
+
+### The End
+That's it for a basic example! You have a working upload now, but almost surely you want to tune in settings, customize the notifications and so on. For that, check the menu on the right.
