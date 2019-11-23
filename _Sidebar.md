@@ -1,7 +1,7 @@
 [Home](Home)
 
 ## 4.0+
-
+- [Getting Started](Getting-Started-with-4.0)
 
 ## 3.x
 - [Setup](Setup-3.x)
