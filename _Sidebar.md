@@ -4,7 +4,7 @@
 
 
 ## 3.x
-- [Setup](Setup)
+- [Setup](Setup-3.x)
 - [Usage](Usage)
 - [Monitoring upload status](Monitoring-upload-status)
 - [Testing and working examples](Testing-and-working-examples)
