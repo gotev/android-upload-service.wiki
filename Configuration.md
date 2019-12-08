@@ -2,7 +2,7 @@
 - [HTTP Stack](#http-stack)
   * [Default `HurlStack`](#default-hurlstack)
   * [`HurlStack` with custom configuration](#hurlstack-with-custom-configuration)
-  * [`OkHttpStack`](#okhttpstack)
+  * [`OkHttpStack` (**recommended**)](#okhttpstack)
   * [Custom HTTP Stack](#custom-http-stack)
 
 ## HTTP Stack
