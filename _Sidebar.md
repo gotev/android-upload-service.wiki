@@ -2,6 +2,7 @@
 
 ## 4.x
 - [Getting Started](Getting-Started-with-4.x)
+- [Configuration](Configuration)
 
 ## 3.x
 - [Setup](Setup-3.x)
