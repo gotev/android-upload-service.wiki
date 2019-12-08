@@ -1,5 +1,11 @@
 ## Index
 - [HTTP Stack](#http-stack)
+  * [Default `HurlStack`](#default--hurlstack-)
+  * [`HurlStack` with custom configuration](#-hurlstack--with-custom-configuration)
+  * [`OkHttpStack`](#-okhttpstack-)
+  * [Custom HTTP Stack](#custom-http-stack)
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
 ## HTTP Stack
 By default, Android Upload Service uses system's `HttpURLConnection` network stack, referred to as `HurlStack`. It supports `OkHttp` and has interfaces which allows to implement a custom HTTP Stack.
