@@ -1,3 +1,11 @@
+## Index
+- [Setup](#Setup)
+- [Simple Multipart Upload](#Simple-Multipart-Upload)
+  - [1. Get a Server URL](#1-get-a-server-url)
+  - [2. Write the Upload code](#2-write-the-upload-code)
+  - [3. Test the App!](#3-test-the-app)
+  - [4. Check data on the Server](#4-check-data-on-the-server)
+## Setup
 Add this to your `build.gradle` dependencies:
 ```groovy
 def uploadServiceVersion = "4.0.0-rc1"
