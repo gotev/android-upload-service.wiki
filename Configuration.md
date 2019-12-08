@@ -1,0 +1,58 @@
+## Index
+- [HTTP Stack](#http-stack)
+
+## HTTP Stack
+By default, Android Upload Service uses system's `HttpURLConnection` network stack, referred to as `HurlStack`. It supports `OkHttp` and has interfaces which allows to implement a custom HTTP Stack.
+
+### Default `HurlStack`
+You don't have to do anything. This is the default configuration:
+  * `userAgent`: Android Upload Service User Agent
+  * `followRedirects`: true
+  * `useCaches`: false
+  * `connectTimeoutMillis`: 15000
+  * `readTimeoutMillis`: 30000
+
+### `HurlStack` with custom configuration
+Set it into your Application subclass, right after `UploadServiceConfig.initialize`. Example:
+```kotlin
+UploadServiceConfig.httpStack = HurlStack(
+    userAgent = "MyCustomUserAgent",
+    followRedirects = true,
+    useCaches = false,
+    connectTimeoutMillis = 20000,
+    readTimeoutMillis = 60000
+)
+```
+
+### `OkHttpStack`
+**This is the recommended configuration**. 
+
+> starting from Android 4.4 KitKat, OkHttp is used internally to provide `HttpURLConnection` implementation, as reported [here](https://twitter.com/JakeWharton/status/482563299511250944). The version used changes across different Android releases, so you may experience different behaviours and encounter some known bugs on older releases. To avoid having to deal with that, I suggest you to switch to the `OkHttp` stack implementation, to be sure to have a consistent behaviour across all Android versions and to have the most updated version of `OkHttp` as well.
+
+Add this to your `build.gradle`:
+
+```groovy
+implementation "net.gotev:uploadservice-okhttp:$uploadServiceVersion"
+```
+
+Then sync the project and set the following into your Application subclass, right after `UploadServiceConfig.initialize`:
+
+```kotlin
+UploadServiceConfig.httpStack = OkHttpStack()
+```
+
+This will create a new `OkHttpClient` with the same default settings as `HurlStack`. If you're already using `OkHttp` in your project, you can pass your own client instance to Upload Service like this:
+    
+```kotlin
+UploadServiceConfig.httpStack = OkHttpStack(yourOkHttpClient)
+```
+
+### Custom HTTP Stack
+Not finding the HTTP stack you want to use? No problem, you can use your own network stack, too. You have to implement [the following interfaces and base classes](https://github.com/gotev/android-upload-service/tree/master/uploadservice/src/main/java/net/gotev/uploadservice/network):
+* `HttpStack`: Connection factory which creates new requests
+* `HttpRequest`: HTTP request implementation
+* `BodyWriter`: `HttpRequest` delegate which handles writing the request body payload
+
+`ServerResponse` is the Parcelable `data class` which holds a response got from the server.
+
+See [HurlStack](https://github.com/gotev/android-upload-service/tree/master/uploadservice/src/main/java/net/gotev/uploadservice/network/hurl) and [OkHttp](https://github.com/gotev/android-upload-service/tree/master/uploadservice-okhttp/src/main/java/net/gotev/uploadservice/okhttp) stack implementations as a guideline.
