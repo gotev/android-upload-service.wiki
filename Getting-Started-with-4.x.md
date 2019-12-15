@@ -8,7 +8,7 @@
 ## Setup
 Add this to your `build.gradle` dependencies:
 ```groovy
-def uploadServiceVersion = "4.0.0-rc1"
+def uploadServiceVersion = "4.0.0-rc2"
 
 implementation "net.gotev:uploadservice:$uploadServiceVersion"
 ```
@@ -44,7 +44,7 @@ class App : Application() {
         createNotificationChannel()
 
         UploadServiceConfig.initialize(
-            namespace = packageName,
+            context = this,
             defaultNotificationChannel = notificationChannelID,
             debug = BuildConfig.DEBUG
         )
