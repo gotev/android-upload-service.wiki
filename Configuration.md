@@ -6,6 +6,7 @@
   * [`HurlStack` with custom configuration](#hurlstack-with-custom-configuration)
   * [`OkHttpStack` (**recommended**)](#okhttpstack)
   * [Custom HTTP Stack](#custom-http-stack)
+- [Cookies](#cookies)
 
 ## HTTP Stack
 By default, Android Upload Service uses system's `HttpURLConnection` network stack, referred to as `HurlStack`. It supports `OkHttp` and has interfaces which allows to implement a custom HTTP Stack.
@@ -62,3 +63,6 @@ Not finding the HTTP stack you want to use? No problem, you can use your own net
 `ServerResponse` is the Parcelable `data class` which holds a response got from the server.
 
 See [HurlStack](https://github.com/gotev/android-upload-service/tree/master/uploadservice/src/main/java/net/gotev/uploadservice/network/hurl) and [OkHttp](https://github.com/gotev/android-upload-service/tree/master/uploadservice-okhttp/src/main/java/net/gotev/uploadservice/okhttp) stack implementations as a guideline.
+
+## Cookies
+Use [Android Cookie Store](https://github.com/gotev/android-cookie-store) which provides a persistent cookie storage that can be used in conjunction with Android Upload Service, for both `HttpURLConnection` and `OkHttp` stacks.
