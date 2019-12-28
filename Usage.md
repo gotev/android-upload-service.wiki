@@ -217,42 +217,7 @@ You can call those methods from anywhere you want in your code.
 | `UploadService.stop(context, true);` | Force stops UploadService aborting any currently running tasks. It returns a boolean which indicates if the service is shutting down. |
 
 ### <a name="cookies"></a> Cookies
-Sometimes you need to login into your server before doing uploads, and your implementation may have been done with sessions, so you need to pass cookies in the request. How to do that?
-
-#### HttpUrlConnection
-If you use `HttpUrlConnection` to perform the login into your server, add the following two lines into your `Application` subclass, before any network request is done:
-```java
-CookieManager cookieManager = new CookieManager();
-CookieHandler.setDefault(cookieManager);
-```
-and cookie management will be done automatically for you!
-
-#### OkHttp
-If you use `OkHttp`, setup a persistent cookie store on your `OkHttp` client, for example [this one by Fran Montiel](https://gist.github.com/franmontiel/ed12a2295566b7076161), and initialize the library to use `OkHttp` stack (look at the Setup wiki page). Cookie management will be done automatically for you! 
-
-If you use a release of Android Upload Service < 2.1, I advise you to update it to the latest, which enables you to use `OkHttp` stack easily and effortlessy. However, if for whatever reason that is not possibile, read further. Add this method somewhere in your code:
-```java
-public String getSessionCookie(PersistentCookieStore persistentCookieStore, 
-                               String sessionCookieName) {
-    if (persistentCookieStore != null && sessionCookieName != null) {
-        for (final HttpCookie cookie : persistentCookieStore.getCookies()) {
-            if (cookie.getName().equalsIgnoreCase(sessionCookieName)) {
-                return cookie.getValue();
-            }
-        }
-    }
-    return null;
-}
-```
-Then, when you build your upload request:
-```java
-String sessionCookieValue = getSessionCookie(persistentCookieStore, sessionCookieName);
-```
-If `sessionCookieValue` is not null, add this statement in the upload request, before `startUpload()`:
-```java
-.setHeader("Cookie", sessionCookieName + "=" + sessionCookieValue);
-```
-Where `sessionCookieName` is a string containing the name of your session cookie, defined somewhere in your code.
+Cookies management may be needed for uploads depending on your server, but it's out of scope in this library. Refer to [Android Cookie Store](https://github.com/gotev/android-cookie-store) which provides a persistent cookie storage that can be used in conjunction with Android Upload Service, for both `HttpURLConnection` and `OkHttp` stacks.
 
 ### <a name="logging"></a> Logging 
 By default the library logging is disabled. Starting from release 2.1+, you can enable debug log by invoking:
