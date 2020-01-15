@@ -8,7 +8,7 @@
 ## Setup
 Add this to your `build.gradle` dependencies:
 ```groovy
-def uploadServiceVersion = "4.0.0-rc2"
+def uploadServiceVersion = "4.0.0"
 
 implementation "net.gotev:uploadservice:$uploadServiceVersion"
 ```
