@@ -1,12 +1,69 @@
 **NOTE: This is work in progress. More to come soon.**
 
 ## Index
+- [Notifications](#notifications)
+  * [UploadNotificationConfig](#UploadNotificationConfig)
 - [HTTP Stack](#http-stack)
   * [Default `HurlStack`](#default-hurlstack)
   * [`HurlStack` with custom configuration](#hurlstack-with-custom-configuration)
   * [`OkHttpStack` (**recommended**)](#okhttpstack)
   * [Custom HTTP Stack](#custom-http-stack)
 - [Cookies](#cookies)
+
+## Notifications
+When you create a new upload request and you start it, Upload Service asks `UploadServiceConfig.notificationConfigFactory` to create a notification for it. You can set your own `notificationConfigFactory` and override the default per single upload using `request.setNotificationConfig` depending on what you need.
+
+Both `UploadServiceConfig.notificationConfigFactory` and `request.setNotificationConfig` have the same interface and expect you to return an `UploadNotificationConfig`:
+
+```kotlin
+// Global default configuration for all uploads
+// It's advised you do this one time and right after you have 
+// initialized the library in your Application
+UploadServiceConfig.notificationConfigFactory = { context, uploadId ->
+    // your implementation
+}
+
+// Custom configuration for a single upload
+// You can do this in any place you find convenient
+MultipartUploadRequest(context, "https://my.secure.server")
+    .setNotificationConfig { context, uploadId ->
+        // your implementation
+    }
+```
+
+### UploadNotificationConfig
+Minimal Upload Notification Config looks like this:
+```kotlin
+UploadNotificationConfig(
+    notificationChannelId = UploadServiceConfig.defaultNotificationChannel!!,
+    isRingToneEnabled = true,
+    progress = UploadNotificationStatusConfig(
+        title = "progress",
+        message = "message"
+    ),
+    success = UploadNotificationStatusConfig(
+        title = "success",
+        message = "message"
+    ),
+    error = UploadNotificationStatusConfig(
+        title = "success",
+        message = "message"
+    ),
+    cancelled = UploadNotificationStatusConfig(
+        title = "success",
+        message = "message"
+    )
+)
+```
+If specifies:
+- `the notification channel` on which to operate. You can safely use `UploadServiceConfig.defaultNotificationChannel!!` which is guaranteed non-null after you performed Upload Service initialization. You can also use another custom notification channel, but remember to create it first and configure it, like you've done with the default one!
+- `isRingToneEnabled`. This affects the behaviour on only Android < API 26 and sets whether you want the notification sound. On Android API >= 26 this setting is done when you create the notification channel.
+- `progress`. Configuration for the notification when the upload is in progress.
+- `success`. Configuration for the notification when the upload has been completed successfully.
+- `error`. Configuration for the notification when the upload has failed.
+- `cancelled`. Configuration for the notification when the upload has been cancelled by the user.
+
+Take also a look to [the default](https://github.com/gotev/android-upload-service/blob/master/uploadservice/src/main/java/net/gotev/uploadservice/UploadServiceConfig.kt#L128) which is richer. To understand it fully, keep reading below.
 
 ## HTTP Stack
 By default, Android Upload Service uses system's `HttpURLConnection` network stack, referred to as `HurlStack`. It supports `OkHttp` and has interfaces which allows to implement a custom HTTP Stack.
