@@ -63,7 +63,10 @@ If specifies:
 - `error`. Configuration for the notification when the upload has failed.
 - `cancelled`. Configuration for the notification when the upload has been cancelled by the user.
 
-Take also a look to [the default](https://github.com/gotev/android-upload-service/blob/master/uploadservice/src/main/java/net/gotev/uploadservice/UploadServiceConfig.kt#L128) which is richer. To understand it fully, keep reading below.
+Take also a look to [the default](https://github.com/gotev/android-upload-service/blob/master/uploadservice/src/main/java/net/gotev/uploadservice/UploadServiceConfig.kt#L128) which is richer.
+
+### UploadNotificationStatusConfig
+Take a look [to the docs in the code](https://github.com/gotev/android-upload-service/blob/master/uploadservice/src/main/java/net/gotev/uploadservice/data/UploadNotificationStatusConfig.kt) for each option. You can use your own strings and drawable resources, but keep in mind to only use the context which is given to you in the lambda, to prevent memory leaks and unwanted crashes!
 
 ## HTTP Stack
 By default, Android Upload Service uses system's `HttpURLConnection` network stack, referred to as `HurlStack`. It supports `OkHttp` and has interfaces which allows to implement a custom HTTP Stack.
