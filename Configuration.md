@@ -39,19 +39,19 @@ UploadNotificationConfig(
     isRingToneEnabled = true,
     progress = UploadNotificationStatusConfig(
         title = "progress",
-        message = "message"
+        message = "some progress message"
     ),
     success = UploadNotificationStatusConfig(
         title = "success",
-        message = "message"
+        message = "some success message"
     ),
     error = UploadNotificationStatusConfig(
-        title = "success",
-        message = "message"
+        title = "error",
+        message = "some error message"
     ),
     cancelled = UploadNotificationStatusConfig(
-        title = "success",
-        message = "message"
+        title = "cancelled",
+        message = "some cancelled message"
     )
 )
 ```
