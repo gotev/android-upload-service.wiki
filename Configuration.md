@@ -3,6 +3,9 @@
 ## Index
 - [Notifications](#notifications)
   * [UploadNotificationConfig](#UploadNotificationConfig)
+  * [UploadNotificationStatusConfig](#uploadnotificationstatusconfig)
+    * [Placeholders](#placeholders)
+    * [Actions](#actions)
 - [HTTP Stack](#http-stack)
   * [Default `HurlStack`](#default-hurlstack)
   * [`HurlStack` with custom configuration](#hurlstack-with-custom-configuration)
