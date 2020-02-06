@@ -1,5 +1,5 @@
-## NOTICE!! This is work in progress
-This page explains the Android Upload Service architecture, how it works inside and the conventions that have been used. The purpose is to ease other developers like you, who wants to extend the library by adding new features or improve the existing ones. Here I assume that you are familiar with the library and you already know how to use it and how it works as a "black box". After you read this, it shouldn't be a "black box" anymore.
+## NOTICE!! This is deprecated
+This page refers to an old version which is no longer maintained nor developed.
 
 ## The architecture
 ![Upload Service Architecture](http://www.gotev.net/images/uploadservice-architecture.png?nonce=2)
