@@ -66,7 +66,37 @@ If specifies:
 Take also a look to [the default](https://github.com/gotev/android-upload-service/blob/master/uploadservice/src/main/java/net/gotev/uploadservice/UploadServiceConfig.kt#L128) which is richer.
 
 ### UploadNotificationStatusConfig
-Take a look [to the docs in the code](https://github.com/gotev/android-upload-service/blob/master/uploadservice/src/main/java/net/gotev/uploadservice/data/UploadNotificationStatusConfig.kt) for each option. You can use your own strings and drawable resources, but keep in mind to only use the context which is given to you in the lambda, to prevent memory leaks and unwanted crashes!
+Minimal:
+```kotlin
+UploadNotificationStatusConfig(
+    title = "progress",
+    message = "message"
+)
+```
+Take a look [to the docs in the code](https://github.com/gotev/android-upload-service/blob/master/uploadservice/src/main/java/net/gotev/uploadservice/data/UploadNotificationStatusConfig.kt) to discover all the available options. 
+
+You can use your own localised strings and drawable resources, but keep in mind to only use the context which is given to you in the lambda where you set the notification configuration, to prevent memory leaks and unwanted crashes!
+
+#### Placeholders
+You can make your `title` and `message` richer by using [Placeholders](https://github.com/gotev/android-upload-service/blob/master/uploadservice/src/main/java/net/gotev/uploadservice/placeholders/Placeholder.kt) which gets replaced at runtime by Upload Service with information about the upload. You can use them from the code:
+```kotlin
+UploadNotificationStatusConfig(
+    title = "progress: ${Placeholder.Progress}",
+    message = "message"
+)
+```
+or add the equivalent literal in your `strings.xml`
+```xml
+<string name="progress">progress: [[PROGRESS]]</string>
+```
+and use it:
+```kotlin
+UploadNotificationStatusConfig(
+    title = context.getString(R.string.progress),
+    message = "message"
+)
+```
+You can safely use many placeholders in a single string 😉 
 
 ## HTTP Stack
 By default, Android Upload Service uses system's `HttpURLConnection` network stack, referred to as `HurlStack`. It supports `OkHttp` and has interfaces which allows to implement a custom HTTP Stack.
