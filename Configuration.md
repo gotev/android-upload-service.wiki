@@ -98,6 +98,17 @@ UploadNotificationStatusConfig(
 ```
 You can safely use many placeholders in a single string 😉 
 
+#### Actions
+For each `UploadNotificationStatusConfig` you can specify one or more actions (Google advises a max of 3):
+```kotlin
+UploadNotificationAction(
+    icon = android.R.drawable.ic_menu_close_clear_cancel,
+    title = "Cancel",
+    intent = context.getCancelUploadIntent(uploadId)
+)
+```
+The action has an icon (applied only on Android older than 7), a title (you can use localized strings) and a pending intent to be performed when the user taps on the action. The `PendingIntent` can be whatever you need. There are no limitations. To ease you adding an upload cancel option which aborts the upload, you can use `context.getCancelUploadIntent(uploadId)`. This is also the default set in the bundled in `UploadServiceConfig.notificationConfigFactory`.
+
 ## HTTP Stack
 By default, Android Upload Service uses system's `HttpURLConnection` network stack, referred to as `HurlStack`. It supports `OkHttp` and has interfaces which allows to implement a custom HTTP Stack.
 
