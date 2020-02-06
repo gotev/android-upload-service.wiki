@@ -11,7 +11,7 @@
 - [Cookies](#cookies)
 
 ## Notifications
-When you create a new upload request and you start it, Upload Service asks `UploadServiceConfig.notificationConfigFactory` to create a notification for it. You can set your own `notificationConfigFactory` and override the default per single upload using `request.setNotificationConfig` depending on what you need.
+When you create a new upload request and you start it, Upload Service asks `UploadServiceConfig.notificationConfigFactory` to create a notification for it. You can set your own `notificationConfigFactory` and also override the default per single upload using `request.setNotificationConfig` depending on what you need.
 
 Both `UploadServiceConfig.notificationConfigFactory` and `request.setNotificationConfig` have the same interface and expect you to return an `UploadNotificationConfig`:
 
