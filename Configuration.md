@@ -58,7 +58,7 @@ UploadNotificationConfig(
     )
 )
 ```
-If specifies:
+It specifies:
 - `the notification channel` on which to operate. You can safely use `UploadServiceConfig.defaultNotificationChannel!!` which is guaranteed non-null after you performed Upload Service initialization. You can also use another custom notification channel, but remember to create it first and configure it, like you've done with the default one!
 - `isRingToneEnabled`. This affects the behaviour on only Android < API 26 and sets whether you want the notification sound. On Android API >= 26 this setting is done when you create the notification channel.
 - `progress`. Configuration for the notification when the upload is in progress.
