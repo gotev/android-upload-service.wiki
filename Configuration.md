@@ -110,7 +110,7 @@ UploadNotificationAction(
     intent = context.getCancelUploadIntent(uploadId)
 )
 ```
-The action has an icon (applied only on Android older than 7), a title (you can use localized strings) and a pending intent to be performed when the user taps on the action. The `PendingIntent` can be whatever you need. There are no limitations. To ease you adding an upload cancel option which aborts the upload, you can use `context.getCancelUploadIntent(uploadId)`. This is also the default set in the bundled `UploadServiceConfig.notificationConfigFactory`.
+The action has an icon (applied only on Android older than 7), a title (you can use localized strings) and a [PendingIntent](http://www.journaldev.com/10463/android-pendingintent-and-notifications-example-tutorial) to be performed when the user taps on the action. The `PendingIntent` can be whatever you need. There are no limitations. To ease you adding an upload cancel option which aborts the upload, you can use `context.getCancelUploadIntent(uploadId)`. This is also the default set in the bundled `UploadServiceConfig.notificationConfigFactory`.
 
 ## HTTP Stack
 By default, Android Upload Service uses system's `HttpURLConnection` network stack, referred to as `HurlStack`. It supports `OkHttp` and has interfaces which allows to implement a custom HTTP Stack.
