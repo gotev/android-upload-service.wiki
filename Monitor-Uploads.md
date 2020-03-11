@@ -3,10 +3,10 @@ When you make an `UploadRequest`, you get the notification and the progress disp
 ## The RequestObserver
 The `RequestObserver` is a lifecycle-aware [`BroadcastReceiver`](https://developer.android.com/reference/android/content/BroadcastReceiver) which receives events coming from single or multiple upload requests. It can be used inside [`Activity`](https://developer.android.com/guide/components/activities/intro-activities), [`Fragment`](https://developer.android.com/guide/components/fragments), [`Service`](https://developer.android.com/guide/components/services) or globally in your app, depending on your specific needs.
 
+> If you are coming from 3.x, this is the substitute for BroadcastReceiver and Delegate and it can be used in the same places you are already using it, in almost the same way.
+
 ## Subscribing to a single upload request
 The easiest and most concise way of monitoring an upload is to subscribe to it. In this way the `RequestObserver` will receive events only from the subscribed upload request. Simple example with a `MultipartUploadRequest`.
-
-> If you are coming from 3.x, this is the substitute for BroadcastReceiver and Delegate and it can be used in the same places you are already using it, in almost the same way.
 
 ```kotlin
 fun upload(context: Context, lifecycleOwner: LifecycleOwner) {
