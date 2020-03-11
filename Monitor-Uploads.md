@@ -2,7 +2,7 @@
 - [The RequestObserver](#the-requestobserver)
 - [Subscribing to a single upload request](#subscribing-to-a-single-upload-request)
 - [Subscribing to all upload requests](#subscribing-to-all-upload-requests)
-- [Subscribing to some upload requests](#subscribing-to-some-upload-requests)
+- [Subscribing to specific upload requests](#subscribing-to-specific-upload-requests)
 
 When you make an `UploadRequest`, you get the notification and the progress displayed for free, but in many cases you need to display progress also in your app screens. This is achieved using the `RequestObserver`.
 
@@ -142,7 +142,7 @@ class GlobalUploadObserver : RequestObserverDelegate {
 }
 ```
 
-## Subscribing to some upload requests
+## Subscribing to specific upload requests
 When you need to create a `RequestObserver` for a specific subset of all of your uploads, you can accept only events coming from specific uploads.
 
 ```kotlin
