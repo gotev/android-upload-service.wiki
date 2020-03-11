@@ -104,7 +104,7 @@ class App : Application() {
 }
 ```
 
-`GlobalBroadcastReceiver.kt`
+`GlobalUploadObserver.kt`
 ```kotlin
 class GlobalUploadObserver : RequestObserverDelegate {
     override fun onProgress(context: Context, uploadInfo: UploadInfo) {
