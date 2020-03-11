@@ -98,7 +98,7 @@ class App : Application() {
     override fun onCreate() {
         super.onCreate()
 
-        RequestObserver(this, ProcessLifecycleOwner.get(), GlobalBroadcastReceiver()).register()
+        RequestObserver(this, ProcessLifecycleOwner.get(), GlobalBroadcastReceiver())
     }
 }
 ```
