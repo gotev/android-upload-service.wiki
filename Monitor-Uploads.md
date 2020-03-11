@@ -2,6 +2,7 @@
 - [The RequestObserver](#the-requestobserver)
 - [Subscribing to a single upload request](#subscribing-to-a-single-upload-request)
 - [Subscribing to all upload requests](#subscribing-to-all-upload-requests)
+- [Subscribing some upload requests](#subscribing-to-some-upload-requests)
 
 When you make an `UploadRequest`, you get the notification and the progress displayed for free, but in many cases you need to display progress also in your app screens. This is achieved using the `RequestObserver`.
 
@@ -139,4 +140,31 @@ class GlobalBroadcastReceiver : RequestObserverDelegate {
         Log.e("RECEIVER", "Completed while not observing")
     }
 }
+```
+
+## Subscribing some upload requests
+When you need to create a `RequestObserver` for a specific subset of all of your uploads, you can accept only events coming from specific uploads.
+
+```kotlin
+RequestObserver(context, lifecycleOwner, delegate, shouldAcceptEventsFrom = { uploadInfo ->
+    // implement your custom business logic here. 
+    // return true to accept events from this uploadInfo, false otherwise
+})
+```
+
+#### Example
+You have multiple categories of uploads: `football`, `basketball`, `baseball`. 
+
+Leveraging `UploadRequest` 
+
+```kotlin
+.setUploadID("football-${UUID.randomUUID().toString()}")
+``` 
+
+method you can assign a custom unique ID to all the football uploads and use that information to make a football-only observer, like this:
+
+```kotlin
+RequestObserver(context, lifecycleOwner, delegate, shouldAcceptEventsFrom = { uploadInfo ->
+    uploadInfo.uploadId.startsWith("football")
+})
 ```
