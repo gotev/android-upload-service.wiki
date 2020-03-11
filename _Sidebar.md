@@ -3,6 +3,7 @@
 ## 4.x
 - [Getting Started](Getting-Started-with-4.x)
 - [Configuration](Configuration)
+- [Monitor Uploads](Monitor-Uploads)
 
 ## 3.x
 - [Setup](Setup-3.x)
