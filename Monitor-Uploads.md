@@ -92,7 +92,7 @@ class MyService : LifecycleService() {
 ```
 
 ## Subscribing to all upload requests
-Do this when you need to perform some custom logic for all the uploads. You can do the following in `Activity`, `Fragment` or `Service` or globally in your app. The following example shows how to do it globally:
+Do this when you need to perform some custom logic for all the uploads. The following example shows how to do it globally in your app:
 
 ```kotlin
 class App : Application() {
