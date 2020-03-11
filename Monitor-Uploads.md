@@ -1,3 +1,8 @@
+## Index
+- [The RequestObserver](#the-requestobserver)
+- [Subscribing to a single upload request](#subscribing-to-a-single-upload-request)
+- [Subscribing to all upload requests](#subscribing-to-all-upload-requests)
+
 When you make an `UploadRequest`, you get the notification and the progress displayed for free, but in many cases you need to display progress also in your app screens. This is achieved using the `RequestObserver`.
 
 ## The RequestObserver
