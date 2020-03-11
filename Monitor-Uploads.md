@@ -84,3 +84,54 @@ class MyService : LifecycleService() {
     fun upload(context: Context, lifecycleOwner: LifecycleOwner) { ... }
 }
 ```
+
+## Subscribing to all upload requests
+Do this when you need to perform some custom logic for all the uploads. You can do the following in `Activity`, `Fragment` or `Service`, but for conciseness we'll se how to do it globally in your app.
+
+```kotlin
+class App : Application() {
+    override fun onCreate() {
+        super.onCreate()
+
+        RequestObserver(this, ProcessLifecycleOwner.get(), GlobalBroadcastReceiver()).register()
+    }
+}
+```
+
+`GlobalBroadcastReceiver.kt`
+```kotlin
+class GlobalBroadcastReceiver : RequestObserverDelegate {
+    override fun onProgress(context: Context, uploadInfo: UploadInfo) {
+        Log.e("RECEIVER", "Progress: $uploadInfo")
+    }
+
+    override fun onSuccess(context: Context, uploadInfo: UploadInfo, serverResponse: ServerResponse) {
+        Log.e("RECEIVER", "Success: $serverResponse")
+    }
+
+    override fun onError(context: Context, uploadInfo: UploadInfo, exception: Throwable) {
+        when (exception) {
+            is UserCancelledUploadException -> {
+                Log.e("RECEIVER", "Error, user cancelled upload: $uploadInfo")
+            }
+
+            is UploadError -> {
+                Log.e("RECEIVER", "Error, upload error: ${exception.serverResponse}")
+            }
+
+            else -> {
+                Log.e("RECEIVER", "Error: $uploadInfo", exception)
+
+            }
+        }
+    }
+
+    override fun onCompleted(context: Context, uploadInfo: UploadInfo) {
+        Log.e("RECEIVER", "Completed: $uploadInfo")
+    }
+
+    override fun onCompletedWhileNotObserving() {
+        Log.e("RECEIVER", "Completed while not observing")
+    }
+}
+```
