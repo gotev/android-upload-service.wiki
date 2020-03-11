@@ -6,6 +6,8 @@ The `RequestObserver` is a lifecycle-aware [`BroadcastReceiver`](https://develop
 ## Subscribing to a single upload request
 The easiest and most concise way of monitoring an upload is to subscribe to it. In this way the `RequestObserver` will receive events only from the subscribed upload request. Simple example with a `MultipartUploadRequest`.
 
+> If you are coming from 3.x, this is the substitute for BroadcastReceiver and Delegate and it can be used in the same places you are already using it, in almost the same way.
+
 ```kotlin
 fun upload(context: Context, lifecycleOwner: LifecycleOwner) {
     MultipartUploadRequest(this, "https://server.url")
