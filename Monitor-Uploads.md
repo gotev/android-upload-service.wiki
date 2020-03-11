@@ -99,14 +99,14 @@ class App : Application() {
     override fun onCreate() {
         super.onCreate()
 
-        RequestObserver(this, ProcessLifecycleOwner.get(), GlobalBroadcastReceiver())
+        RequestObserver(this, ProcessLifecycleOwner.get(), GlobalUploadObserver())
     }
 }
 ```
 
 `GlobalBroadcastReceiver.kt`
 ```kotlin
-class GlobalBroadcastReceiver : RequestObserverDelegate {
+class GlobalUploadObserver : RequestObserverDelegate {
     override fun onProgress(context: Context, uploadInfo: UploadInfo) {
         Log.e("RECEIVER", "Progress: $uploadInfo")
     }
