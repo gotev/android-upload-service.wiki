@@ -6,6 +6,7 @@
   * [UploadNotificationStatusConfig](#uploadnotificationstatusconfig)
     * [Placeholders](#placeholders)
     * [Actions](#actions)
+  * [Notification Handler](#notification-handler)
 - [HTTP Stack](#http-stack)
   * [Default `HurlStack`](#default-hurlstack)
   * [`HurlStack` with custom configuration](#hurlstack-with-custom-configuration)
@@ -111,6 +112,13 @@ UploadNotificationAction(
 )
 ```
 The action has an icon (applied only on Android older than 7), a title (you can use localized strings) and a [PendingIntent](http://www.journaldev.com/10463/android-pendingintent-and-notifications-example-tutorial) to be performed when the user taps on the action. The `PendingIntent` can be whatever you need. There are no limitations. To ease you adding an upload cancel option which aborts the upload, you can use `context.getCancelUploadIntent(uploadId)`. This is also the default set in the bundled `UploadServiceConfig.notificationConfigFactory`.
+
+### Notification Handler
+By default, Android Upload Service creates one notification for each upload request you make, honoring all the configurations described in the previous paragraphs. The default behaviour may not be what you had in mind for your app, for that reason you can implement your own Notification Handler.
+
+To make things easier for your your custom implementation:
+- Look at [NotificationHandler](https://github.com/gotev/android-upload-service/blob/master/uploadservice/src/main/java/net/gotev/uploadservice/observer/task/NotificationHandler.kt) for a handler which creates one notification for each task.
+- Look at [AbstractSingleNotificationHandler](https://github.com/gotev/android-upload-service/blob/master/uploadservice/src/main/java/net/gotev/uploadservice/observer/task/AbstractSingleNotificationHandler.kt) and [ExampleSingleNotificationHandler](https://github.com/gotev/android-upload-service/blob/master/examples/app/demoapp/src/main/java/net/gotev/uploadservicedemo/ExampleSingleNotificationHandler.kt) for a handler which manages a single notification for all the tasks. To allow maximum customisation, in `updateNotification` method you will get a `Map<String, TaskData>` where the key is the `uploadID` and `TaskData` the last known information about that upload task, including the corresponding `UploadNotificationStatusConfig`. It's entirely up to you to decide which settings to honor and which to ignore. Remember to call `removeTask(uploadID)` for the either failed or succeeded tasks you don't want to display anymore. No automatic garbage collection has been added to allow maximum flexibility.
 
 ## HTTP Stack
 By default, Android Upload Service uses system's `HttpURLConnection` network stack, referred to as `HurlStack`. It supports `OkHttp` and has interfaces which allows to implement a custom HTTP Stack.
