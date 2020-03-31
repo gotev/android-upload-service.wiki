@@ -123,7 +123,7 @@ To make things easier for your custom implementation:
 To set your custom Notification Handler:
 
 ```kotlin
-UploadServiceConfig.setNotificationHandlerFactory { service ->
+UploadServiceConfig.notificationHandlerFactory = { service ->
   // instantiate your implementation
 }
 ```
