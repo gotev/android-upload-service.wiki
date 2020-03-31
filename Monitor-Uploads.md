@@ -99,7 +99,7 @@ class App : Application() {
     override fun onCreate() {
         super.onCreate()
 
-        RequestObserver(this, ProcessLifecycleOwner.get(), GlobalUploadObserver())
+        GlobalRequestObserver(this, GlobalUploadObserver())
     }
 }
 ```
