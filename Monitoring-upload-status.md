@@ -1,3 +1,5 @@
+#### This is an old documentation, referring to 3.x version, which is not developed anymore. Use it at your own risk. It's suggested to migrate to 4.x. New docs: https://github.com/gotev/android-upload-service/wiki/Monitor-Uploads
+
 To listen for the status of the upload tasks, you have the following choices:
 * [Broadcast receiver inside Service or Activity](#broadcast-receiver-activity-service)
 * [Global Broadcast receiver](#global-broadcast-receiver)
