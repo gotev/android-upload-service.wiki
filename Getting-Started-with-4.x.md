@@ -8,11 +8,11 @@
 ## Setup
 Add this to your `build.gradle` dependencies:
 ```groovy
-def uploadServiceVersion = "4.3.0"
+def uploadServiceVersion = "x.y.z"
 
 implementation "net.gotev:uploadservice:$uploadServiceVersion"
 ```
-And sync your project.
+And sync your project. Replace `x.y.z` with [![Download](https://api.bintray.com/packages/gotev/maven/android-upload-service/images/download.svg)](https://bintray.com/gotev/maven/android-upload-service/_latestVersion)
 
 Initialize the library in your [Application subclass](http://developer.android.com/reference/android/app/Application.html):
 ```kotlin
