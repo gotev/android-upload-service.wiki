@@ -6,6 +6,8 @@
   - [3. Test the App!](#3-test-the-app)
   - [4. Check data on the Server](#4-check-data-on-the-server)
 ## Setup
+#### If you're using a release older than 4.x, it's strongly recommended to upgrade, as previous versions are not developed or supported anymore. Being an OSS project, everyone is free to fork it to make backports, maintain them and provide support.
+
 Add this to your `build.gradle` dependencies:
 ```groovy
 def uploadServiceVersion = "x.y.z"
