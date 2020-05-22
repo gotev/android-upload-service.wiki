@@ -13,6 +13,7 @@
   * [`OkHttpStack` (**recommended**)](#okhttpstack)
   * [Custom HTTP Stack](#custom-http-stack)
 - [Cookies](#cookies)
+- [Retry Policy](#retry-policy)
 
 ## Notifications
 When you create a new upload request and you start it, Upload Service asks `UploadServiceConfig.notificationConfigFactory` to create a notification for it. You can set your own `notificationConfigFactory` and also override the default per single upload using `request.setNotificationConfig` depending on what you need.
@@ -186,3 +187,16 @@ See [HurlStack](https://github.com/gotev/android-upload-service/tree/master/uplo
 
 ## Cookies
 Use [Android Cookie Store](https://github.com/gotev/android-cookie-store) which provides a persistent cookie storage that can be used in conjunction with Android Upload Service, for both `HttpURLConnection` and `OkHttp` stacks.
+
+## Retry policy
+By default, when an upload fails, Upload Service will try again for a max of three times before signaling an error, applying a backoff multiplier of 2 seconds between each retry. You can customize this setting with:
+
+```kotlin
+UploadServiceConfig.retryPolicy = RetryPolicyConfig(
+    initialWaitTimeSeconds = 1,
+    maxWaitTimeSeconds = 100,
+    multiplier = 2,
+    defaultMaxRetries = 3
+)
+```
+According to what you need. Refer to [RetryPolicyConfig](https://github.com/gotev/android-upload-service/blob/master/uploadservice/src/main/java/net/gotev/uploadservice/data/RetryPolicyConfig.kt) for details about each parameter.
