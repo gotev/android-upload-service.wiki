@@ -199,4 +199,4 @@ UploadServiceConfig.retryPolicy = RetryPolicyConfig(
     defaultMaxRetries = 3
 )
 ```
-According to what you need. Refer to [RetryPolicyConfig](https://github.com/gotev/android-upload-service/blob/master/uploadservice/src/main/java/net/gotev/uploadservice/data/RetryPolicyConfig.kt) for details about each parameter.
+According to what you need. It's recommended to set this configuration where you initialize the library. Refer to [RetryPolicyConfig](https://github.com/gotev/android-upload-service/blob/master/uploadservice/src/main/java/net/gotev/uploadservice/data/RetryPolicyConfig.kt) for details about each parameter.
