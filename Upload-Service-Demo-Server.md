@@ -182,3 +182,18 @@ $ md5 uploads/myfile
 MD5 (uploads/myfile) = 41971b58bc94e7b973a7e25902dbc448
 ```
 so it's all good!
+
+## Test basic auth multipart and binary uploads with curl
+Everything is the same as explained in the above sections, except for two things. When you execute the curl command you have to
+- add `--user test:pass`
+- use the endpoint with the `-ba` suffix. So `multipart-ba` or `binary-ba`
+
+#### Example basic authenticated multipart curl request
+```
+curl -v -X POST --user test:pass -F mykey=myvalue -F upload=@upnpresources.zip http://192.168.1.132:3000/upload/multipart-ba
+```
+
+#### Example basic authenticated binary curl request
+```
+curl -v -X POST --user test:pass --data-binary @upnpresources.zip -H "file-name: myfile" http://192.168.1.132:3000/upload/binary-ba
+```
