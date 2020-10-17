@@ -3,6 +3,7 @@
 - [Test multipart upload with curl](#multipart-curl)
 - [Test binary upload with curl](#binary-curl)
 - [Test basic auth multipart and binary uploads with curl](#basic-auth-curl)
+- [Test upload with demo app](#demoapp)
 
 ## How to get it and run it <a name="howto"></a>
 First of all, you need to install [node.js](https://nodejs.org). The following steps are described using a macOS, but they should be the same across all platforms.
@@ -203,3 +204,6 @@ curl -v -X POST --user test:pass -F mykey=myvalue -F upload=@upnpresources.zip h
 ```
 curl -v -X POST --user test:pass --data-binary @upnpresources.zip -H "file-name: myfile" http://192.168.1.132:3000/upload/binary-ba
 ```
+
+## Test upload with demo app <a name="demoapp"></a>
+Refer to this guide: https://github.com/gotev/android-upload-service/wiki/Upload-Service-Testbed
