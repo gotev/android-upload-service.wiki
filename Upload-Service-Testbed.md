@@ -1,4 +1,4 @@
-When signaling an upload issue, be sure the problem you're facing can be replicated with the upload service testbed, otherwise it may be a network error, your server error or a device specific error.
+When signaling an upload issue, be sure the problem you're facing can be replicated with the upload service testbed, otherwise it may be a network error, your server error or a device specific error with is not related to the library.
 
 If the error can be reproduced, describe the steps to reproduce and add LogCat output + server output to the issue.
 
