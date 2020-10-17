@@ -39,7 +39,7 @@ First of all, you need to install [node.js](https://nodejs.org). The following s
 ## Test multipart upload with curl
 While keeping the server terminal window open, open a new terminal window and go to a directory where you have a file you want to use for upload testing. 
 
-In my case this file is called `upnpresources.zip` and I also add a multipart parameter `mykey=myvalue`.
+In my case this file is called `upnpresources.zip` and I also add a multipart parameter `mykey=myvalue`. `upload` is the parameter name for the uploaded file. You can choose your own.
 
 Execute:
 ```
