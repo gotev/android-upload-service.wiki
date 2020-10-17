@@ -1,6 +1,9 @@
 When signaling an upload issue, be sure the problem you're facing can be replicated with the upload service testbed, otherwise it may be a network error, your server error or a device specific error which is not related to the library.
 
-If the error can be reproduced, describe the steps to reproduce and add LogCat output + server output to the issue.
+If the error can be reproduced, describe the steps to reproduce and add the following to the issue:
+- Android version used in the emulator
+- LogCat output
+- Demo Server output
 
 ## How to create the testbed
 Following this guide: https://github.com/gotev/android-upload-service/wiki/Testing-and-working-examples
