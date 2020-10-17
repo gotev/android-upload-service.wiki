@@ -20,7 +20,7 @@ First of all, you need to install [node.js](https://nodejs.org). The following s
     > nodejs-upload-server-example@1.0.0 start /Users/alex/temp/android-upload-service/examples/server-nodejs
     > node index.js
 
-    Web server started. Listening on all interfaces on port 3000
+    Upload server started. Listening on all interfaces on port 3000
 
     The following endpoints are available for upload testing:
 
@@ -105,7 +105,7 @@ and an output like this where you ran the `curl` command:
 < Content-Length: 10
 <
 * Connection #0 to host 192.168.1.132 left intact
-Upload Ok!* Closing connection 0
+{"success":true,"message":"upload completed successfully","data":{"files":[{"fieldname":"upload","originalname":"upnpresources.zip","encoding":"7bit","mimetype":"application/octet-stream","destination":"./uploads/","filename":"upload-1602931639578-934150147","path":"uploads/upload-1602931639578-934150147","size":69164263}],"params":{"mykey":"myvalue"}}}* Closing connection 0
 ```
 That means the upload was successful. To get a proof of that, you may calculate the md5 of the uploaded file and the received file.  In my case:
 ```
@@ -114,5 +114,71 @@ MD5 (upnpresources.zip) = 41971b58bc94e7b973a7e25902dbc448
 
 $ md5 uploads/upload-1602929227751-263380332
 MD5 (uploads/upload-1602929227751-263380332) = 41971b58bc94e7b973a7e25902dbc448
+```
+so it's all good!
+
+## Test binary upload with curl
+While keeping the server terminal window open, open a new terminal window and go to a directory where you have a file you want to use for upload testing. 
+
+In my case this file is called `upnpresources.zip` and I also add a header named `file-name` for the demo server to know the name of my file.
+
+Execute:
+```
+curl -v -X POST --data-binary @upnpresources.zip -H "file-name: myfile" http://192.168.1.132:3000/upload/binary
+```
+Replace `http://192.168.1.132:3000/upload/binary` with the URL of your local running demo server.
+
+In the window where the server is running you should see something like this:
+```
+Binary Upload Request from: ::ffff:192.168.1.132
+
+Received headers
+----------------
+host: 192.168.1.132:3000
+user-agent: curl/7.64.1
+accept: */*
+file-name: myfile
+content-length: 35190618
+content-type: application/x-www-form-urlencoded
+expect: 100-continue
+
+Started binary upload of: myfile
+Finished binary upload of: myfile
+  in: /Users/alex/temp/android-upload-service/examples/server-nodejs/uploads/myfile
+```
+and an output like this where you ran the `curl` command:
+```
+*   Trying 192.168.1.132...
+* TCP_NODELAY set
+* Connected to 192.168.1.132 (192.168.1.132) port 3000 (#0)
+> POST /upload/binary HTTP/1.1
+> Host: 192.168.1.132:3000
+> User-Agent: curl/7.64.1
+> Accept: */*
+> file-name: myfile
+> Content-Length: 35190618
+> Content-Type: application/x-www-form-urlencoded
+> Expect: 100-continue
+>
+< HTTP/1.1 100 Continue
+* We are completely uploaded and fine
+< HTTP/1.1 200 OK
+< X-Powered-By: Express
+< Content-Type: text/plain; charset=utf-8
+< Content-Length: 2
+< ETag: W/"2-nOO9QiTIwXgNtWtBJezz8kv3SLc"
+< Date: Sat, 17 Oct 2020 10:26:00 GMT
+< Connection: keep-alive
+<
+* Connection #0 to host 192.168.1.132 left intact
+OK* Closing connection 0
+```
+That means the upload was successful. To get a proof of that, you may calculate the md5 of the uploaded file and the received file.  In my case:
+```
+$ md5 upnpresources.zip
+MD5 (upnpresources.zip) = 41971b58bc94e7b973a7e25902dbc448
+
+$ md5 uploads/myfile
+MD5 (uploads/myfile) = 41971b58bc94e7b973a7e25902dbc448
 ```
 so it's all good!
