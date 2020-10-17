@@ -171,7 +171,7 @@ and an output like this where you ran the `curl` command:
 < Connection: keep-alive
 <
 * Connection #0 to host 192.168.1.132 left intact
-OK* Closing connection 0
+{"success":true,"data":{"filename":"myfile","uploadFilePath":"/Users/alex/temp/android-upload-service/examples/server-nodejs/uploads/myfile"}}* Closing connection 0
 ```
 That means the upload was successful. To get a proof of that, you may calculate the md5 of the uploaded file and the received file.  In my case:
 ```
