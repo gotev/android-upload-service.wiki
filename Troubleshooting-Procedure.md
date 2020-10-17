@@ -1,4 +1,13 @@
-Let's face it, doing network programming is not easy as there are many things that can go wrong, but **if upload doesn't work out of the box**:
+You know, these days when something doesn't work, the first thought of many people is `the app is bugged`, so you're engaged to provide some insights and analysis. Since you are using a third party library, you may be tempted to think 
+
+> followed the examples, run my app, it doesn't work, so its' it's a library bug for sure
+
+`wrong`, but don't worry and keep reading. This will help you spot where the real issue is step by step, methodically, like we engineers do 🍷. 
+
+> If you find this helpful, consider sponsoring the project by pressing the `Sponsor` button on the top right of this page. 
+
+Let's face it, doing network programming is not easy as there are many things that can go wrong, 
+but **if upload doesn't work out of the box**:
 
 | Upload works with curl/postman + your server | Upload works on your app + your server | Solution |
 | -- | -- | -- |
