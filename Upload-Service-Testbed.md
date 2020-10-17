@@ -39,4 +39,4 @@ This is useful to ensure your app is working like expected and to debug issues h
 
 > followed the examples, run my app, it doesn't work, so its' it's a library bug for sure
 
-`wrong`. This testbed guide was made exactly for that purpose. To help you spot where the real issue is step by step, methodically, like we engineers do 🍷 
+`wrong`. This testbed and the [troubleshooting procedure](https://github.com/gotev/android-upload-service/wiki/Troubleshooting-Procedure) have been made exactly for that purpose. To help you spot where the real issue is step by step, methodically, like we engineers do 🍷 
