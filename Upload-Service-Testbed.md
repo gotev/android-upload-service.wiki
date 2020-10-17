@@ -16,9 +16,9 @@ Following this guide: https://github.com/gotev/android-upload-service/wiki/Testi
     ```
     Open Android Studio and open the project located in `examples/app`
 
-3. Run the demo app on an emulator. Set LogCat to display only output from package `net.gotev.uploadservicedemo` at `debug` level.
+3. Run the demo app on an emulator. Set LogCat to display only output from package `net.gotev.uploadservicedemo` at `debug` level. Read below to use a physical device.
 
-4. Open your emulator's browser and download a file from here: https://www.thinkbroadband.com/download It will be stored in the `Downloads` directory.
+4. Open your emulator's or device's browser and download a file from here: https://www.thinkbroadband.com/download It will be stored in the `Downloads` directory. There are files of different sizes useful for upload testing.
 
 5. get back to the demo app and:
     - tap on "New Multipart Upload"
