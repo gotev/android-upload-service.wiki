@@ -1,4 +1,10 @@
-## How to get it and run it
+# Index
+- [How to get it and run it](#howto)
+- [Test multipart upload with curl](#multipart-curl)
+- [Test binary upload with curl](#binary-curl)
+- [Test basic auth multipart and binary uploads with curl](#basic-auth-curl)
+
+## How to get it and run it <a name="howto"></a>
 First of all, you need to install [node.js](https://nodejs.org). The following steps are described using a macOS, but they should be the same across all platforms.
 
 1. Open a terminal, go into a directory of your choice (In this example I do everything inside `/Users/alex/temp`) and 
@@ -36,7 +42,7 @@ First of all, you need to install [node.js](https://nodejs.org). The following s
 
     > Remember to keep the terminal window open to make the server run. If you close the window, it will stop. 
 
-## Test multipart upload with curl
+## Test multipart upload with curl <a name="multipart-curl"></a>
 While keeping the server terminal window open, open a new terminal window and go to a directory where you have a file you want to use for upload testing. 
 
 In my case this file is called `upnpresources.zip` and I also add a multipart parameter `mykey=myvalue`. `upload` is the parameter name for the uploaded file. You can choose your own.
@@ -117,7 +123,7 @@ MD5 (uploads/upload-1602929227751-263380332) = 41971b58bc94e7b973a7e25902dbc448
 ```
 so it's all good!
 
-## Test binary upload with curl
+## Test binary upload with curl <a name="binary-curl"></a>
 While keeping the server terminal window open, open a new terminal window and go to a directory where you have a file you want to use for upload testing. 
 
 In my case this file is called `upnpresources.zip` and I also add a header named `file-name` for the demo server to know the name of my file.
@@ -183,7 +189,7 @@ MD5 (uploads/myfile) = 41971b58bc94e7b973a7e25902dbc448
 ```
 so it's all good!
 
-## Test basic auth multipart and binary uploads with curl
+## Test basic auth multipart and binary uploads with curl <a name="basic-auth-curl"></a>
 Everything is the same as explained in the above sections, except for two things. When you execute the curl command you have to
 - add `--user test:pass`
 - use the endpoint with the `-ba` suffix. So `multipart-ba` or `binary-ba`
