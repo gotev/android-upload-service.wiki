@@ -35,7 +35,7 @@ Instead of running the demo app in an emulator, you can also use your physical d
 ### Using your own app with the demo server
 After you're sure everything works using the demo server and the demo app, you can also use your own app against the demo server to see if everything works like you expect and that all the datas are sent to the server. Just change the URLs in your uploads using those of the demo server. You may also modify demo server's responses to match your own real server response data format. It's pretty easy, the demo server consists of a single `js` file which you can edit and re-run on the go.
 
-This is useful to ensure your app is working like expected and to debug issues happening on your own production server or app. You know, these days when something doesn't work, the first thought of many people is `the app is bugged`, so you're engaged to solve the issue or provide some insights. Since you are using a third party library, you may be tempted to think 
+This is useful to ensure your app is working like expected and to debug issues happening on your own production server or app. You know, these days when something doesn't work, the first thought of many people is `the app is bugged`, so you're engaged to provide some insights and analysis. Since you are using a third party library, you may be tempted to think 
 
 > followed the examples, run my app, it doesn't work, so its' it's a library bug for sure
 
