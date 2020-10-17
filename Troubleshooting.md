@@ -1,6 +1,6 @@
 Let's face it, doing network programming is not easy as there are many things that can go wrong, but if upload doesn't work out of the box:
 * make sure you have followed the steps described in this wiki, in which you can find how to setup everything and make it work
-* [check JavaDocs](http://gotev.github.io/android-upload-service/javadoc/) for full class and methods docs and search [in the issues](https://github.com/gotev/android-upload-service/issues). Your question may have already been answered.
+* search [in the issues](https://github.com/gotev/android-upload-service/issues). Your question may have already been answered.
 * Is the server URL correct?
 * Is the server URL reachable from your device? Check if there are firewalls or other kind of restrictions between your device and the server.
 * Are you sure that the server side is working properly? For example, if you use PHP in your server side, and you get an EPIPE exception, check if the content size you are trying to upload exceeds the values of `upload_max_filesize` or `post_max_size` set in your `php.ini`
