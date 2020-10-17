@@ -39,7 +39,7 @@ but **if upload doesn't work out of the box**:
     - `NO`: Enable library debug logs. 4.x versions have them enabled by default for debug builds.
     - `YES`: go ahead to the next paragraph
 
-## Checked all the above and still no luck. Upload works from curl/postman but not my app
+## Checked all the above and still no luck. Upload works from curl/postman but not your app
 It's time to setup the Upload Service testbed. Follow those instructions: https://github.com/gotev/android-upload-service/wiki/Upload-Service-Testbed, then get back to this page. Can't make the testbed work as described? Report all the details in an issue.
 
 | Upload works on demo app on emulator + demo server | Upload works on demo app on your device + demo server | Upload works on your app + demo server | Upload works on your app + your server | Solution |
