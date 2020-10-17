@@ -31,7 +31,7 @@ Let's face it, doing network programming is not easy as there are many things th
     | Upload works on demo app on emulator + demo server | Upload works on demo app on your device + demo server | Upload works on your app + demo server | Upload works on your app + your server | Solution |
     | -- | -- | -- | -- | -- |
     | 🔴 | -- | -- | 🟢 | Testbed setup problem. Check the instructions again and if it doesn't work, open an issue with all the details. |
-    | 🔴 | -- | -- | 🔴 | Testbed setup problem + your server failing `or` library problem. Check if you can perform an upload with some other tool against your server. If `yes`, open an issue with all the details. If `no`, go fix your server first and then retry once it's fixed |
+    | 🔴 | -- | -- | 🔴 | Testbed setup problem + your server failing + your app failing `or` library problem. Check if you can perform an upload with some other tool against your server. If `yes`, check your app for bugs. If `no`, go fix your server first and then retry once it's fixed. |
     | 🟢 | 🔴 | -- | -- | Check your device and your network. Ensure it's on the same WiFi network as your computer and there's no client isolation between the two |
     | 🟢 | 🟢 | 🔴 | -- | Check your app for bugs and eventually change the demo server's response format to match what the app expects |
     | 🟢 | 🟢 | 🟢 | 🔴 | The problem resides in your server or the network and infrastructure between you and your server |
