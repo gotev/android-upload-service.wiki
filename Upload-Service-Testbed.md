@@ -29,3 +29,14 @@ Following this guide: https://github.com/gotev/android-upload-service/wiki/Testi
 
 6. wait for the upload to complete
 
+### Using your physical device
+Instead of running the demo app, you can also use your physical device. Be sure both your computer and the device are connected to the same WiFi network and that there's no client isolation configured on the access point. Most basic way of detecting this is to ping the device from your computer or to ping your computer from your device.
+
+### Using your own app with the demo server
+After you're sure everything works using the demo server and the demo app, you can also use your own app against the demo server to see if everything works like you expect and that all the data are sent to the server. Just change che URLs in your uploads using those of the demo server. You may also modify demo server's responses to match your own real server response data format. It's pretty easy, the demo server consists of a single `js` file which you can edit and re-run on the go.
+
+This is useful to ensure your app is working like expected and to debug issues happening on your own production server or app. You know, these days when something doesn't work, the first thought of many people is `the app is bugged`, so you're engaged to solve the issue or provide some insights. Since you are using a third party library, you may be tempted to think 
+
+> followed the examples, run my app, it doesn't work, so its' it's a library bug for sure
+
+`wrong`. This guide was written exactly for that purpose. To help you spot where the real issue is step by step, methodically, like we engineers do 🍷 
