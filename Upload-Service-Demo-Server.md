@@ -43,7 +43,7 @@ In my case this file is called `upnpresources.zip` and I also add a multipart pa
 
 Execute:
 ```
-curl -v -F mykey=myvalue -F upload=@upnpresources.zip http://192.168.1.132:3000/upload/multipart
+curl -v -X POST -F mykey=myvalue -F upload=@upnpresources.zip http://192.168.1.132:3000/upload/multipart
 ```
 Replace `http://192.168.1.132:3000/upload/multipart` with the URL of your local running demo server.
 
