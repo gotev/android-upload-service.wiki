@@ -3,6 +3,7 @@
 ## Examples and Troubleshooting
 - [Testing and working examples](Testing-and-working-examples)
 - [Troubleshooting Procedure](https://github.com/gotev/android-upload-service/wiki/Troubleshooting-Procedure)
+- [Upload Service Demo Server](https://github.com/gotev/android-upload-service/wiki/Upload-Service-Demo-Server)
 - [Upload Service Testbed](https://github.com/gotev/android-upload-service/wiki/Upload-Service-Testbed)
 - [Advanced topics](Advanced-topics)
 
