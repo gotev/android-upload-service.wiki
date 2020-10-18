@@ -66,6 +66,15 @@ When you encounter a `SocketTimeout` or a `Broken Pipe` exception, it means one 
 - something between you and your server is closing the connection prematurely
 - the server certificate is not good
 
+### android.os.TransactionTooLargeException when server returns a large response after upload
+The library has not been designed to handle big responses from the server after an upload, so at the current state of the art, it's normal you're getting this error.
+
+Big responses cannot be passed in intents by Android design, to keep the app responsive. The whole library is based on intents to pass data to and from the service.
+
+Normally, you shouldn't return big responses as a result of a completed upload, so the first thing to do is to avoid doing that.
+
+From a library design perspective, handling big responses means downloading the response body got from the server in a temporary location and then returning the path to the response payload in the intent. This could work for a minority of use cases, but it will be an overkill in the vast majority of the cases when the response is a simple json or plain text. I'm open to suggestions and considerations.
+
 ### Dump network traffic
 If something is not working as expected when you perform an upload and you can't figure out where the problem really is, dump the network traffic and analyze requests and responses with [Wireshark](https://www.wireshark.org/). An useful free tool to dump the network traffic directly on your device is [tPacketCapture](https://play.google.com/store/apps/details?id=jp.co.taosoftware.android.packetcapture). It creates a .pcap file in `/sdcard/Android/data/jp.co.taosoftware.android.packetcapture/files/` ready to be transferred to your computer (you can use [Dukto](http://www.msec.it/blog/?page_id=11) for that), which you can open with Wireshark. [Top 10 reasons to learn Wireshark](http://searchnetworking.techtarget.com/feature/Top-10-reasons-to-learn-Wireshark-the-open-source-network-analyzer).
 
