@@ -17,6 +17,8 @@ but **if upload doesn't work out of the box**:
 
 > When making tests, be sure to make the exact same upload when using curl/postman and your app. For example, if you upload a 200MB file from your app, be sure to upload the same amount of data or the same file using curl or postman and to send the same parameters and headers
 
+> Don't know curl? It's a swiss army knife for networking. Learning it will advance your career. It's the tool I use the most when doing networking stuff and it's amazing. You can start from the examples provided here: https://github.com/gotev/android-upload-service/wiki/Upload-Service-Demo-Server
+
 ## So, you can make an upload from curl or postman, but not from your app
 
 * Is the server URL correct?
