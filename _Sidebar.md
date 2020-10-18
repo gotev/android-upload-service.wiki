@@ -10,6 +10,7 @@
 ## 4.x
 - [Getting Started](Getting-Started-with-4.x)
 - [Configuration](Configuration)
+- [Usage](4.x-Usage)
 - [Monitor Uploads](Monitor-Uploads)
 
 ## 3.x
