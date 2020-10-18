@@ -20,6 +20,8 @@
 ## Foreword
 It's advised to do all the following configurations on App startup, before everything else gets started. For example, you can do it in the Application subclass, like shown in the example apps.
 
+> All the code examples are in Kotlin, but everything is 100% interoperable with Java and so you can use Android Upload Service without any concern even if your entire codebase is 100% Java.
+
 ## Notifications
 When you create a new upload request and you start it, Upload Service asks `UploadServiceConfig.notificationConfigFactory` to create a notification for it. You can set your own `notificationConfigFactory` and also override the default per single upload using `request.setNotificationConfig` depending on what you need.
 
