@@ -50,6 +50,21 @@ It's time to setup the Upload Service testbed. Follow those instructions: https:
 | 🟢 | 🟢 | 🟢 | 🟢 | All right, let's have some fun! |
 
 ## Other useful info
+### SocketTimeout or Broken Pipe while uploading
+When you upload a file to a server, those are some of the variables which play a significant role:
+- upload file size
+- network latency
+- network packet loss
+- network bandwidth
+- server socket timeout time
+- server certificates
+- proxies
+- firewalls
+
+When you encounter a `SocketTimeout` or a `Broken Pipe` exception, it means one or more of the following (this is not meant to be an exhaustive list):
+- the amount of data you're trying to send to your server takes longer than the maximum allowed time to complete the request, due to file size, network conditions or the two combined
+- something between you and your server is closing the connection prematurely
+- the server certificate is not good
 
 ### Dump network traffic
 If something is not working as expected when you perform an upload and you can't figure out where the problem really is, dump the network traffic and analyze requests and responses with [Wireshark](https://www.wireshark.org/). An useful free tool to dump the network traffic directly on your device is [tPacketCapture](https://play.google.com/store/apps/details?id=jp.co.taosoftware.android.packetcapture). It creates a .pcap file in `/sdcard/Android/data/jp.co.taosoftware.android.packetcapture/files/` ready to be transferred to your computer (you can use [Dukto](http://www.msec.it/blog/?page_id=11) for that), which you can open with Wireshark. [Top 10 reasons to learn Wireshark](http://searchnetworking.techtarget.com/feature/Top-10-reasons-to-learn-Wireshark-the-open-source-network-analyzer).
