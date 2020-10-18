@@ -15,6 +15,7 @@
 - [Cookies](#cookies)
 - [Retry Policy](#retry-policy)
 - [Idle timeout](#idle-timeout)
+- [Number of parallel uploads](#number-of-parallel-uploads)
 
 ## Foreword
 It's advised to do all the following configurations on App startup, before everything else gets started. For example, you can do it in the Application subclass, like shown in the example apps.
@@ -222,4 +223,19 @@ To preserve battery as much as possible, when the upload service finishes all th
 
 ```kotlin
 UploadServiceConfig.idleTimeoutSeconds = 60
+```
+
+## Number of parallel uploads
+By default, UploadService uses its own thread pool, with max threads equal to the number of processors on your device. Every upload takes a thread. So, for example, if you have a quad-core device, the number of maximum parallel uploads will be 4.
+
+You can customize the thread pool initialization or also assign an already existing thread pool. Example:
+
+```kotlin
+UploadServiceConfig.threadPool = ThreadPoolExecutor(
+    Runtime.getRuntime().availableProcessors(), // Initial pool size
+    Runtime.getRuntime().availableProcessors(), // Max pool size
+    5.toLong(), // Keep Alive Time
+    TimeUnit.SECONDS,
+    LinkedBlockingQueue()
+)
 ```
