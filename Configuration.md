@@ -202,3 +202,13 @@ UploadServiceConfig.retryPolicy = RetryPolicyConfig(
 According to what you need. It's recommended to set this configuration where you initialize the library. Refer to [RetryPolicyConfig](https://github.com/gotev/android-upload-service/blob/master/uploadservice/src/main/java/net/gotev/uploadservice/data/RetryPolicyConfig.kt) for details about each parameter.
 
 When you use the retry policy, upload service handles the retries transparently for you, throwing an error only once after all the attempts have failed. You can see this by checking the library debug logs. Your error handler will be called only once, after all the attempts have failed, giving you the last error which occurred.
+
+If you don't want any retry policy, set this:
+```kotlin
+UploadServiceConfig.retryPolicy = RetryPolicyConfig(
+    initialWaitTimeSeconds = 1,
+    maxWaitTimeSeconds = 1,
+    multiplier = 1,
+    defaultMaxRetries = 0
+)
+```
