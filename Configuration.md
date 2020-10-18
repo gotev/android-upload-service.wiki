@@ -14,6 +14,10 @@
   * [Custom HTTP Stack](#custom-http-stack)
 - [Cookies](#cookies)
 - [Retry Policy](#retry-policy)
+- [Idle timeout](#idle-timeout)
+
+## Foreword
+It's advised to do all the following configurations on App startup, before everything else gets started. For example, you can do it in the Application subclass, like shown in the example apps.
 
 ## Notifications
 When you create a new upload request and you start it, Upload Service asks `UploadServiceConfig.notificationConfigFactory` to create a notification for it. You can set your own `notificationConfigFactory` and also override the default per single upload using `request.setNotificationConfig` depending on what you need.
@@ -211,4 +215,11 @@ UploadServiceConfig.retryPolicy = RetryPolicyConfig(
     multiplier = 1,
     defaultMaxRetries = 0
 )
+```
+
+## Idle timeout
+To preserve battery as much as possible, when the upload service finishes all the upload tasks, it immediately stops foreground execution, and remains sitting in the background waiting for new tasks to come, until the idle timeout is reached. By default, the service will auto shutdown after `10 seconds of inactivity`, but you can tune that value with:
+
+```kotlin
+UploadServiceConfig.idleTimeoutSeconds = 60
 ```
