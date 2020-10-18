@@ -15,6 +15,7 @@
 - [Cookies](#cookies)
 - [Retry Policy](#retry-policy)
 - [Idle timeout](#idle-timeout)
+- [Upload buffer size](#upload-buffer-size)
 - [Number of parallel uploads](#number-of-parallel-uploads)
 - [Logging](#logging)
 
@@ -226,6 +227,13 @@ To preserve battery as much as possible, when the upload service finishes all th
 
 ```kotlin
 UploadServiceConfig.idleTimeoutSeconds = 60
+```
+
+## Upload buffer size
+Buffer size in bytes used for data transfer by the upload tasks. By default it's `4096` bytes. You can set it with:
+
+```kotlin
+UploadServiceConfig.bufferSizeBytes = 4096
 ```
 
 ## Number of parallel uploads
