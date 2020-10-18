@@ -5,6 +5,7 @@
 - [Test basic auth multipart and binary uploads with curl](#basic-auth-curl)
 - [Test upload with demo app](#demoapp)
 - [Validate Content Length](#content-length)
+- [Use curl to simulate poor bandwidth](#curl-bandwidth)
 
 ## How to get it and run it <a name="howto"></a>
 First of all, you need to install [node.js](https://nodejs.org). The following steps are described using a macOS, but they should be the same across all platforms.
@@ -224,3 +225,27 @@ curl -v -X POST -F mykey=myvalue -F upload=@upnpresources.zip http://192.168.1.1
 ```
 
 The endpoint responds with `HTTP 200 OK` if the `Content-Length` is valid, otherwise `HTTP 400 Bad Request`. In the response you will find also expected and actual values.
+
+## Use curl to simulate poor bandwidth <a name="curl-bandwidth"></a>
+`curl` is a fantastic tool. You can easily apply bandwidth limitations when you perform uploads by using (taken from `man curl`):
+
+```
+--limit-rate <speed>
+   Specify  the  maximum transfer rate you want curl to use - for both downloads and uploads. This feature is useful if you
+   have a limited pipe and you'd like your transfer not to use your entire bandwidth. To make it slower than  it  otherwise
+   would be.
+
+   The given speed is measured in bytes/second, unless a suffix is appended.  Appending 'k' or 'K' will count the number as
+   kilobytes, 'm' or 'M' makes it megabytes, while 'g' or 'G' makes it gigabytes. Examples: 200K, 3m and 1G.
+
+   If you also use the -Y, --speed-limit option, that option will take  precedence  and  might  cripple  the  rate-limiting
+   slightly, to help keeping the speed-limit logic working.
+
+   If this option is used several times, the last one will be used.
+```
+
+For example:
+```
+curl -vvv -X POST --limit-rate 1M -F mykey=myvalue -F upload=@large_test_file http://192.168.1.132:3000/upload/multipart
+```
+This will perform the upload using a maximum of 1 megabytes per second bandwidth.
