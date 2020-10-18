@@ -16,6 +16,7 @@
 - [Retry Policy](#retry-policy)
 - [Idle timeout](#idle-timeout)
 - [Number of parallel uploads](#number-of-parallel-uploads)
+- [Logging](#logging)
 
 ## Foreword
 It's advised to do all the following configurations on App startup, before everything else gets started. For example, you can do it in the Application subclass, like shown in the example apps.
@@ -241,3 +242,41 @@ UploadServiceConfig.threadPool = ThreadPoolExecutor(
     LinkedBlockingQueue()
 )
 ```
+
+## Logging <a name="logging"></a>
+If you followed the [getting started](https://github.com/gotev/android-upload-service/wiki/Getting-Started-with-4.x) guide, the library logging will be enabled for debug builds and disabled for production builds.
+
+you can also explicitly set a log level:
+
+```kotlin
+UploadServiceLogger.setLogLevel(UploadServiceLogger.LogLevel.Debug)
+```
+or development mode:
+```kotlin
+UploadServiceLogger.setDevelopmentMode(devModeOn = true)
+```
+In development mode, if you pass `true`, the library will log at debug level, otherwise the logging will be disabled.
+
+By default, the logger will write to your LogCat, but you can also set your own delegate:
+
+```kotlin
+UploadServiceLogger.setDelegate(object : UploadServiceLogger.Delegate {
+    override fun error(
+        component: String,
+        uploadId: String,
+        message: String,
+        exception: Throwable?
+    ) {
+        TODO("Implement your own logic")
+    }
+
+    override fun debug(component: String, uploadId: String, message: String) {
+        TODO("Implement your own logic")
+    }
+
+    override fun info(component: String, uploadId: String, message: String) {
+        TODO("Implement your own logic")
+    }
+})
+```
+So, for example, if you are logging using [Timber](https://github.com/JakeWharton/timber) or other library, you can send log outputs where you need.
