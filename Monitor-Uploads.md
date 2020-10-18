@@ -14,7 +14,7 @@ Lifecycle-aware means that once you attach the `RequestObserver` to a `Lifecycle
 > If you are coming from 3.x, this is the substitute for BroadcastReceiver and Delegate and it can be used in the same places you are already using it, in almost the same way.
 
 ## Subscribing to a single upload request
-The easiest and most concise way of monitoring an upload is to subscribe to it. In this way the `RequestObserver` will receive events only from the subscribed upload request. Simple example with a `MultipartUploadRequest`.
+The easiest and most concise way of monitoring an upload is to subscribe to it. In this way the `RequestObserver` will receive events only from the subscribed upload request. Simple example with a `MultipartUploadRequest`. It works the same also with the other request types.
 
 ```kotlin
 fun upload(context: Context, lifecycleOwner: LifecycleOwner) {
