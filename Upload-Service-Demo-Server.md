@@ -4,6 +4,7 @@
 - [Test binary upload with curl](#binary-curl)
 - [Test basic auth multipart and binary uploads with curl](#basic-auth-curl)
 - [Test upload with demo app](#demoapp)
+- [Validate Content Length](#content-length)
 
 ## How to get it and run it <a name="howto"></a>
 First of all, you need to install [node.js](https://nodejs.org). The following steps are described using a macOS, but they should be the same across all platforms.
@@ -36,6 +37,7 @@ First of all, you need to install [node.js](https://nodejs.org). The following s
     Binary:                      http://192.168.1.132:3000/upload/binary
     Binary (Basic Auth):         http://192.168.1.132:3000/upload/binary-ba
     401 Forbidden:               http://192.168.1.132:3000/upload/forbidden
+    Validate Content Length:     http://192.168.1.132:3000/upload/validate-content-length
 
     Basic auth credentials are: {"username":"test","password":"pass"}
     ```
@@ -207,3 +209,18 @@ curl -v -X POST --user test:pass --data-binary @upnpresources.zip -H "file-name:
 
 ## Test upload with demo app <a name="demoapp"></a>
 Refer to this guide: https://github.com/gotev/android-upload-service/wiki/Upload-Service-Testbed
+
+## Validate Content Length <a name="content-length"></a>
+Use this endpoint to check if the request's declared `Content-Length` header matches actual body content length.
+
+`Binary Request Example`
+```
+curl -v -X POST --data-binary @upnpresources.zip -H "file-name: myfile" http://192.168.1.132:3000/upload/validate-content-length
+```
+
+`Multipart Request Example`
+```
+curl -v -X POST -F mykey=myvalue -F upload=@upnpresources.zip http://192.168.1.132:3000/upload/validate-content-length
+```
+
+The endpoint responds with `HTTP 200 OK` if the `Content-Length` is valid, otherwise `HTTP 400 Bad Request`. In the response you will find also expected and actual values.
