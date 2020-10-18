@@ -7,6 +7,7 @@
     * [Placeholders](#placeholders)
     * [Actions](#actions)
   * [Notification Handler](#notification-handler)
+  * [Notification progress interval](#notification-progress-interval)
 - [HTTP Stack](#http-stack)
   * [Default `HurlStack`](#default-hurlstack)
   * [`HurlStack` with custom configuration](#hurlstack-with-custom-configuration)
@@ -136,6 +137,15 @@ To set your custom Notification Handler:
 UploadServiceConfig.notificationHandlerFactory = { service ->
   // instantiate your implementation
 }
+```
+
+### Notification progress interval
+Interval between progress notifications in milliseconds. If the upload tasks report more frequently than this value, upload service will automatically apply throttling. Default is 3 updates per second. This is done to not pollute the main thread with too many notification updates, which may cause the device to lag.
+
+You can change this value by setting:
+
+```kotlin
+UploadServiceConfig.uploadProgressNotificationIntervalMillis = 1000 / 3
 ```
 
 ## HTTP Stack
