@@ -10,7 +10,6 @@
 * [Upload tasks and service management](#upload-management)
 * [Cookies](#cookies)
 * [Logging](#logging)
-* [Management APIs. Programmatically get running uploads and stop them](#management-apis)
 
 Check [JavaDocs](http://gotev.github.io/android-upload-service/javadoc/) for full API reference.
 
@@ -249,14 +248,3 @@ Logger.setLoggerDelegate(new Logger.LoggerDelegate() {
     }
 });
 ```
-
-### Management APIs. Programmatically get running uploads and stop them. <a name="management-apis"></a> 
-You can call the following methods from anywhere you want in your code.
-
-| Method | Description |
-|--------|-------------|
-| `UploadService.taskList` | Gets all the currently active upload tasks |
-| `UploadService.stopAllUploads()` | Stops all the active upload tasks. Listening RequestObserver's `onError` method will be fired with `UserCancelledUploadException` for each upload you are monitoring.|
-| `UploadService.stopUpload(uploadId)` | Stops a specific upload task. Listening RequestObserver's `onError` method will be fired with `UserCancelledUploadException` |
-| `UploadService.stop(context)` | Stops UploadService if no tasks are currently running. It returns a boolean which indicates if the service is shutting down. |
-| `UploadService.stop(context, forceStop = true)` | Force stops UploadService aborting any currently running tasks. It calls `stopAllUploads()` and returns a boolean which indicates if the service is shutting down. |
