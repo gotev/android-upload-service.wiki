@@ -20,7 +20,7 @@ If the error can be reproduced, describe the steps to reproduce and add the foll
 
 5. get back to the demo app and:
     - tap on "New Multipart Upload"
-    - copy the multipart URL from the server's terminal window (e.g. `http://192.168.1.132:3000/upload/multipart`) and paste into the appìs text field (long click on the field, release and then select Paste from the popup window). If copy/paste from your computer to your emulator is not working, check emulator clipboard sharing settings and reboot it.
+    - copy the multipart URL from the server's terminal window (e.g. `http://192.168.1.132:3000/upload/multipart`) and paste into the appìs text field (long click on the field, release and then select Paste from the popup window). If copy/paste from your computer to your emulator is not working, check emulator clipboard sharing settings and reboot it. In the worst case, type in the address manually.
     - click on "Add file", type "file" and click on `next`
     - select the file you downloaded at step 4
     - tap on the checkmark in the upper right corner to start the upload
