@@ -8,7 +8,7 @@ If the error can be reproduced, describe the steps to reproduce and add the foll
 ## How to create the testbed
 1. Get [Upload Service Demo Server](https://github.com/gotev/android-upload-service/wiki/Upload-Service-Demo-Server). Run the demo server in a terminal window and keep it open.
 
-2. Get the example app:
+2. Get the example app [from here](https://github.com/gotev/android-upload-service/releases/latest) or directly from sources:
     ```
     git clone https://github.com/gotev/android-upload-service.git
     ```
