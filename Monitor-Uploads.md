@@ -152,7 +152,26 @@ RequestObserver(context, lifecycleOwner, delegate, shouldAcceptEventsFrom = { up
 })
 ```
 
-#### Example
+#### Example 1
+You want to listen to events coming from a specific uploadID.
+
+You launched an upload request from somewhere in your code (e.g. your main fragment), for example:
+```kotlin
+val myUploadID = MultipartUploadRequest(context, serverUrl = "https://my.server.com")
+    .setMethod("POST")
+    .addFileToUpload(
+        filePath = filePath,
+        parameterName = "myFile"
+    ).startUpload()
+```
+And you want to observe that same upload from somewhere else in your UI (e.g. a detail fragment). It's up to you to decide in which way to store and retrieve `myUploadID` across your app.
+```kotlin
+RequestObserver(context, lifecycleOwner, delegate, shouldAcceptEventsFrom = { uploadInfo ->
+    uploadInfo.uploadId == myUploadID
+})
+```
+The `delegate` will receive only the events coming from `myUploadID`.
+#### Example 2
 You have multiple categories of uploads: `football`, `basketball`, `baseball`. 
 
 Leveraging `UploadRequest` 
