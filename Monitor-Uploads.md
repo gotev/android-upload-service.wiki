@@ -143,7 +143,7 @@ class GlobalUploadObserver : RequestObserverDelegate {
 ```
 
 ## Subscribing to specific upload requests
-When you need to create a `RequestObserver` for a specific subset of all of your uploads, you can accept only events coming from specific uploads.
+When you need to create a `RequestObserver` for a specific upload you launched somewhere else in your code or a subset of all of your uploads, you can accept only events coming from specific uploads.
 
 ```kotlin
 RequestObserver(context, lifecycleOwner, delegate, shouldAcceptEventsFrom = { uploadInfo ->
