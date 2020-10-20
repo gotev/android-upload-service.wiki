@@ -38,7 +38,7 @@ but **if upload doesn't work out of the box**:
     - `YES`: Be sure to have valid and trusted certificates on your server. You can easily check by visiting your server address from Google Chrome or Mozilla Firefox. If a security message pops up, then something is wrong with your certificates. Fix that. If you just want to ignore that exception while you are testing in your own environment, go in the advanced topics of the wiki and see how to enable self-signed certificates.
 
 * Are you sure you are starting the upload from your app? Can you see the library debug logs?
-    - `NO`: Enable library debug logs. 4.x versions have them enabled by default for debug builds.
+    - `NO`: Enable library debug logs. 4.x versions have them enabled by default for debug builds. Check the wiki pages and follow examples given in the wiki and demo apps in the `examples` directory.
     - `YES`: go ahead to the next paragraph
 
 ## Checked all the above and still no luck. Upload works from curl/postman but not your app
