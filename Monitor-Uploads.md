@@ -165,6 +165,8 @@ val myUploadID = MultipartUploadRequest(context, serverUrl = "https://my.server.
     ).startUpload()
 ```
 And you want to observe that same upload from somewhere else in your UI (e.g. a detail fragment). It's up to you to decide in which way to store and retrieve `myUploadID` across your app.
+
+This is how you can observe events coming from `myUploadID` anywhere in your UI code:
 ```kotlin
 RequestObserver(context, lifecycleOwner, delegate, shouldAcceptEventsFrom = { uploadInfo ->
     uploadInfo.uploadId == myUploadID
