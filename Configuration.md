@@ -18,6 +18,7 @@
 - [Upload buffer size](#upload-buffer-size)
 - [Number of parallel uploads](#number-of-parallel-uploads)
 - [Logging](#logging)
+- [Scheme Handlers (use your custom scheme other than file and content://)](#scheme-handlers)
 
 ## Foreword
 It's advised to do all the following configurations on App startup, before everything else gets started. For example, you can do it in the Application subclass, like shown in the example apps.
@@ -307,3 +308,20 @@ UploadServiceLogger.setDelegate(object : UploadServiceLogger.Delegate {
 })
 ```
 So, for example, if you are logging using [Timber](https://github.com/JakeWharton/timber) or other library, you can send log outputs where you need.
+
+## Scheme Handlers (use your custom scheme other than file and content://) <a name="scheme-handlers"></a>
+A scheme handler allows you to implement custom scheme management and to use it when specifying the paths of the files to upload. For example `FileSchemeHandler` allows you to use absolute paths which refers to your device file system (e.g. `/path/to/file`) and `ContentResolverSchemeHandler` allows you to use `content://` URIs such as `content://myprovider/12343532`. To prevent issues and unwanted behaviors, its' not possible to replace existing `FileSchemeHandler` and `ContentResolverSchemeHandler` implementations, but you can add your own.
+
+For example, let's say you want to implement the scheme `foobar://`. Create your class `FoobarSchemeHandler` which implements the methods of the `SchemeHandler` interface and then register your implementation:
+
+```kotlin
+UploadServiceConfig.addSchemeHandler("foobar://", FoobarSchemeHandler())
+```
+
+And then you can use your scheme when specifying file paths in your uploads:
+```kotlin
+BinaryUploadRequest(context, serverUrl = "https://my.server.com")
+    .setMethod("POST")
+    .setFileToUpload("foobar://mytopapp/myfile")
+    .startUpload()
+```
