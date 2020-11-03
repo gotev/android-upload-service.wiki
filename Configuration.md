@@ -1,10 +1,9 @@
-**NOTE: This is work in progress. More to come soon.**
-
 ## Index
 - [Notifications](#notifications)
   * [UploadNotificationConfig](#UploadNotificationConfig)
   * [UploadNotificationStatusConfig](#uploadnotificationstatusconfig)
     * [Placeholders](#placeholders)
+    * [Placeholders processor](#placeholders-processor)
     * [Actions](#actions)
   * [Notification Handler](#notification-handler)
   * [Notification progress interval](#notification-progress-interval)
@@ -112,6 +111,16 @@ UploadNotificationStatusConfig(
 )
 ```
 You can safely use many placeholders in a single string 😉 
+
+#### Placeholders processor
+By default you can include [the following](https://github.com/gotev/android-upload-service/blob/master/uploadservice/src/main/java/net/gotev/uploadservice/placeholders/Placeholder.kt) placeholders in your notification title and messages, but if you need more customization, you can add your own placeholders by extending [DefaultPlaceholdersProcessor](https://github.com/gotev/android-upload-service/blob/master/uploadservice/src/main/java/net/gotev/uploadservice/placeholders/DefaultPlaceholdersProcessor.kt) or by implementing the [PlaceholdersProcessor](https://github.com/gotev/android-upload-service/blob/master/uploadservice/src/main/java/net/gotev/uploadservice/placeholders/PlaceholdersProcessor.kt) interface. Extend `DefaultPlaceholdersProcessor` if you still want to use default placeholders + your own or implement `PlaceholdersProcessor` if you want to use only your custom set of placeholders.
+
+To set your custom placeholders processor:
+```kotlin
+UploadServiceConfig.placeholdersProcessor = YourCustomImplementation()
+```
+
+Do you think your implementation may be useful to other developers? Propose a PR!
 
 #### Actions
 For each `UploadNotificationStatusConfig` you can specify one or more actions (Google advises a max of 3):
