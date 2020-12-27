@@ -1,8 +1,8 @@
 ## Index
 - [The RequestObserver](#the-requestobserver)
-- [Subscribing to a single upload request](#subscribing-to-a-single-upload-request)
-- [Subscribing to all upload requests](#subscribing-to-all-upload-requests)
-- [Subscribing to specific upload requests](#subscribing-to-specific-upload-requests)
+- [Request Observer: Subscribing to a single upload request](#subscribing-to-a-single-upload-request)
+- [Global Request Observer: Subscribing to all upload requests](#subscribing-to-all-upload-requests)
+- [Global Request Observer: Subscribing to specific upload requests](#subscribing-to-specific-upload-requests)
 
 When you make an `UploadRequest`, you get the notification and the progress displayed for free, but in many cases you need to display progress also in your app screens. This is achieved using the `RequestObserver`.
 
@@ -13,8 +13,13 @@ Lifecycle-aware means that once you attach the `RequestObserver` to a `Lifecycle
 
 > If you are coming from 3.x, this is the substitute for BroadcastReceiver and Delegate and it can be used in the same places you are already using it, in almost the same way.
 
+## Rule of thumb to monitor uploads
+You start an upload somewhere in your app. Where do you need the server result?
+- **Only in the UI which started the upload**: use `RequestObserver` or `.subscribe` the request
+- **In many different UIs or at app level**: use `GlobalRequestObserver`
+
 ## Subscribing to a single upload request
-The easiest and most concise way of monitoring an upload is to subscribe to it. In this way the `RequestObserver` will receive events only from the subscribed upload request. Simple example with a `MultipartUploadRequest`. It works the same also with the other request types.
+The easiest and most concise way of monitoring an upload is to subscribe to it. In this way the `RequestObserver` will receive events only from the subscribed upload request in the lifecycle of the UI which launched the upload. Simple example with a `MultipartUploadRequest`. It works the same also with the other request types.
 
 ```kotlin
 fun upload(context: Context, lifecycleOwner: LifecycleOwner) {
