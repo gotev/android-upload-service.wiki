@@ -69,6 +69,10 @@ When you encounter a `SocketTimeout` or a `Broken Pipe` exception, it means one 
 - the server certificate is not good
 
 ### android.os.TransactionTooLargeException when server returns a large response after upload
+This may happen in two scenarios:
+- While starting the upload: it means you have set big notification icons which exceeds system limits. Use smaller icons instead.
+- After you have received the response from your server: read below
+
 The library has not been designed to handle big responses from the server after an upload, so at the current state of the art, it's normal you're getting this error.
 
 Big responses cannot be passed in intents by Android design, to keep the app responsive. The whole library is based on intents to pass data to and from the service.
