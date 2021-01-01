@@ -70,7 +70,7 @@ When you encounter a `SocketTimeout` or a `Broken Pipe` exception, it means one 
 
 ### android.os.TransactionTooLargeException when server returns a large response after upload
 This may happen in two scenarios:
-- While starting the upload: it means you have set big notification icons which exceeds system limits. Use smaller icons instead.
+- While starting the upload: it means you have set big notification icons which exceeds system limits or you have set large payloads as parameter values. Use smaller icons and do not put big data as parameter values. You can however have whatever file size for the upload, as files are referenced by path and read only when the actual upload happens.
 - After you have received the response from your server: read below
 
 The library has not been designed to handle big responses from the server after an upload, so at the current state of the art, it's normal you're getting this error.
