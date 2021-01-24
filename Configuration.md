@@ -271,6 +271,18 @@ UploadServiceConfig.threadPool = ThreadPoolExecutor(
 )
 ```
 
+So for example if you want to serialize upload tasks (only one upload at a time):
+
+```kotlin
+UploadServiceConfig.threadPool = ThreadPoolExecutor(
+    1, // Initial pool size
+    1, // Max pool size
+    5.toLong(), // Keep Alive Time
+    TimeUnit.SECONDS,
+    LinkedBlockingQueue()
+)
+```
+
 ## Logging <a name="logging"></a>
 If you followed the [getting started](https://github.com/gotev/android-upload-service/wiki/Getting-Started-with-4.x) guide, the library logging will be enabled for debug builds and disabled for production builds.
 
