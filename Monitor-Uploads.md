@@ -43,7 +43,19 @@ fun upload(context: Context, lifecycleOwner: LifecycleOwner) {
                 uploadInfo: UploadInfo,
                 exception: Throwable
             ) {
-                // do your thing
+                when (exception) {
+                    is UserCancelledUploadException -> {
+                        Log.e("RECEIVER", "Error, user cancelled upload: $uploadInfo")
+                    }
+
+                    is UploadError -> {
+                        Log.e("RECEIVER", "Error, upload error: ${exception.serverResponse}")
+                    }
+
+                    else -> {
+                        Log.e("RECEIVER", "Error: $uploadInfo", exception)
+                    }
+                }
             }
 
             override fun onCompleted(context: Context, uploadInfo: UploadInfo) {
