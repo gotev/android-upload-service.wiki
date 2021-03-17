@@ -218,6 +218,10 @@ See [HurlStack](https://github.com/gotev/android-upload-service/tree/master/uplo
 Use [Android Cookie Store](https://github.com/gotev/android-cookie-store) which provides a persistent cookie storage that can be used in conjunction with Android Upload Service, for both `HttpURLConnection` and `OkHttp` stacks.
 
 ## Retry policy
+Retry mechanism is triggered when there's a communication failure to/from the server due to connectivity problems (e.g. timeout, broken pipe, server unreachable, no network connection on the device)
+
+If your server sends a response, the retry mechanism will not be triggered, as the communication happened correctly, but something was wrong on your server or the way you made the request. You will receive the response in onSuccess or onError (check the Monitoring Wiki page) depending on the status sent by the server.
+
 By default, when an upload fails, Upload Service will try again for a max of three times before signaling an error, applying a backoff multiplier of 2 seconds between each retry. You can customize this setting with:
 
 ```kotlin
