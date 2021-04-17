@@ -14,7 +14,7 @@ def uploadServiceVersion = "x.y.z"
 
 implementation "net.gotev:uploadservice:$uploadServiceVersion"
 ```
-And sync your project. Replace `x.y.z` with [ ![Maven Central](https://maven-badges.herokuapp.com/maven-central/net.gotev/uploadservice/badge.svg) ](https://search.maven.org/search?q=g:net.gotev)
+And sync your project. Replace `x.y.z` with ![Maven Central](https://img.shields.io/maven-central/v/net.gotev/uploadservice)
 
 Initialize the library in your [Application subclass](http://developer.android.com/reference/android/app/Application.html):
 ```kotlin
