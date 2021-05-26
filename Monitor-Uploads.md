@@ -11,7 +11,7 @@ The `RequestObserver` is a lifecycle-aware [`BroadcastReceiver`](https://develop
 
 Lifecycle-aware means that once you attach the `RequestObserver` to a `LifecycleOwner`, it will honor its lifecycle. So, for example if you attach it to an `Activity`, it will be around while the activity is alive. It will stop receiving events when the activity gets paused and it will restart receiving events when it gets resumed again. If the upload completes while you are not observing (either with success or error), `onCompletedWhileNotObserving` will be invoked, so you have a chance to do something in response. When the Activity dies, the `RequestObserver` dies as well and it won't receive any other event afterwards.
 
-Both `RequestObserver` and `GlobalRequestObserver` auto registers themselves once created for convenience. `RequestObserver` takes care of automatically unregister itself once the lifecycle in which is created gets destroyed. `GlobalRequestObserver` does not auto unregister itself automatically, but you can call `unregister()` and then `register()` again on its instance based on your specific needs.
+Both `RequestObserver` and `GlobalRequestObserver` auto registers themselves once created for convenience. `RequestObserver` takes care of automatically unregister itself once the lifecycle in which is created gets destroyed. `GlobalRequestObserver` does not auto unregister itself automatically, so it keeps listening for events, but you can call `unregister()` and then `register()` again on its instance based on your specific needs.
 
 > If you are coming from 3.x, this is the substitute for BroadcastReceiver and Delegate and it can be used in the same places you are already using it, in almost the same way.
 
