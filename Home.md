@@ -2,6 +2,11 @@
 
 ![WhatDoYouNeed](https://user-images.githubusercontent.com/16792495/70389297-b0909480-19bd-11ea-97bb-4605014d6121.png)
 
+- [Getting Started](Getting-Started-with-4.x)
+- [Configuration](Configuration)
+- [Usage](4.x-Usage)
+- [Listen upload events and status](Monitor-Uploads)
+
 ## Resources
 Follow the links on the right to learn how to use the library in your project and what you can do with it.
 
