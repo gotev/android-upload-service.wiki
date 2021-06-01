@@ -11,12 +11,12 @@
 - [Getting Started](Getting-Started-with-4.x)
 - [Configuration](Configuration)
 - [Usage](4.x-Usage)
-- [Monitor Uploads](Monitor-Uploads)
+- [Listen upload events and status](Monitor-Uploads)
 
 ## 3.x
 - [Setup](Setup-3.x)
 - [Usage](Usage)
-- [Monitoring upload status](Monitoring-upload-status)
+- [Listen upload events and status](Monitoring-upload-status)
 
 ## 1.6
 - [Docs and sources](https://github.com/gotev/android-upload-service/releases/tag/1.6)
