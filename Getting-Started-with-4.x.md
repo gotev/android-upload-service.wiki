@@ -80,7 +80,7 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        uploadButton.setOnClickListener {
+        findViewById<Button>(R.id.uploadButton).setOnClickListener {
 
         }
     }
@@ -102,7 +102,7 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        uploadButton.setOnClickListener {
+        findViewById<Button>(R.id.uploadButton).setOnClickListener {
             pickFile()
         }
     }
