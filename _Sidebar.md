@@ -13,7 +13,7 @@
 - [Upload Service Testbed](https://github.com/gotev/android-upload-service/wiki/Upload-Service-Testbed)
 - [Advanced topics](Advanced-topics)
 
-## 3.x (deprecated and not maintained. Use at your own risk)
+## 3.x (deprecated and not supported. Use at your own risk)
 - [Setup](Setup-3.x)
 - [Usage](Usage)
 - [Listen upload events and status](Monitoring-upload-status)
