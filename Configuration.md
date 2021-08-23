@@ -78,6 +78,8 @@ It specifies:
 - `error`. Configuration for the notification when the upload has failed.
 - `cancelled`. Configuration for the notification when the upload has been cancelled by the user.
 
+`UploadServiceConfig.namespace` will also be automatically used [as the group ID](https://developer.android.com/training/notify-user/group) for your notifications.
+
 Take also a look to [the default](https://github.com/gotev/android-upload-service/blob/master/uploadservice/src/main/java/net/gotev/uploadservice/UploadServiceConfig.kt#L128) which is richer, but keep reading below to understand it fully.
 
 ### UploadNotificationStatusConfig
