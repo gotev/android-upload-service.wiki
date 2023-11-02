@@ -58,9 +58,9 @@ When you upload a file to a server, those are some of the variables which play a
 - `battery optimization`: If your app has been optimized for battery life by Android, it may have restrictions on background network access, which could impact upload speeds.
 - `network latency and packet loss`: Slow upload speeds or failed uploads can be influenced by the quality and congestion of your Wi-Fi network. If the network is busy or has limited bandwidth, it can result in slower upload speeds. It's also possible that the network conditions change between the initial upload and the resumed upload, causing variations in speed.
 - `network bandwidth`: Some mobile carriers and ISPs implement data throttling, which can limit the speed of certain types of traffic, including uploads. It's worth checking if your network provider is imposing any throttling.
-- upload file size
+- `upload file size`: The server receiving the uploads may have limitations on size and rate at which it can accept data. Some servers limit the upload speed per connection to prevent abuse or to ensure fair resource allocation.
 - server socket timeout time
-- server certificates
+- `server certificates`: the upload may fail because of poor server-side certificates which cannot be properly validated by Android. Self-signed certificates and certificates issued by a non well established CA are a sure way to failure.
 - proxies
 - firewalls
 
